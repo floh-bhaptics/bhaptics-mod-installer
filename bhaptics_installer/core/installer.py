@@ -2,63 +2,107 @@
 
 Status detection order (first hit wins):
   1. our receipt in the game folder      -> exact version + file hashes
-  2. version embedded in the mod DLL     -> MelonInfo attribute (manual installs)
-  3. otherwise: not installed
+  2. version embedded in the mod DLL     -> MelonInfo / BepInPlugin attribute (manual installs)
+  3. a known file of the mod exists      -> installed, version unknown
+  4. otherwise: not installed
 """
 from __future__ import annotations
 
+import re
 import shutil
-from dataclasses import dataclass
+import subprocess
+import sys
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable
 
-from . import melonloader, net, paths, pe_info, receipt
+from . import net, paths, pe_info, prereqs, receipt
 from .games import DetectedGame
-from .manifests import ModDef
-from .util import is_newer, norm_version, safe_extract, satisfies
+from .loaders import get_loader
+from .manifests import Index, ModDef
+from .util import is_newer, make_dirs, norm_version, safe_extract, satisfies_loader
 
 Progress = Callable[[float, str], None]
 
-LOADERS = {"melonloader": melonloader}
+
+# =========================================================================== helpers
+
+def _rel(game_dir: Path, p: Path) -> str:
+    return p.resolve().relative_to(game_dir.resolve()).as_posix()
+
+
+def _inside(game_dir: Path, rel: str) -> Path:
+    """Resolve a manifest path and make sure it stays inside the game folder."""
+    t = (game_dir / rel).resolve()
+    if game_dir.resolve() not in t.parents and t != game_dir.resolve():
+        raise RuntimeError(f"Manifest path escapes the game folder: {rel}")
+    return t
+
+
+def _detect(mod: ModDef) -> dict:
+    d = dict(mod.raw.get("detect", {}))
+    if "melon_dll" in d:  # schema-1 name
+        d.setdefault("dll", d.pop("melon_dll"))
+    return d
 
 
 # =========================================================================== status
+
+@dataclass
+class LoaderState:
+    id: str
+    name: str
+    version: str | None
+    spec: str | None
+    ok: bool
+
 
 @dataclass
 class ModStatus:
     state: str                    # not_installed | installed | update | modified | unsupported
     installed_version: str | None
     latest_version: str | None
-    detected_via: str | None      # receipt | dll | None
-    loader_name: str | None
-    loader_version: str | None
-    loader_ok: bool
+    detected_via: str | None      # receipt | dll | file | None
+    loader: LoaderState | None
+    missing_prereqs: list[dict] = field(default_factory=list)
+
+    @property
+    def loader_ok(self) -> bool:
+        return self.loader is None or self.loader.ok
 
 
-def loader_requirement(mod: ModDef) -> tuple[str | None, str | None]:
-    for req in mod.raw.get("requires", []):
-        if "loader" in req:
-            return req["loader"], req.get("version")
-    return None, None
+def loader_requirement(mod: ModDef) -> dict | None:
+    return next((r for r in mod.raw.get("requires", []) if "loader" in r), None)
+
+
+def loader_state(game: DetectedGame, mod: ModDef, index: Index) -> LoaderState | None:
+    req = loader_requirement(mod)
+    if not req:
+        return None
+    try:
+        loader = get_loader(req["loader"], index.loaders)
+    except RuntimeError:
+        return LoaderState(req["loader"], req["loader"], None, req.get("version"), False)
+    version = loader.installed_version(game.path / req.get("path", "."), game.path)
+    return LoaderState(loader.id, loader.name, version, req.get("version"),
+                       version is not None and satisfies_loader(version, req.get("version")))
 
 
 def latest_version(mod: ModDef) -> str | None:
     src = mod.raw.get("source", {})
-    if src.get("type") == "github_release":
-        try:
-            return norm_version(net.resolve_github_asset(src["repo"], src.get("asset")).version)
-        except RuntimeError:
-            return None
-    return norm_version(src.get("version"))
+    try:
+        assets = net.resolve_source(src)
+    except RuntimeError:
+        return None
+    return norm_version(next(iter(assets.values())).version)
 
 
-def mod_status(game: DetectedGame, mod: ModDef, latest: str | None) -> ModStatus:
-    loader_name, loader_spec = loader_requirement(mod)
-    loader_version = LOADERS[loader_name].installed_version(game.path) if loader_name in LOADERS else None
-    loader_ok = loader_name is None or satisfies(loader_version, loader_spec)
+def mod_status(game: DetectedGame, mod: ModDef, latest: str | None, index: Index) -> ModStatus:
+    ls = loader_state(game, mod, index)
+    missing = prereqs.missing(game.path, mod.raw.get("prerequisites", []))
 
     def status(state, installed=None, via=None):
-        return ModStatus(state, installed, latest, via, loader_name, loader_version, loader_ok)
+        return ModStatus(state, installed, latest, via, ls, missing)
 
     if not mod.supported:
         return status("unsupported")
@@ -66,11 +110,11 @@ def mod_status(game: DetectedGame, mod: ModDef, latest: str | None) -> ModStatus
     entry = receipt.load(game.path)["mods"].get(mod.id)
     if entry:
         files = entry.get("files", {})
-        missing = [f for f in files if not (game.path / f).exists()]
-        if files and len(missing) == len(files):
+        missing_files = [f for f in files if not (game.path / f).exists()]
+        if files and len(missing_files) == len(files):
             receipt.remove_mod(game.path, mod.id)          # deleted by hand / game reinstall
         else:
-            changed = missing or [f for f, h in files.items() if h and pe_info.sha256(game.path / f) != h]
+            changed = missing_files or [f for f, h in files.items() if h and pe_info.sha256(game.path / f) != h]
             installed = entry.get("version")
             if changed:
                 return status("modified", installed, "receipt")
@@ -78,98 +122,169 @@ def mod_status(game: DetectedGame, mod: ModDef, latest: str | None) -> ModStatus
                 return status("update", installed, "receipt")
             return status("installed", installed, "receipt")
 
-    dll_rel = mod.raw.get("detect", {}).get("melon_dll")
-    if dll_rel and (game.path / dll_rel).exists():
-        info = pe_info.read_melon_info(game.path / dll_rel) or {}
-        installed = norm_version(info.get("version")) or pe_info.read_file_version(game.path / dll_rel)
-        state = "update" if is_newer(latest, installed) else "installed"
-        return status(state, installed, "dll")
+    det = _detect(mod)
+    if det.get("dll") and (game.path / det["dll"]).exists():
+        info = pe_info.read_mod_info(game.path / det["dll"]) or {}
+        installed = norm_version(info.get("version")) or pe_info.read_file_version(game.path / det["dll"])
+        return status("update" if is_newer(latest, installed) else "installed", installed, "dll")
+    if det.get("file") and (game.path / det["file"]).exists():
+        return status("installed", None, "file")
 
     return status("not_installed")
 
 
 # =========================================================================== install
 
-def _rel(game_dir: Path, p: Path) -> str:
-    return p.resolve().relative_to(game_dir.resolve()).as_posix()
+def _ensure_line(path: Path, line: str, match: str | None, insert_before: str | None) -> bool:
+    """Make sure `line` is present in a text file (e.g. UE4SS mods.txt). Returns True if changed."""
+    text = path.read_text(encoding="utf-8", errors="replace") if path.exists() else ""
+    lines = text.splitlines()
+    pattern = re.compile(match or re.escape(line))
+    for i, l in enumerate(lines):
+        if pattern.search(l):
+            if l.strip() == line.strip():
+                return False
+            lines[i] = line          # e.g. "BehemothHaptics : 0" -> enable it
+            break
+    else:
+        idx = next((i for i, l in enumerate(lines) if insert_before and re.search(insert_before, l)), None)
+        if idx is None:
+            lines.append(line)
+        else:
+            # keep a blank line above the anchor comment if there is one
+            while idx > 0 and not lines[idx - 1].strip():
+                idx -= 1
+            lines.insert(idx, line)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return True
 
 
-def _target_dir(game_dir: Path, to: str) -> Path:
-    t = (game_dir / to).resolve()
-    if game_dir.resolve() not in t.parents and t != game_dir.resolve():
-        raise RuntimeError(f"Manifest target escapes the game folder: {to}")
-    return t
+def run_detached(script: Path) -> None:
+    """Open a script in its own console window (Windows), working dir = script folder."""
+    if sys.platform != "win32":
+        return
+    subprocess.Popen(["cmd.exe", "/c", script.name], cwd=str(script.parent),
+                     creationflags=subprocess.CREATE_NEW_CONSOLE)
 
 
-def install_mod(game: DetectedGame, mod: ModDef, progress: Progress) -> str:
+@dataclass
+class InstallResult:
+    version: str
+    opened: list[str] = field(default_factory=list)  # scripts opened in a console window
+
+
+def install_mod(game: DetectedGame, mod: ModDef, index: Index, progress: Progress) -> InstallResult:
     if not mod.supported:
         raise RuntimeError("This mod needs a newer version of the installer.")
     gd = game.path
 
+    missing = prereqs.missing(gd, mod.raw.get("prerequisites", []))
+    if missing:
+        raise RuntimeError("Missing requirement: " + ", ".join(p["name"] for p in missing))
+
     # 1. loader requirement
-    loader_name, loader_spec = loader_requirement(mod)
-    if loader_name:
-        loader = LOADERS.get(loader_name)
-        if loader is None:
-            raise RuntimeError(f"Unknown mod loader '{loader_name}' - please update the installer.")
-        current = loader.installed_version(gd)
-        if not satisfies(current, loader_spec):
-            loader.install(gd, game.arch, lambda f, msg: progress(f * 0.5, msg))
-            current = loader.installed_version(gd)
-            if not satisfies(current, loader_spec):
-                raise RuntimeError(f"Installed {loader_name} {current}, but this mod needs {loader_spec}.")
-    base = 0.5 if loader_name else 0.0
+    req = loader_requirement(mod)
+    base = 0.0
+    if req:
+        loader = get_loader(req["loader"], index.loaders)
+        lbase = _inside(gd, req.get("path", "."))
+        current = loader.installed_version(lbase, gd)
+        if current is None or not satisfies_loader(current, req.get("version")):
+            loader.install(lbase, game.arch, lambda f, msg: progress(f * 0.5, msg), gd)
+            current = loader.installed_version(lbase, gd)
+            if current is None or not satisfies_loader(current, req.get("version")):
+                raise RuntimeError(f"Installed {loader.name} {current}, but this mod needs {req.get('version')}.")
+        base = 0.5
     scale = 1.0 - base
 
-    # 2. download the mod
-    src = mod.raw.get("source", {})
-    if src.get("type") != "github_release":
-        raise RuntimeError(f"Unsupported source type: {src.get('type')}")
-    asset = net.resolve_github_asset(src["repo"], src.get("asset"))
-    dl_name = src.get("asset") or Path(asset.url).name
-    archive = paths.cache_dir() / f"{mod.id}-{asset.version or 'latest'}-{dl_name}"
-    progress(base, f"Downloading {mod.name}…")
-    net.download(asset.url, archive, lambda f: progress(base + f * scale * 0.6, f"Downloading {mod.name}…"))
-    if asset.sha256 and pe_info.sha256(archive) != asset.sha256:
-        archive.unlink(missing_ok=True)
-        raise RuntimeError("Download is corrupted (checksum mismatch). Please try again.")
+    # 2. download
+    assets = net.resolve_source(mod.raw.get("source", {}))
+    files: dict[str, Path] = {}
+    names: dict[str, str] = {}
+    for i, (key, asset) in enumerate(assets.items()):
+        name = Path(asset.url.split("?")[0]).name
+        names[key] = name
+        dest = paths.cache_dir() / f"{mod.id}-{asset.version or 'latest'}-{name}"
+        frac = (i, len(assets))
+        progress(base, f"Downloading {mod.name}…")
+        net.download(asset.url, dest, lambda f, frac=frac: progress(
+            base + scale * 0.6 * (frac[0] + f) / frac[1], f"Downloading {mod.name}…"))
+        if asset.sha256 and pe_info.sha256(dest) != asset.sha256:
+            dest.unlink(missing_ok=True)
+            raise RuntimeError("Download is corrupted (checksum mismatch). Please try again.")
+        files[key] = dest
+    default_key = next(iter(files))
+    version = norm_version(next(iter(assets.values())).version)
 
-    # 3. run steps
+    # 3. steps
     progress(base + scale * 0.6, f"Installing {mod.name}…")
     written: list[Path] = []
+    kept: list[Path] = []        # user-editable files: part of the mod, but not hash-checked
+    created: set[Path] = set()   # folders this install created (removed again on uninstall if empty)
+    lines: list[dict] = []
+    to_open: list[Path] = []
     for step in mod.raw.get("steps", []):
         action = step.get("action")
+        key = step.get("asset", default_key)
+        src = files.get(key)
+        if src is None:
+            raise RuntimeError(f"Manifest step refers to unknown asset '{step.get('asset')}'")
         if action == "extract":
-            written += safe_extract(archive, _target_dir(gd, step.get("to", ".")),
-                                    include=step.get("include"), strip_root=step.get("strip_root", False))
+            skipped: list[Path] = []
+            out = safe_extract(src, _inside(gd, step.get("to", ".")),
+                               include=step.get("include"), exclude=step.get("exclude"),
+                               strip_root=step.get("strip_root", False), flatten=step.get("flatten", False),
+                               keep_existing=step.get("keep_existing", False), kept=skipped,
+                               created_dirs=created)
+            if step.get("keep_existing"):   # config files: part of the mod, but user edits are fine
+                kept += out + skipped
+            else:
+                written += out
         elif action == "copy":
-            target = _target_dir(gd, step["to"]) / step.get("name", dl_name)
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(archive, target)
+            target = _inside(gd, step.get("to", ".")) / step.get("name", names[key])
+            make_dirs(target.parent, created)
+            shutil.copy2(src, target)
             written.append(target)
         elif action == "mkdir":
-            _target_dir(gd, step["path"]).mkdir(parents=True, exist_ok=True)
+            make_dirs(_inside(gd, step["path"]), created)
+        elif action == "ensure_line":
+            _ensure_line(_inside(gd, step["file"]), step["line"], step.get("match"), step.get("insert_before"))
+            lines.append({"file": step["file"], "match": step.get("match") or re.escape(step["line"])})
+        elif action == "run":
+            if step.get("unless_exists") and (gd / step["unless_exists"]).exists():
+                continue
+            if step.get("only_if_exists") and not (gd / step["only_if_exists"]).exists():
+                continue
+            to_open.append(_inside(gd, step["file"]))
         else:
             raise RuntimeError(f"Unknown install step '{action}' - please update the installer.")
 
     # 4. remove files from the previous version that the new one no longer ships
-    new_files = {_rel(gd, p) for p in written}
+    new_files = {_rel(gd, p) for p in written + kept}
     old_files = receipt.load(gd)["mods"].get(mod.id, {}).get("files", {})
     for rel in set(old_files) - new_files:
         (gd / rel).unlink(missing_ok=True)
 
-    # 5. receipt (version from the release tag, or from the DLL if the API was unavailable)
-    #    The release tag is what we compare against for updates; the DLL's own MelonInfo
-    #    version is stored next to it, which helps spot releases where the two disagree.
-    dll_rel = mod.raw.get("detect", {}).get("melon_dll")
+    # 5. receipt: release tag is what updates are compared against; the DLL's own
+    #    version is stored too, which helps spot releases where the two disagree.
+    det = _detect(mod)
     dll_version = None
-    if dll_rel and (gd / dll_rel).exists():
-        dll_version = norm_version((pe_info.read_melon_info(gd / dll_rel) or {}).get("version"))
-    version = norm_version(asset.version) or dll_version
-    receipt.record_mod(gd, mod.id, version, {_rel(gd, p): pe_info.sha256(p) for p in written},
-                       dll_version=dll_version)
+    if det.get("dll") and (gd / det["dll"]).exists():
+        dll_version = norm_version((pe_info.read_mod_info(gd / det["dll"]) or {}).get("version"))
+    version = version or dll_version
+    hashes = {_rel(gd, p): pe_info.sha256(p) for p in written}
+    hashes.update({_rel(gd, p): None for p in kept})
+    prev_dirs = receipt.load(gd)["mods"].get(mod.id, {}).get("dirs", [])
+    dirs = sorted(set(prev_dirs) | {_rel(gd, d) for d in created})
+    receipt.record_mod(gd, mod.id, version, hashes,
+                       dll_version=dll_version, lines=lines, dirs=dirs)
+
+    # 6. setup scripts (e.g. creating a Python venv) run in their own window
+    for script in to_open:
+        run_detached(script)
     progress(1.0, f"{mod.name} installed")
-    return version or "unknown"
+    return InstallResult(version or "unknown", [s.name for s in to_open])
 
 
 def uninstall_mod(game: DetectedGame, mod: ModDef) -> None:
@@ -178,9 +293,38 @@ def uninstall_mod(game: DetectedGame, mod: ModDef) -> None:
     if entry:
         for rel in entry.get("files", {}):
             (gd / rel).unlink(missing_ok=True)
+        for ln in entry.get("lines", []):
+            f = gd / ln["file"]
+            if f.exists():
+                kept = [l for l in f.read_text(encoding="utf-8", errors="replace").splitlines()
+                        if not re.search(ln["match"], l)]
+                f.write_text("\n".join(kept) + "\n", encoding="utf-8")
         receipt.remove_mod(gd, mod.id)
-        return
-    # Manually installed: we only know the main DLL for sure.
-    dll_rel = mod.raw.get("detect", {}).get("melon_dll")
-    if dll_rel:
-        (gd / dll_rel).unlink(missing_ok=True)
+    else:
+        det = _detect(mod)  # manually installed: we only know the main file for sure
+        for key in ("dll", "file"):
+            if det.get(key):
+                (gd / det[key]).unlink(missing_ok=True)
+    for rel in mod.raw.get("uninstall_remove", []):  # folders the mod creates at runtime (venv, logs)
+        p = _inside(gd, rel)
+        if p.is_dir():
+            shutil.rmtree(p, ignore_errors=True)
+    # remove folders the mod's install created, if they are empty now
+    for rel in sorted((entry or {}).get("dirs", []), key=lambda r: len(Path(r).parts), reverse=True):
+        d = gd / rel
+        try:
+            if d != gd and d.is_dir() and not any(d.iterdir()):
+                d.rmdir()
+        except OSError:
+            pass
+
+
+def launch_target(game: DetectedGame, mods: list[tuple[ModDef, ModStatus]]) -> str | None:
+    """A mod may need the game started through its own launcher script (e.g. NMS.py)."""
+    for m, s in mods:
+        lf = m.raw.get("launch", {}).get("file")
+        if lf and s.state not in ("not_installed", "unsupported") and (game.path / lf).exists():
+            return str(game.path / lf)
+    if game.store == "steam":
+        return f"steam://rungameid/{game.store_id}"
+    return str(game.exe) if game.exe else None

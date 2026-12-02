@@ -6,12 +6,13 @@ import os
 import subprocess
 import sys
 from dataclasses import dataclass
+from pathlib import Path
 
 import flet as ft
 
 from . import __version__
 from .core import games as games_mod
-from .core import icons, installer, manifests, paths
+from .core import icons, installer, manifests, paths, prereqs
 from .core.games import DetectedGame
 from .core.installer import ModStatus
 from .core.manifests import Index, ModDef
@@ -47,6 +48,9 @@ class GameEntry:
 # --------------------------------------------------------------------------- helpers
 
 def open_path(target: str) -> None:
+    if target.lower().endswith((".bat", ".cmd")):  # launcher scripts need their own folder as cwd
+        installer.run_detached(Path(target))
+        return
     if sys.platform == "win32":
         os.startfile(target)  # noqa: S606 - also handles steam:// URLs
     elif sys.platform == "darwin":
@@ -124,6 +128,7 @@ class InstallerApp:
                            self.subtitle], spacing=0, expand=True),
                 ft.OutlinedButton(content="Add game folder", icon=ft.Icons.CREATE_NEW_FOLDER_OUTLINED,
                                   on_click=self.on_add_folder),
+                ft.IconButton(ft.Icons.LIST_ALT, tooltip="All supported games", on_click=self.on_show_supported),
                 ft.IconButton(ft.Icons.REFRESH, tooltip="Rescan games and check for updates",
                               on_click=self.on_refresh),
             ],
@@ -143,7 +148,7 @@ class InstallerApp:
             for m in index.mods_for(g.game.id):
                 if m.id not in latest_cache:
                     latest_cache[m.id] = installer.latest_version(m)
-                mods.append(ModEntry(m, installer.mod_status(g, m, latest_cache[m.id])))
+                mods.append(ModEntry(m, installer.mod_status(g, m, latest_cache[m.id], index)))
             entries.append(GameEntry(g, icons.thumbnail(g), mods))
         return index, entries
 
@@ -188,12 +193,13 @@ class InstallerApp:
         chips = [pill(STORE_LABEL.get(g.store, g.store), ACCENT)]
         if g.il2cpp is not None:
             chips.append(pill("IL2CPP" if g.il2cpp else "Mono", "#8B949E"))
-        loader_versions = {m.status.loader_name: m.status.loader_version for m in e.mods if m.status.loader_name}
-        for name, ver in loader_versions.items():
-            label = "MelonLoader" if name == "melonloader" else name
-            chips.append(pill(f"{label} {ver}" if ver else f"No {label}", "#A371F7" if ver else "#8B949E"))
+        loaders = {m.status.loader.id: m.status.loader for m in e.mods if m.status.loader}
+        for ls in loaders.values():
+            ver = ls.version if ls.version not in (None, "unknown") else ""
+            chips.append(pill(f"{ls.name} {ver}".strip() if ls.version else f"No {ls.name}",
+                              "#A371F7" if ls.version else "#8B949E"))
 
-        launch_target = f"steam://rungameid/{g.store_id}" if g.store == "steam" else (str(g.exe) if g.exe else None)
+        launch_target = installer.launch_target(g, [(m.mod, m.status) for m in e.mods])
         header = ft.Row(
             [
                 thumb_control(e.thumb),
@@ -232,18 +238,19 @@ class InstallerApp:
             versions.append(f"v{s.installed_version} installed{via}")
         if s.latest_version and s.state in ("not_installed", "update"):
             versions.append(f"v{s.latest_version} available")
-        if s.loader_name and not s.loader_ok and s.state != "unsupported":
-            versions.append("MelonLoader will be installed too" if not s.loader_version
-                            else "MelonLoader will be updated too")
+        if s.loader and not s.loader.ok and s.state != "unsupported":
+            versions.append(f"{s.loader.name} will be installed too" if not s.loader.version
+                            else f"{s.loader.name} will be updated too")
 
         action = {"not_installed": ("Install", ft.Icons.DOWNLOAD),
                   "update": ("Update", ft.Icons.UPGRADE),
                   "modified": ("Repair", ft.Icons.BUILD_OUTLINED)}.get(s.state)
         if s.state == "installed" and not s.loader_ok:
             action = ("Repair", ft.Icons.BUILD_OUTLINED)
+        blocked = bool(s.missing_prereqs) and s.state != "installed"
         buttons: list[ft.Control] = []
         if action:
-            buttons.append(ft.FilledButton(content=action[0], icon=action[1], disabled=self.busy,
+            buttons.append(ft.FilledButton(content=action[0], icon=action[1], disabled=self.busy or blocked,
                                            on_click=lambda _, a=ge, b=me: self.run_install(a, b)))
         menu_items = []
         if s.state not in ("not_installed", "unsupported"):
@@ -259,6 +266,16 @@ class InstallerApp:
         if menu_items:
             buttons.append(ft.PopupMenuButton(items=menu_items, icon=ft.Icons.MORE_VERT, disabled=self.busy))
 
+        info_lines: list[ft.Control] = []
+        for p in s.missing_prereqs:
+            info_lines.append(self.link_line(ft.Icons.ERROR_OUTLINE, "#F85149", f"Missing: {p['name']}", p.get("url")))
+        for p in prereqs.hints(m.raw.get("prerequisites", [])):
+            info_lines.append(self.link_line(ft.Icons.INFO_OUTLINE, MUTED, f"Also needs: {p['name']}", p.get("url")))
+        if m.raw.get("warning") and s.state == "not_installed":
+            info_lines.append(self.link_line(ft.Icons.WARNING_AMBER_ROUNDED, "#E3B341", m.raw["warning"], None))
+        if m.raw.get("note"):
+            info_lines.append(self.link_line(ft.Icons.LIGHTBULB_OUTLINE, MUTED, m.raw["note"], None))
+
         return ft.Row(
             [
                 ft.Icon(ft.Icons.VIBRATION, color=ACCENT, size=20),
@@ -268,6 +285,7 @@ class InstallerApp:
                         ft.Text(f"by {m.author}" + (f"  ·  {m.description}" if m.description else ""),
                                 size=12, color=MUTED, max_lines=2, overflow=ft.TextOverflow.ELLIPSIS),
                         ft.Text("  ·  ".join(versions), size=12, color=MUTED, visible=bool(versions)),
+                        *info_lines,
                     ],
                     spacing=3, expand=True,
                 ),
@@ -275,6 +293,14 @@ class InstallerApp:
             ],
             vertical_alignment=ft.CrossAxisAlignment.CENTER,
         )
+
+    def link_line(self, icon, color: str, text: str, url: str | None) -> ft.Control:
+        row: list[ft.Control] = [ft.Icon(icon, size=14, color=color),
+                                 ft.Text(text, size=12, color=color, expand=True)]
+        if url:
+            row.append(ft.TextButton(content="Get it", icon=ft.Icons.OPEN_IN_NEW,
+                                     on_click=lambda _, u=url: open_path(u)))
+        return ft.Row(row, spacing=6, vertical_alignment=ft.CrossAxisAlignment.START)
 
     # ---------------------------------------------------------------- progress
     async def _set_progress(self, value: float, text: str) -> None:
@@ -302,11 +328,30 @@ class InstallerApp:
     async def run_install(self, ge: GameEntry, me: ModEntry) -> None:
         if self.busy:
             return
+        warning = me.mod.raw.get("warning")
+        if warning and me.status.state == "not_installed":
+            async def go(_):
+                self.page.pop_dialog()
+                await self._do_install(ge, me)
+            self.page.show_dialog(ft.AlertDialog(
+                title=ft.Text(f"Install {me.mod.name}?"),
+                content=ft.Text(warning),
+                actions=[ft.TextButton(content="Cancel", on_click=lambda _: self.page.pop_dialog()),
+                         ft.FilledButton(content="Install anyway", on_click=go)],
+            ))
+            return
+        await self._do_install(ge, me)
+
+    async def _do_install(self, ge: GameEntry, me: ModEntry) -> None:
         self._set_busy(True)
         try:
-            version = await asyncio.to_thread(installer.install_mod, ge.game, me.mod, self._progress_cb)
-            first_run = " The first start with MelonLoader can take a few minutes." if ge.game.il2cpp else ""
-            self.toast(f"{me.mod.name} v{version} installed.{first_run}")
+            res = await asyncio.to_thread(installer.install_mod, ge.game, me.mod, self.index, self._progress_cb)
+            msg = f"{me.mod.name} v{res.version} installed."
+            if res.opened:
+                msg += f" A setup window opened ({', '.join(res.opened)}) - follow the steps there."
+            elif ge.game.il2cpp and me.status.loader and not me.status.loader.version:
+                msg += f" The first start with {me.status.loader.name} can take a few minutes."
+            self.toast(msg)
         except PermissionError:
             self.toast("Could not write to the game folder. Please close the game and try again.", error=True)
         except Exception as ex:  # show anything else to the user instead of failing silently
@@ -320,7 +365,8 @@ class InstallerApp:
             self.page.pop_dialog()
             try:
                 await asyncio.to_thread(installer.uninstall_mod, ge.game, me.mod)
-                self.toast(f"{me.mod.name} removed. MelonLoader was left in place.")
+                loader = f" {me.status.loader.name} was left in place." if me.status.loader else ""
+                self.toast(f"{me.mod.name} removed.{loader}")
             except PermissionError:
                 self.toast("Could not remove the files. Please close the game and try again.", error=True)
             await self.refresh()
@@ -330,6 +376,25 @@ class InstallerApp:
             content=ft.Text(f"This removes the mod files from\n{ge.game.path}"),
             actions=[ft.TextButton(content="Cancel", on_click=lambda _: self.page.pop_dialog()),
                      ft.FilledButton(content="Uninstall", on_click=do_it)],
+        ))
+
+    def on_show_supported(self, _=None) -> None:
+        if not self.index:
+            return
+        found = {e.game.game.id for e in self.entries}
+        rows = []
+        for g in sorted(self.index.games.values(), key=lambda g: g.name.lower()):
+            n = len(self.index.mods_for(g.id))
+            rows.append(ft.Row([
+                ft.Icon(ft.Icons.CHECK_CIRCLE if g.id in found else ft.Icons.RADIO_BUTTON_UNCHECKED,
+                        size=16, color="#3FB950" if g.id in found else MUTED),
+                ft.Text(g.name, expand=True),
+                ft.Text(f"{n} mod" + ("s" if n != 1 else ""), size=12, color=MUTED),
+            ], spacing=8))
+        self.page.show_dialog(ft.AlertDialog(
+            title=ft.Text(f"Supported games ({len(rows)})"),
+            content=ft.Container(ft.Column(rows, scroll=ft.ScrollMode.AUTO, spacing=6), width=460, height=420),
+            actions=[ft.TextButton(content="Close", on_click=lambda _: self.page.pop_dialog())],
         ))
 
     async def on_refresh(self, _=None) -> None:

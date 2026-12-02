@@ -20,7 +20,9 @@ for g in found:
     print(f"{g.game.name}  [{g.store} {g.store_id or ''}]  {g.arch}  il2cpp={g.il2cpp}")
     print(f"  {g.path}")
     for m in index.mods_for(g.game.id):
-        s = installer.mod_status(g, m, installer.latest_version(m))
+        s = installer.mod_status(g, m, installer.latest_version(m), index)
+        ld = f"{s.loader.name}={s.loader.version} ok={s.loader.ok}" if s.loader else "no loader"
+        miss = f"  MISSING: {[p['name'] for p in s.missing_prereqs]}" if s.missing_prereqs else ""
         print(f"  - {m.name}: {s.state}  installed={s.installed_version} (via {s.detected_via})  "
-              f"latest={s.latest_version}  {s.loader_name}={s.loader_version} ok={s.loader_ok}")
+              f"latest={s.latest_version}  {ld}{miss}")
     print()

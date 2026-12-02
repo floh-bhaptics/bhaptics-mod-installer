@@ -1,6 +1,7 @@
 """HTTP helpers: GitHub release lookup (cached) and downloads with progress."""
 from __future__ import annotations
 
+import fnmatch
 import json
 import time
 from dataclasses import dataclass
@@ -52,12 +53,15 @@ def github_latest_release(repo: str) -> dict | None:
 
 
 def resolve_github_asset(repo: str, asset_name: str | None = None,
-                         asset_prefixes: tuple[str, ...] = ()) -> ReleaseAsset:
+                         asset_prefixes: tuple[str, ...] = (), asset_pattern: str | None = None) -> ReleaseAsset:
+    """Find one asset of the latest release by exact name, prefix(es) or glob pattern."""
     rel = github_latest_release(repo)
     if rel:
         for a in rel.get("assets", []):
             n = a.get("name", "")
-            if (asset_name and n == asset_name) or (asset_prefixes and n.lower().startswith(asset_prefixes)):
+            if ((asset_name and n == asset_name)
+                    or (asset_prefixes and n.lower().startswith(asset_prefixes))
+                    or (asset_pattern and fnmatch.fnmatch(n.lower(), asset_pattern.lower()))):
                 digest = a.get("digest") or ""
                 return ReleaseAsset(
                     _strip_v(rel.get("tag_name", "")) or None,
@@ -66,7 +70,34 @@ def resolve_github_asset(repo: str, asset_name: str | None = None,
                 )
     if asset_name:  # API unavailable: GitHub's stable "latest" redirect still works
         return ReleaseAsset(None, f"https://github.com/{repo}/releases/latest/download/{asset_name}", None)
-    raise RuntimeError(f"Could not find a matching release asset in {repo}")
+    raise RuntimeError(f"Could not look up the latest release of {repo} (GitHub API unavailable or "
+                       f"rate-limited). Please try again later.")
+
+
+def resolve_source(src: dict) -> dict[str, ReleaseAsset]:
+    """Resolve a manifest `source` block to {asset key: ReleaseAsset}.
+
+    github_release: "asset" (exact), "asset_pattern" (glob, needs the API) or "assets" (list of names)
+                    optional "fallback_url"/"fallback_version" if the API is unavailable
+    url:            fixed "url" (+ "version"), e.g. a pinned loader build
+    The key is the asset name (or the pattern / "main") - steps refer to it with "asset".
+    """
+    t = src.get("type")
+    if t == "url":
+        return {"main": ReleaseAsset(src.get("version"), src["url"], src.get("sha256"))}
+    if t != "github_release":
+        raise RuntimeError(f"Unsupported source type: {t}")
+    repo = src["repo"]
+    try:
+        if "assets" in src:
+            return {n: resolve_github_asset(repo, n) for n in src["assets"]}
+        if "asset_pattern" in src:
+            return {"main": resolve_github_asset(repo, asset_pattern=src["asset_pattern"])}
+        return {"main": resolve_github_asset(repo, src.get("asset"))}
+    except RuntimeError:
+        if src.get("fallback_url"):
+            return {"main": ReleaseAsset(src.get("fallback_version"), src["fallback_url"], None)}
+        raise
 
 
 def download(url: str, dest: Path, progress: Callable[[float], None] | None = None) -> Path:

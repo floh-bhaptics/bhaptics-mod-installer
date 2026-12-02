@@ -8,10 +8,13 @@
 from __future__ import annotations
 
 import hashlib
+import logging
 from pathlib import Path
 
 import dnfile
 import pefile
+
+logging.getLogger("dnfile").setLevel(logging.CRITICAL)  # noisy about odd blobs
 
 
 # ---------------------------------------------------------------- custom attribute blobs
@@ -55,10 +58,12 @@ def _attribute_type_name(row) -> str | None:
     return None  # MethodDef ctor = attribute defined in the same assembly; not our case
 
 
-def read_melon_info(dll: Path) -> dict | None:
-    """Return {'name', 'version', 'author', 'game_developer', 'game_name'} or None.
+def read_mod_info(dll: Path) -> dict | None:
+    """Version info a mod declares about itself, read from .NET metadata.
 
-    Handles the common ctor MelonInfo(Type, string name, string version, string author[, string link]).
+    MelonLoader: [assembly: MelonInfo(typeof(X), name, version, author)] + [MelonGame(dev, game)]
+    BepInEx:     [BepInPlugin(guid, name, version)] on the plugin class
+    Returns {'loader', 'name', 'version', ...} or None.
     """
     try:
         pe = dnfile.dnPE(str(dll), fast_load=False)
@@ -70,20 +75,27 @@ def read_melon_info(dll: Path) -> dict | None:
         info: dict = {}
         for row in pe.net.mdtables.CustomAttribute:
             name = _attribute_type_name(row)
-            if name not in ("MelonInfoAttribute", "MelonGameAttribute"):
+            if name not in ("MelonInfoAttribute", "MelonGameAttribute", "BepInPlugin"):
                 continue
             blob = row.Value.value if hasattr(row.Value, "value") else bytes(row.Value)
             if name == "MelonInfoAttribute":
                 s = _ser_strings(blob, 4)  # type, name, version, author
                 if len(s) >= 3:
-                    info.update(name=s[1], version=s[2], author=s[3] if len(s) > 3 else None)
-            else:
+                    info.update(loader="melonloader", name=s[1], version=s[2], author=s[3] if len(s) > 3 else None)
+            elif name == "MelonGameAttribute":
                 s = _ser_strings(blob, 2)  # developer, game
                 if len(s) == 2:
                     info.update(game_developer=s[0], game_name=s[1])
+            else:
+                s = _ser_strings(blob, 3)  # guid, name, version
+                if len(s) == 3:
+                    info.update(loader="bepinex", guid=s[0], name=s[1], version=s[2])
         return info or None
     finally:
         pe.close()
+
+
+read_melon_info = read_mod_info  # backwards compatible name
 
 
 # ---------------------------------------------------------------- Win32 resources / header

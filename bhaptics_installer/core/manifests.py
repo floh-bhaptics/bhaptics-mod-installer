@@ -20,7 +20,7 @@ import requests
 
 from . import paths
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 DEFAULT_INDEX_URL = (
     "https://raw.githubusercontent.com/floh-bhaptics/bhaptics-mod-installer/main/manifests/index.json"
@@ -85,6 +85,7 @@ class Index:
     games: dict[str, GameDef]
     mods: list[ModDef]
     origin: str  # "remote" | "cache" | "bundled" | "local"
+    loaders: dict[str, dict] = field(default_factory=dict)  # loader id -> definition
 
     def mods_for(self, game_id: str) -> list[ModDef]:
         return [m for m in self.mods if m.game == game_id]
@@ -93,7 +94,7 @@ class Index:
 def _parse(data: dict, origin: str) -> Index:
     games = {g["id"]: GameDef.from_dict(g) for g in data.get("games", [])}
     mods = [ModDef.from_dict(m) for m in data.get("mods", []) if m.get("game") in games]
-    return Index(games=games, mods=mods, origin=origin)
+    return Index(games=games, mods=mods, origin=origin, loaders=data.get("loaders", {}))
 
 
 def load_index(local_override: str | None = None, timeout: float = 6.0) -> Index:

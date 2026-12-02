@@ -1,8 +1,9 @@
-# bHaptics Mod Installer (v0.1 – demo)
+# bHaptics Mod Installer (v0.2)
 
 A small GUI that finds your VR games (Steam and Meta/Oculus libraries, plus manually added folders),
-shows which bHaptics mods are available, and installs or updates them, including the mod loader.
-Right now it ships only one mod (Gunman Contracts) as a demo.
+shows which bHaptics mods are available, and installs or updates them, including the mod loader they need.
+The index currently has 57 mods: 50 for MelonLoader, 2 for BepInEx 5, 1 for BepInEx 6 (IL2CPP),
+1 for UE4SS, and 3 without a loader (Titanfall 2 VR, Red Dead Redemption, No Man's Sky).
 
 ## Run from source (Windows)
 
@@ -17,16 +18,18 @@ Build a single exe with `.\build.ps1`. Output: `dist\bHapticsModInstaller.exe`.
 ## How it works
 
 ```
-manifests/index.json        games + mods (data only, no code)
+manifests/index.json        loaders + games + mods (data only, no code)
 bhaptics_installer/
   app.py                    Flet GUI
   core/manifests.py         index loading: remote -> cache -> bundled, schema check
   core/stores.py            Steam (libraryfolders.vdf + appmanifest_*.acf) and Meta (registry libraries)
-  core/games.py             matching installs to game definitions (Steam app id, Unity app.info, folder name)
+  core/games.py             matching installs to game definitions (Steam app id, Unity app.info, folder/exe name)
+  core/loaders.py           data-driven loaders from the index (BepInEx, UE4SS, ...)
   core/melonloader.py       MelonLoader detection + install (same logic as LavaGang's installer)
-  core/installer.py         mod status + generic step engine (extract / copy / mkdir)
-  core/pe_info.py           versions from DLLs without loading them (MelonInfo via dnfile, FileVersion via pefile)
-  core/receipt.py           bhaptics-installer.json in each game folder (what we installed, versions, file hashes)
+  core/installer.py         mod status + generic step engine
+  core/prereqs.py           requirements we can check but not install (TF2VR, Python, RedHook)
+  core/pe_info.py           versions from DLLs without loading them (MelonInfo/BepInPlugin via dnfile, FileVersion via pefile)
+  core/receipt.py           bhaptics-installer.json in each game folder (versions, file hashes, created folders)
   core/icons.py             thumbnails: Steam library cache -> Steam CDN header -> exe icon
 scripts/scan.py             command-line check of what the installer detects
 ```
@@ -34,34 +37,54 @@ scripts/scan.py             command-line check of what the installer detects
 **Index updates without a new exe:** on startup the app fetches `INDEX_URL` (default:
 `manifests/index.json` on the `main` branch of `floh-bhaptics/bhaptics-mod-installer`, change it in
 `core/manifests.py`). If that fails it uses the last downloaded copy, then the bundled one.
-A mod with `requires_schema` higher than the app's `SCHEMA_VERSION` shows "Needs newer installer".
+A mod with `requires_schema` higher than the app's `SCHEMA_VERSION` (now 2) shows "Needs newer installer".
+Loaders are part of the index too, so a new BepInEx flavour doesn't need a new exe either.
 
-**Detecting installed mods:** first our receipt, then the `MelonInfo` version read from the DLL
-in `detect.melon_dll`, which covers manual installs. A receipt with changed or missing files shows as
-"Files changed" and offers a Repair.
+**Detecting installed mods:** first our receipt, then the version inside the DLL in `detect.dll`
+(`MelonInfo` or `BepInPlugin`), then just the presence of `detect.file`. A receipt with changed or missing
+files shows as "Files changed" and offers a Repair. Files installed with `keep_existing` (config files)
+are tracked but never flagged as changed.
 
 **Latest version:** the GitHub API's `releases/latest` tag, cached for 1 h. If the API is rate-limited,
 the app falls back to the `releases/latest/download/<asset>` URL. It can still install then, but it
-can't tell whether an update is available.
+can't tell whether an update is available. `asset_pattern` sources (versioned file names) need the API.
 
-## Manifest format (schema 1)
+## Manifest format (schema 2)
 
 ```jsonc
+// loader (in "loaders"; MelonLoader is built in)
+"ue4ss": { "name": "UE4SS",
+           "source": { "type": "url", "url": "...", "version": "3.0.1" },   // or github_release
+           "detect": "UE4SS.dll", "version_from": "changelog",             // or "file_version"
+           "keep": ["Mods/mods.txt", "UE4SS-settings.ini"] }               // never overwritten
+
 // game
-{ "id": "gunman-contracts", "name": "...", "engine": "unity",
-  "stores": { "steam": 2421750, "meta": "<folder name in the Oculus Software dir>" },
-  "unity": { "company": "ANB_Seth", "product": "GunmanContracts" },   // from <Game>_Data/app.info
-  "folder_names": ["..."], "exe_names": ["..."] }
+{ "id": "behemoth", "name": "...", "engine": "unity",
+  "stores": { "steam": 1707990, "meta": "<folder name in the Oculus Software dir>" },
+  "unity": { "company": "...", "product": "..." },     // = MelonGame / <Game>_Data/app.info, matches any store
+  "folder_names": ["..."], "exe_names": ["BHM/Binaries/Win64/BHM-Win64-Shipping.exe"] }
 
 // mod
 { "id": "...", "name": "...", "game": "<game id>", "author": "...", "description": "...", "homepage": "...",
-  "requires_schema": 1,
-  "requires": [ { "loader": "melonloader", "version": ">=0.6.0" } ],
-  "source": { "type": "github_release", "repo": "owner/repo", "asset": "File.zip" },
-  "detect": { "melon_dll": "Mods/File.dll" },
-  "steps": [ { "action": "extract", "to": "Mods", "include": ["*.dll"], "strip_root": false },
-             { "action": "copy", "to": "UserLibs", "name": "x.dll" },
-             { "action": "mkdir", "path": "UserData/Foo" } ] }
+  "requires_schema": 2,
+  "requires": [ { "loader": "ue4ss", "version": "==3.0.1", "path": "BHM/Binaries/Win64" } ],
+  "prerequisites": [ { "name": "...", "url": "...", "check": { "path_exists": "TF2VR" } } ],  // or {"python": ">=3.9,<3.12"}, or no check = hint
+  "warning": "shown in a confirmation dialog before the first install",
+  "note": "always shown under the mod",
+  "source": { "type": "github_release", "repo": "owner/repo",
+              "asset": "File.zip" | "asset_pattern": "File_*.zip" | "assets": ["a.dll", "b.dll"] },
+  "detect": { "dll": "Mods/File.dll" } | { "file": "some/file.lua" },
+  "steps": [
+    { "action": "extract", "asset": "...", "to": "Mods", "include": ["*.dll"], "exclude": [...],
+      "strip_root": false, "flatten": false, "keep_existing": false },
+    { "action": "copy", "asset": "a.dll", "to": "BepInEx/plugins", "name": "x.dll" },
+    { "action": "mkdir", "path": "UserData/Foo" },
+    { "action": "ensure_line", "file": "Mods/mods.txt", "line": "MyMod : 1",
+      "match": "^\\s*MyMod\\s*:", "insert_before": "^;\\s*Built-in keybinds" },   // removed on uninstall
+    { "action": "run", "file": "Setup.bat", "unless_exists": "venv" }               // opens a console window
+  ],
+  "launch": { "file": "Launch.bat" },          // the game's Launch button runs this instead
+  "uninstall_remove": ["folder created at runtime"] }
 ```
 
 ## Dev / test switches
@@ -77,8 +100,7 @@ Cache, config and manually added folders are stored in `%LOCALAPPDATA%\bHapticsM
 
 ## Not done yet
 
-- BepInEx / UE4SS / Northstar / RedHook loaders (add them next to `core/melonloader.py` and register them in `LOADERS`)
-- Epic / GOG detection
+- Epic / GOG / EA app detection (Titanfall 2 from the EA app has to be added manually)
 - Check that the bHaptics Player is installed and running
-- GitHub Action that builds `index.json` from per-mod files and adds asset SHA-256 hashes
+- GitHub Action that builds `index.json` and adds asset SHA-256 hashes and the DLL version of each release
 - Self-update check for the installer itself
