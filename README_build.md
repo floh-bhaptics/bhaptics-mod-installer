@@ -61,7 +61,7 @@ From then on, installers only accept a remote or cached index with a valid signa
 good cached copy or the list built into the exe, and show a warning.
 
 **Index updates without a new exe:** on startup the app fetches `INDEX_URL` (default:
-`manifests/index.json` on the `main` branch of `floh-bhaptics/bhaptics-mod-installer`, change it in
+`manifests/index.json` on the `master` branch of `floh-bhaptics/bhaptics-mod-installer`, change it in
 `core/manifests.py`). If that fails it uses the last downloaded copy, then the bundled one.
 A mod with `requires_schema` higher than the app's `SCHEMA_VERSION` (now 2) shows "Needs newer installer".
 Loaders are part of the index too, so a new BepInEx flavour doesn't need a new exe either.
@@ -98,11 +98,14 @@ to the GitHub API.
   "requires_schema": 2,
   "requires": [ { "loader": "ue4ss", "version": "==3.0.1", "path": "BHM/Binaries/Win64" } ],
   "prerequisites": [ { "name": "...", "url": "...", "check": { "path_exists": "TF2VR" } } ],  // or {"python": ">=3.9,<3.12"}, or no check = hint
+  // "optional": true on a prerequisite = warning with download link instead of blocking.
+  // Added automatically: .NET 6 runtime check (MelonLoader on IL2CPP games), VC++ redist check (needs_vcredist).
   "warning": "shown in a confirmation dialog before the first install",
   "note": "always shown under the mod",
   "source": { "type": "github_release", "repo": "owner/repo",
               "asset": "File.zip" | "asset_pattern": "*.zip" | "assets": ["a.dll", "b.dll"],
               "pinned": { "version": "2.0.0", "tag": "v2.0.0", "dll_version": "2.0.0",
+                          "needs_vcredist": "x64",   // set by update_index.py if a native DLL imports msvcp140/vcruntime140
                           "assets": { "main": { "name": "...", "url": "...", "sha256": "...", "size": 123 } } } },
   "detect": { "dll": ["Mods/New.dll", "Mods/OldName.dll"] } | { "file": "some/file.lua" },
   "replaces": ["Mods/OldName.dll"],            // deleted before installing (renamed DLLs)

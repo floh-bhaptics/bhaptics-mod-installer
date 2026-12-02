@@ -107,6 +107,41 @@ def dll_version_of(files: list[Path], dll_names: list[str]) -> str | None:
     return None
 
 
+VC_RUNTIME = ("msvcp140", "vcruntime140", "concrt140", "vcomp140")
+
+
+def needs_vcredist(files: list[Path]) -> str | None:
+    """'x64'/'x86' if a native DLL in the release imports the Visual C++ 2015-2022 runtime,
+    so the installer can check for the redistributable. .NET assemblies are skipped."""
+    import pefile
+
+    def check(data: bytes) -> str | None:
+        try:
+            pe = pefile.PE(data=data, fast_load=True)
+            pe.parse_data_directories([pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_IMPORT"]])
+        except pefile.PEFormatError:
+            return None
+        imports = [e.dll.decode(errors="replace").lower() for e in getattr(pe, "DIRECTORY_ENTRY_IMPORT", [])]
+        if any(i.startswith(VC_RUNTIME) for i in imports):
+            return {0x8664: "x64", 0x14C: "x86"}.get(pe.FILE_HEADER.Machine, "x64")
+        return None
+
+    found = None
+    for f in files:
+        blobs: list[bytes] = []
+        if f.suffix.lower() in (".dll", ".red"):
+            blobs = [f.read_bytes()]
+        elif zipfile.is_zipfile(f):
+            with zipfile.ZipFile(f) as z:
+                blobs = [z.read(n) for n in z.namelist() if n.lower().endswith((".dll", ".red", ".exe"))]
+        for b in blobs:
+            arch = check(b)
+            if arch == "x64":
+                return "x64"
+            found = found or arch
+    return found
+
+
 def pin(entry_name: str, src: dict, dll_names: list[str], force: bool) -> bool:
     """Update src["pinned"] in place. Returns True if something changed."""
     if src.get("type") == "url":  # fixed URL (e.g. a pinned loader build): just hash it
@@ -147,6 +182,9 @@ def pin(entry_name: str, src: dict, dll_names: list[str], force: bool) -> bool:
             pinned["assets"][key] = {"name": a["name"], "url": a["browser_download_url"],
                                      "sha256": sha, "size": dest.stat().st_size}
             files.append(dest)
+        vc = needs_vcredist(files)
+        if vc and not entry_name.startswith("loader "):
+            pinned["needs_vcredist"] = vc
         if dll_names:
             dv = dll_version_of(files, dll_names)
             pinned["dll_version"] = dv

@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "serial": 1796211715,
+  "serial": 1796221767,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -878,7 +878,8 @@
               "size": 5036032
             }
           },
-          "dll_version": "1.0.1"
+          "dll_version": "1.0.1",
+          "needs_vcredist": "x64"
         }
       },
       "detect": {
@@ -1014,7 +1015,8 @@
               "size": 1395999
             }
           },
-          "dll_version": "1.2.0"
+          "dll_version": "1.2.0",
+          "needs_vcredist": "x64"
         }
       },
       "detect": {
@@ -1058,7 +1060,8 @@
               "size": 1386763
             }
           },
-          "dll_version": "1.0.3"
+          "dll_version": "1.0.3",
+          "needs_vcredist": "x64"
         }
       },
       "detect": {
@@ -1144,7 +1147,8 @@
               "size": 1347486
             }
           },
-          "dll_version": "2.0.0"
+          "dll_version": "2.0.0",
+          "needs_vcredist": "x64"
         }
       },
       "detect": {
@@ -1406,7 +1410,8 @@
               "size": 1386262
             }
           },
-          "dll_version": "1.0.5"
+          "dll_version": "1.0.5",
+          "needs_vcredist": "x64"
         }
       },
       "detect": {
@@ -1750,7 +1755,8 @@
               "size": 1390627
             }
           },
-          "dll_version": "3.0.1"
+          "dll_version": "3.0.1",
+          "needs_vcredist": "x64"
         }
       },
       "detect": {
@@ -1836,7 +1842,8 @@
               "size": 1386675
             }
           },
-          "dll_version": "1.3.0"
+          "dll_version": "1.3.0",
+          "needs_vcredist": "x64"
         }
       },
       "detect": {
@@ -2297,7 +2304,8 @@
               "sha256": "eed7b8b40912b24b41148b3935edfa9e201388fb5c02b59be677a859c0a4afaa",
               "size": 2108108
             }
-          }
+          },
+          "needs_vcredist": "x64"
         }
       },
       "detect": {
@@ -2567,7 +2575,8 @@
               "sha256": "70dd0d6ea94ac0530bcef9c77586c47efead9db80511ec9306f230d573e50f32",
               "size": 1429951
             }
-          }
+          },
+          "needs_vcredist": "x64"
         }
       },
       "detect": {
@@ -2623,7 +2632,8 @@
               "size": 1392019
             }
           },
-          "dll_version": "1.0.1"
+          "dll_version": "1.0.1",
+          "needs_vcredist": "x64"
         }
       },
       "detect": {
@@ -2883,7 +2893,8 @@
               "size": 1384667
             }
           },
-          "dll_version": "1.0.0"
+          "dll_version": "1.0.0",
+          "needs_vcredist": "x64"
         }
       },
       "detect": {
@@ -2929,7 +2940,8 @@
               "sha256": "479d5ed8b021b97bac6bb0bb470972f302b3d9ddc1cad5d580379e55a6855741",
               "size": 1581815
             }
-          }
+          },
+          "needs_vcredist": "x64"
         }
       },
       "detect": {
@@ -2972,7 +2984,8 @@
               "size": 1394601
             }
           },
-          "dll_version": "1.1.1"
+          "dll_version": "1.1.1",
+          "needs_vcredist": "x64"
         }
       },
       "detect": {
@@ -3337,5 +3350,5 @@
       ]
     }
   ],
-  "generated": "2026-12-02T11:41:55Z"
+  "generated": "2026-12-02T14:29:27Z"
 }

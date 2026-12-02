@@ -79,7 +79,8 @@ class ModStatus:
     latest_version: str | None
     detected_via: str | None      # receipt | dll | file | None
     loader: LoaderState | None
-    missing_prereqs: list[dict] = field(default_factory=list)
+    missing_prereqs: list[dict] = field(default_factory=list)   # block the install
+    prereq_warnings: list[dict] = field(default_factory=list)   # missing, but don't block
 
     @property
     def loader_ok(self) -> bool:
@@ -103,6 +104,16 @@ def loader_state(game: DetectedGame, mod: ModDef, index: Index) -> LoaderState |
                        version is not None and satisfies_loader(version, req.get("version")))
 
 
+def all_prerequisites(game: DetectedGame, mod: ModDef) -> list[dict]:
+    """Manifest prerequisites + runtime checks derived from the game and the pinned release
+    (.NET 6 for MelonLoader on IL2CPP games, VC++ redist if the mod's native DLLs import it)."""
+    req = loader_requirement(mod) or {}
+    pinned = mod.raw.get("source", {}).get("pinned") or {}
+    return list(mod.raw.get("prerequisites", [])) + prereqs.runtime_prereqs(
+        il2cpp_melonloader=req.get("loader") == "melonloader" and bool(game.il2cpp),
+        needs_vcredist=pinned.get("needs_vcredist"), arch=game.arch)
+
+
 def latest_version(mod: ModDef) -> str | None:
     src = mod.raw.get("source", {})
     if src.get("pinned"):
@@ -116,10 +127,12 @@ def latest_version(mod: ModDef) -> str | None:
 
 def mod_status(game: DetectedGame, mod: ModDef, latest: str | None, index: Index) -> ModStatus:
     ls = loader_state(game, mod, index)
-    missing = prereqs.missing(game.path, mod.raw.get("prerequisites", []))
+    all_prereqs = all_prerequisites(game, mod)
+    missing = prereqs.missing(game.path, all_prereqs)
+    warns = prereqs.warnings(game.path, all_prereqs)
 
     def status(state, installed=None, via=None):
-        return ModStatus(state, installed, latest, via, ls, missing)
+        return ModStatus(state, installed, latest, via, ls, missing, warns)
 
     if not mod.supported:
         return status("unsupported")
@@ -218,7 +231,7 @@ def install_mod(game: DetectedGame, mod: ModDef, index: Index, progress: Progres
         raise RuntimeError("This mod needs a newer version of the installer.")
     gd = game.path
 
-    missing = prereqs.missing(gd, mod.raw.get("prerequisites", []))
+    missing = prereqs.missing(gd, all_prerequisites(game, mod))
     if missing:
         raise RuntimeError("Missing requirement: " + ", ".join(p["name"] for p in missing))
 

@@ -279,6 +279,9 @@ class InstallerApp:
         info_lines: list[ft.Control] = []
         for p in s.missing_prereqs:
             info_lines.append(self.link_line(ft.Icons.ERROR_OUTLINE, "#F85149", f"Missing: {p['name']}", p.get("url")))
+        for p in s.prereq_warnings:
+            info_lines.append(self.link_line(ft.Icons.WARNING_AMBER_ROUNDED, "#E3B341",
+                                             f"Not found: {p['name']}. {p.get('why', '')}".strip(), p.get("url")))
         for p in prereqs.hints(m.raw.get("prerequisites", [])):
             info_lines.append(self.link_line(ft.Icons.INFO_OUTLINE, MUTED, f"Also needs: {p['name']}", p.get("url")))
         if m.raw.get("warning") and s.state == "not_installed":
@@ -434,6 +437,7 @@ class InstallerApp:
         ))
 
     async def on_refresh(self, _=None) -> None:
+        prereqs.clear_cache()  # e.g. the user just installed .NET or the VC++ redistributable
         if not self.busy:
             await self.refresh()
 
