@@ -122,9 +122,19 @@ def pin(entry_name: str, src: dict, dll_names: list[str], force: bool) -> bool:
     tag = rel.get("tag_name", "")
     version = norm_version(tag)
     old = src.get("pinned") or {}
-    if old.get("tag") == tag and not force:
-        return False
     picked = pick_assets(src, rel)
+    if old.get("tag") == tag and not force:
+        # Same tag - but an asset may have been replaced (only possible without immutable releases).
+        same = True
+        for key, a in picked.items():
+            o = old.get("assets", {}).get(key, {})
+            digest = (a.get("digest") or "").removeprefix("sha256:")
+            if o.get("name") != a["name"] or o.get("size") not in (None, a.get("size")) \
+                    or (digest and digest != o.get("sha256")):
+                same = False
+        if same:
+            return False
+        print(f"  ! {entry_name}: assets of {tag} changed since they were pinned")
     pinned = {"version": version, "tag": tag, "published": rel.get("published_at"), "assets": {}}
     with tempfile.TemporaryDirectory() as td:
         files = []
