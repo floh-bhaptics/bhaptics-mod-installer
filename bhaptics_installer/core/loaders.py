@@ -62,7 +62,8 @@ class Loader:
         asset = net.resolve_source(self.d["source"])["main"]
         progress(0.0, f"Downloading {self.name}…")
         zip_path = paths.cache_dir() / f"loader-{self.id}-{asset.version or 'latest'}.zip"
-        net.download(asset.url, zip_path, lambda f: progress(f * 0.7, f"Downloading {self.name}…"))
+        net.download(asset.url, zip_path, lambda f: progress(f * 0.7, f"Downloading {self.name}…"),
+                     sha256=asset.sha256)
         if asset.sha256 and pe_info.sha256(zip_path) != asset.sha256:
             zip_path.unlink(missing_ok=True)
             raise RuntimeError(f"{self.name} download is corrupted (checksum mismatch). Please try again.")

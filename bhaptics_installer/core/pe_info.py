@@ -66,7 +66,7 @@ def read_mod_info(dll: Path) -> dict | None:
     Returns {'loader', 'name', 'version', ...} or None.
     """
     try:
-        pe = dnfile.dnPE(str(dll), fast_load=False)
+        pe = dnfile.dnPE(data=Path(dll).read_bytes(), fast_load=False)  # no file handle kept open
     except Exception:
         return None
     try:
@@ -100,10 +100,16 @@ read_melon_info = read_mod_info  # backwards compatible name
 
 # ---------------------------------------------------------------- Win32 resources / header
 
+def _load_pe(path: Path) -> pefile.PE:
+    """Parse from bytes in memory. pefile.PE(path) memory-maps the file and keeps it open until
+    close() - on Windows that blocks deleting/overwriting the file (WinError 32)."""
+    return pefile.PE(data=Path(path).read_bytes(), fast_load=True)
+
+
 def read_file_version(path: Path) -> str | None:
     """FileVersion from the fixed VERSIONINFO block, e.g. '0.7.3.0'."""
     try:
-        pe = pefile.PE(str(path), fast_load=True)
+        pe = _load_pe(path)
         pe.parse_data_directories([pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_RESOURCE"]])
         ffi = getattr(pe, "VS_FIXEDFILEINFO", None)
         if not ffi:
@@ -118,7 +124,7 @@ def read_string_info(path: Path) -> dict[str, str]:
     """StringFileInfo entries (CompanyName, LegalCopyright, ...)."""
     out: dict[str, str] = {}
     try:
-        pe = pefile.PE(str(path), fast_load=True)
+        pe = _load_pe(path)
         pe.parse_data_directories([pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_RESOURCE"]])
         for fi in getattr(pe, "FileInfo", None) or []:
             for entry in fi:
@@ -134,10 +140,17 @@ _MACHINES = {0x8664: "x64", 0x14C: "x86", 0xAA64: "arm64"}
 
 
 def pe_machine(path: Path) -> str | None:
+    """Only reads the PE header (first few KB), so it's cheap even for a 30 MB UnityPlayer.dll."""
     try:
-        pe = pefile.PE(str(path), fast_load=True)
-        return _MACHINES.get(pe.FILE_HEADER.Machine)
-    except (pefile.PEFormatError, OSError):
+        with open(path, "rb") as f:
+            head = f.read(4096)
+        if head[:2] != b"MZ":
+            return None
+        off = int.from_bytes(head[0x3C:0x40], "little")
+        if head[off:off + 4] != b"PE\0\0":
+            return None
+        return _MACHINES.get(int.from_bytes(head[off + 4:off + 6], "little"))
+    except OSError:
         return None
 
 

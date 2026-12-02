@@ -112,17 +112,29 @@ def resolve_source(src: dict) -> dict[str, ReleaseAsset]:
         raise
 
 
-def download(url: str, dest: Path, progress: Callable[[float], None] | None = None) -> Path:
+def download(url: str, dest: Path, progress: Callable[[float], None] | None = None,
+             sha256: str | None = None) -> Path:
+    """Download url to dest. If dest already exists with the expected SHA-256 (cache hit),
+    nothing is downloaded - this also avoids overwriting a file an antivirus is still scanning."""
+    import hashlib
+    import os
+    from .util import retry_on_lock
+    if sha256 and dest.exists():
+        h = hashlib.sha256(dest.read_bytes()).hexdigest()
+        if h == sha256.lower():
+            if progress:
+                progress(1.0)
+            return dest
     with _SESSION.get(url, stream=True, timeout=30) as r:
         r.raise_for_status()
         total = int(r.headers.get("Content-Length") or 0)
         done = 0
-        tmp = dest.with_suffix(dest.suffix + ".part")
+        tmp = dest.with_name(f"{dest.name}.{os.getpid()}.{int(time.time() * 1000)}.part")
         with open(tmp, "wb") as f:
             for chunk in r.iter_content(1 << 16):
                 f.write(chunk)
                 done += len(chunk)
                 if progress and total:
                     progress(done / total)
-        tmp.replace(dest)
+    retry_on_lock(lambda: tmp.replace(dest))
     return dest

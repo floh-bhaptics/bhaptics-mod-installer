@@ -48,3 +48,18 @@ def load_config() -> dict:
 def save_config(cfg: dict) -> None:
     p = app_data_dir() / _CONFIG_FILE
     p.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
+
+
+def log_file() -> Path:
+    return app_data_dir() / "installer.log"
+
+
+def setup_logging() -> None:
+    """Log to %LOCALAPPDATA%\\bHapticsModInstaller\\installer.log (rotated, max ~2 MB)."""
+    import logging
+    from logging.handlers import RotatingFileHandler
+    h = RotatingFileHandler(log_file(), maxBytes=1_000_000, backupCount=1, encoding="utf-8")
+    h.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s"))
+    root = logging.getLogger()
+    root.setLevel(logging.INFO)
+    root.addHandler(h)

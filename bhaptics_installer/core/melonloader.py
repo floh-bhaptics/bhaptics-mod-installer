@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Callable
 
 from . import net, paths, pe_info, receipt
-from .util import norm_version, safe_extract
+from .util import clear_readonly, norm_version, retry_on_lock, safe_extract
 
 REPO = "LavaGang/MelonLoader"
 PROXY_NAMES = ["version.dll", "winmm.dll", "winhttp.dll"]
@@ -45,7 +45,7 @@ def latest(arch: str = "x64") -> net.ReleaseAsset:
 
 def _remove_old(game_dir: Path) -> None:
     if (game_dir / "MelonLoader").exists():
-        shutil.rmtree(game_dir / "MelonLoader")
+        retry_on_lock(lambda: shutil.rmtree(game_dir / "MelonLoader"))
     for name in PROXY_NAMES:
         p = game_dir / name
         if not p.exists():
@@ -53,7 +53,8 @@ def _remove_old(game_dir: Path) -> None:
         # Never delete a genuine Microsoft DLL that a game ships itself.
         if "Microsoft" in pe_info.read_string_info(p).get("LegalCopyright", ""):
             continue
-        p.unlink()
+        clear_readonly(p)
+        retry_on_lock(p.unlink)
     for name in EXTRA_FILES:
         (game_dir / name).unlink(missing_ok=True)
 
@@ -70,7 +71,8 @@ def install(game_dir: Path, arch: str, progress: Progress, source: dict | None =
         asset = latest(arch)
     progress(0.0, "Downloading MelonLoader…")
     zip_path = paths.cache_dir() / f"MelonLoader.{arch}.{asset.version or 'latest'}.zip"
-    net.download(asset.url, zip_path, lambda f: progress(f * 0.7, "Downloading MelonLoader…"))
+    net.download(asset.url, zip_path, lambda f: progress(f * 0.7, "Downloading MelonLoader…"),
+                 sha256=asset.sha256)
     if asset.sha256 and pe_info.sha256(zip_path) != asset.sha256:
         zip_path.unlink(missing_ok=True)
         raise RuntimeError("MelonLoader download is corrupted (checksum mismatch). Please try again.")

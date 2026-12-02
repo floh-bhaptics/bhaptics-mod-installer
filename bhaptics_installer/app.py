@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+import logging
 import os
 import subprocess
 import sys
@@ -16,6 +17,8 @@ from .core import icons, installer, manifests, paths, prereqs
 from .core.games import DetectedGame
 from .core.installer import ModStatus
 from .core.manifests import Index, ModDef
+
+log = logging.getLogger("bhaptics_installer")
 
 ACCENT = "#18B6C9"
 MUTED = ft.Colors.ON_SURFACE_VARIANT
@@ -129,6 +132,8 @@ class InstallerApp:
                 ft.OutlinedButton(content="Add game folder", icon=ft.Icons.CREATE_NEW_FOLDER_OUTLINED,
                                   on_click=self.on_add_folder),
                 ft.IconButton(ft.Icons.LIST_ALT, tooltip="All supported games", on_click=self.on_show_supported),
+                ft.IconButton(ft.Icons.DESCRIPTION_OUTLINED, tooltip="Open the log file (for bug reports)",
+                              on_click=lambda _: open_path(str(paths.log_file()))),
                 ft.IconButton(ft.Icons.REFRESH, tooltip="Rescan games and check for updates",
                               on_click=self.on_refresh),
             ],
@@ -141,6 +146,8 @@ class InstallerApp:
         """Runs in a worker thread: index, store scan, version checks, thumbnails."""
         index = manifests.load_index(os.environ.get("BHMI_LOCAL_MANIFESTS"))
         detected = games_mod.detect_games(index, self.config.get("manual_games", []))
+        log.info("Index: %s (signed=%s, serial=%s); games found: %s", index.origin, index.signed, index.serial,
+                 "; ".join(f"{g.game.id} [{g.store}] {g.path}" for g in detected) or "none")
         latest_cache: dict[str, str | None] = {}
         entries = []
         for g in detected:
@@ -360,19 +367,33 @@ class InstallerApp:
         self._set_busy(True)
         try:
             res = await asyncio.to_thread(installer.install_mod, ge.game, me.mod, self.index, self._progress_cb)
+            log.info("Installed %s %s into %s", me.mod.id, res.version, ge.game.path)
             msg = f"{me.mod.name} v{res.version} installed."
             if res.opened:
                 msg += f" A setup window opened ({', '.join(res.opened)}) - follow the steps there."
             elif ge.game.il2cpp and me.status.loader and not me.status.loader.version:
                 msg += f" The first start with {me.status.loader.name} can take a few minutes."
             self.toast(msg)
-        except PermissionError:
-            self.toast("Could not write to the game folder. Please close the game and try again.", error=True)
+        except PermissionError as ex:
+            log.exception("Install of %s into %s failed", me.mod.id, ge.game.path)
+            self.toast(self.permission_message(ex, ge), error=True)
         except Exception as ex:  # show anything else to the user instead of failing silently
-            self.toast(f"Installation failed: {ex}", error=True)
+            log.exception("Install of %s into %s failed", me.mod.id, ge.game.path)
+            self.toast(f"Installation failed: {ex} (details in installer.log)", error=True)
         finally:
             self._set_busy(False)
             await self.refresh()
+
+    def permission_message(self, ex: PermissionError, ge: GameEntry) -> str:
+        f = getattr(ex, "filename", None) or "?"
+        where = str(f).lower()
+        if where.startswith(str(paths.cache_dir()).lower()):
+            return (f"Windows denied access to a downloaded file ({Path(f).name}). This is usually an "
+                    "antivirus still scanning it - please try again in a moment.")
+        hint = "Make sure the game is fully closed (check Task Manager for leftover game processes)."
+        if "program files" in where and "steam" not in where:
+            hint = "This folder needs administrator rights: start the installer with \"Run as administrator\"."
+        return f"Windows denied access to {f}. {hint} Details in installer.log."
 
     def confirm_uninstall(self, ge: GameEntry, me: ModEntry) -> None:
         async def do_it(_):
@@ -381,8 +402,9 @@ class InstallerApp:
                 await asyncio.to_thread(installer.uninstall_mod, ge.game, me.mod)
                 loader = f" {me.status.loader.name} was left in place." if me.status.loader else ""
                 self.toast(f"{me.mod.name} removed.{loader}")
-            except PermissionError:
-                self.toast("Could not remove the files. Please close the game and try again.", error=True)
+            except PermissionError as ex:
+                log.exception("Uninstall of %s from %s failed", me.mod.id, ge.game.path)
+                self.toast(self.permission_message(ex, ge), error=True)
             await self.refresh()
 
         self.page.show_dialog(ft.AlertDialog(
@@ -429,6 +451,8 @@ class InstallerApp:
 
 
 async def main(page: ft.Page) -> None:
+    paths.setup_logging()
+    log.info("bHaptics Mod Installer %s started", __version__)
     app = InstallerApp(page)
     app.build()
     await app.refresh()

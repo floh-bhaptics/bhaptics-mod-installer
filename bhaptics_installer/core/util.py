@@ -1,6 +1,9 @@
 from __future__ import annotations
 
 import fnmatch
+import os
+import stat
+import time
 import zipfile
 from pathlib import Path, PurePosixPath
 from typing import Callable
@@ -83,9 +86,8 @@ def safe_extract(zip_path: Path, dest: Path, include: list[str] | None = None,
                     kept.append(target)
                 continue
             make_dirs(target.parent, created_dirs)
-            with z.open(m) as src, open(target, "wb") as out:
-                while chunk := src.read(1 << 20):
-                    out.write(chunk)
+            with z.open(m) as src:
+                write_file(target, src)
             written.append(target)
             if progress:
                 progress((i + 1) / len(members))
@@ -110,3 +112,33 @@ def make_dirs(d: Path, created: set[Path] | None = None) -> None:
     d.mkdir(parents=True, exist_ok=True)
     if created is not None:
         created.update(missing)
+
+
+def retry_on_lock(fn, attempts: int = 6, delay: float = 0.5):
+    """Run fn(); on PermissionError wait and retry. Antivirus scanners often hold freshly
+    written DLLs/ZIPs open for a moment, which makes Windows deny access briefly."""
+    for i in range(attempts):
+        try:
+            return fn()
+        except PermissionError:
+            if i == attempts - 1:
+                raise
+            time.sleep(delay * (i + 1))
+
+
+def clear_readonly(path: Path) -> None:
+    try:
+        if path.exists() and not os.access(path, os.W_OK):
+            os.chmod(path, stat.S_IWRITE | stat.S_IREAD)
+    except OSError:
+        pass
+
+
+def write_file(target: Path, src) -> None:
+    """Write a stream to target, coping with read-only files and short-lived locks."""
+    clear_readonly(target)
+    data = src.read()
+    def _write():
+        with open(target, "wb") as out:
+            out.write(data)
+    retry_on_lock(_write)

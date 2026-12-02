@@ -8,6 +8,7 @@ Status detection order (first hit wins):
 """
 from __future__ import annotations
 
+import logging
 import re
 import shutil
 import subprocess
@@ -20,9 +21,11 @@ from . import net, paths, pe_info, prereqs, receipt
 from .games import DetectedGame
 from .loaders import get_loader
 from .manifests import Index, ModDef
-from .util import is_newer, make_dirs, norm_version, safe_extract, satisfies_loader
+from .util import (clear_readonly, is_newer, make_dirs, norm_version, retry_on_lock, safe_extract,
+                   satisfies_loader)
 
 Progress = Callable[[float, str], None]
+log = logging.getLogger("bhaptics_installer")
 
 
 # =========================================================================== helpers
@@ -37,6 +40,11 @@ def _inside(game_dir: Path, rel: str) -> Path:
     if game_dir.resolve() not in t.parents and t != game_dir.resolve():
         raise RuntimeError(f"Manifest path escapes the game folder: {rel}")
     return t
+
+
+def _remove(p: Path) -> None:
+    clear_readonly(p)
+    retry_on_lock(lambda: p.unlink(missing_ok=True))
 
 
 def _detect(mod: ModDef) -> dict:
@@ -222,6 +230,8 @@ def install_mod(game: DetectedGame, mod: ModDef, index: Index, progress: Progres
         lbase = _inside(gd, req.get("path", "."))
         current = loader.installed_version(lbase, gd)
         if current is None or not satisfies_loader(current, req.get("version")):
+            log.info("%s: %s %s found, mod needs %s -> installing %s", mod.id, loader.name,
+                     current or "not", req.get("version") or "any version", loader.name)
             loader.install(lbase, game.arch, lambda f, msg: progress(f * 0.5, msg), gd)
             current = loader.installed_version(lbase, gd)
             if current is None or not satisfies_loader(current, req.get("version")):
@@ -240,7 +250,7 @@ def install_mod(game: DetectedGame, mod: ModDef, index: Index, progress: Progres
         frac = (i, len(assets))
         progress(base, f"Downloading {mod.name}…")
         net.download(asset.url, dest, lambda f, frac=frac: progress(
-            base + scale * 0.6 * (frac[0] + f) / frac[1], f"Downloading {mod.name}…"))
+            base + scale * 0.6 * (frac[0] + f) / frac[1], f"Downloading {mod.name}…"), sha256=asset.sha256)
         if asset.sha256 and pe_info.sha256(dest) != asset.sha256:
             dest.unlink(missing_ok=True)
             raise RuntimeError("Download is corrupted (checksum mismatch). Please try again.")
@@ -250,7 +260,7 @@ def install_mod(game: DetectedGame, mod: ModDef, index: Index, progress: Progres
 
     # 3. steps (first remove files of older versions that had different names)
     for rel in mod.raw.get("replaces", []):
-        _inside(gd, rel).unlink(missing_ok=True)
+        _remove(_inside(gd, rel))
     progress(base + scale * 0.6, f"Installing {mod.name}…")
     written: list[Path] = []
     kept: list[Path] = []        # user-editable files: part of the mod, but not hash-checked
@@ -277,7 +287,8 @@ def install_mod(game: DetectedGame, mod: ModDef, index: Index, progress: Progres
         elif action == "copy":
             target = _inside(gd, step.get("to", ".")) / step.get("name", names[key])
             make_dirs(target.parent, created)
-            shutil.copy2(src, target)
+            clear_readonly(target)
+            retry_on_lock(lambda s=src, t=target: shutil.copy2(s, t))
             written.append(target)
         elif action == "mkdir":
             make_dirs(_inside(gd, step["path"]), created)
@@ -297,7 +308,7 @@ def install_mod(game: DetectedGame, mod: ModDef, index: Index, progress: Progres
     new_files = {_rel(gd, p) for p in written + kept}
     old_files = receipt.load(gd)["mods"].get(mod.id, {}).get("files", {})
     for rel in set(old_files) - new_files:
-        (gd / rel).unlink(missing_ok=True)
+        _remove(gd / rel)
 
     # 5. receipt: release tag is what updates are compared against; the DLL's own
     #    version is stored too, which helps spot releases where the two disagree.
@@ -326,7 +337,7 @@ def uninstall_mod(game: DetectedGame, mod: ModDef) -> None:
     entry = receipt.load(gd)["mods"].get(mod.id)
     if entry:
         for rel in entry.get("files", {}):
-            (gd / rel).unlink(missing_ok=True)
+            _remove(gd / rel)
         for ln in entry.get("lines", []):
             f = gd / ln["file"]
             if f.exists():
@@ -337,7 +348,7 @@ def uninstall_mod(game: DetectedGame, mod: ModDef) -> None:
     else:
         det = _detect(mod)  # manually installed: we only know the main file(s) for sure
         for rel in det.get("dll", []) + det.get("file", []):
-            (gd / rel).unlink(missing_ok=True)
+            _remove(gd / rel)
     for rel in mod.raw.get("uninstall_remove", []):  # folders the mod creates at runtime (venv, logs)
         p = _inside(gd, rel)
         if p.is_dir():
