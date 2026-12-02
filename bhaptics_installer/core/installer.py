@@ -43,7 +43,14 @@ def _detect(mod: ModDef) -> dict:
     d = dict(mod.raw.get("detect", {}))
     if "melon_dll" in d:  # schema-1 name
         d.setdefault("dll", d.pop("melon_dll"))
+    for key in ("dll", "file"):  # a single path or a list (current name first, then old names)
+        if isinstance(d.get(key), str):
+            d[key] = [d[key]]
     return d
+
+
+def _first_existing(gd: Path, rels: list[str] | None) -> str | None:
+    return next((r for r in rels or [] if (gd / r).exists()), None)
 
 
 # =========================================================================== status
@@ -90,6 +97,8 @@ def loader_state(game: DetectedGame, mod: ModDef, index: Index) -> LoaderState |
 
 def latest_version(mod: ModDef) -> str | None:
     src = mod.raw.get("source", {})
+    if src.get("pinned"):
+        return norm_version(src["pinned"].get("version"))
     try:
         assets = net.resolve_source(src)
     except RuntimeError:
@@ -123,11 +132,17 @@ def mod_status(game: DetectedGame, mod: ModDef, latest: str | None, index: Index
             return status("installed", installed, "receipt")
 
     det = _detect(mod)
-    if det.get("dll") and (game.path / det["dll"]).exists():
-        info = pe_info.read_mod_info(game.path / det["dll"]) or {}
-        installed = norm_version(info.get("version")) or pe_info.read_file_version(game.path / det["dll"])
-        return status("update" if is_newer(latest, installed) else "installed", installed, "dll")
-    if det.get("file") and (game.path / det["file"]).exists():
+    dll = _first_existing(game.path, det.get("dll"))
+    if dll:
+        info = pe_info.read_mod_info(game.path / dll) or {}
+        installed = norm_version(info.get("version")) or pe_info.read_file_version(game.path / dll)
+        # Compare DLL version with the DLL version of the latest release, not with its tag
+        latest_dll = norm_version((mod.raw.get("source", {}).get("pinned") or {}).get("dll_version"))
+        newer = is_newer(latest_dll, installed) if latest_dll else is_newer(latest, installed)
+        if dll != det["dll"][0]:
+            newer = True  # an old DLL name is installed -> the update replaces it
+        return status("update" if newer else "installed", installed, "dll")
+    if _first_existing(game.path, det.get("file")):
         return status("installed", None, "file")
 
     return status("not_installed")
@@ -166,6 +181,20 @@ def run_detached(script: Path) -> None:
         return
     subprocess.Popen(["cmd.exe", "/c", script.name], cwd=str(script.parent),
                      creationflags=subprocess.CREATE_NEW_CONSOLE)
+
+
+def planned_scripts(game: DetectedGame, mod: ModDef) -> list[str]:
+    """Scripts an install/update of this mod would run right now (for the confirmation dialog)."""
+    out = []
+    for step in mod.raw.get("steps", []):
+        if step.get("action") != "run":
+            continue
+        if step.get("unless_exists") and (game.path / step["unless_exists"]).exists():
+            continue
+        if step.get("only_if_exists") and not (game.path / step["only_if_exists"]).exists():
+            continue
+        out.append(Path(step["file"]).name)
+    return out
 
 
 @dataclass
@@ -217,7 +246,9 @@ def install_mod(game: DetectedGame, mod: ModDef, index: Index, progress: Progres
     default_key = next(iter(files))
     version = norm_version(next(iter(assets.values())).version)
 
-    # 3. steps
+    # 3. steps (first remove files of older versions that had different names)
+    for rel in mod.raw.get("replaces", []):
+        _inside(gd, rel).unlink(missing_ok=True)
     progress(base + scale * 0.6, f"Installing {mod.name}…")
     written: list[Path] = []
     kept: list[Path] = []        # user-editable files: part of the mod, but not hash-checked
@@ -270,8 +301,9 @@ def install_mod(game: DetectedGame, mod: ModDef, index: Index, progress: Progres
     #    version is stored too, which helps spot releases where the two disagree.
     det = _detect(mod)
     dll_version = None
-    if det.get("dll") and (gd / det["dll"]).exists():
-        dll_version = norm_version((pe_info.read_mod_info(gd / det["dll"]) or {}).get("version"))
+    dll = _first_existing(gd, det.get("dll"))
+    if dll:
+        dll_version = norm_version((pe_info.read_mod_info(gd / dll) or {}).get("version"))
     version = version or dll_version
     hashes = {_rel(gd, p): pe_info.sha256(p) for p in written}
     hashes.update({_rel(gd, p): None for p in kept})
@@ -301,10 +333,9 @@ def uninstall_mod(game: DetectedGame, mod: ModDef) -> None:
                 f.write_text("\n".join(kept) + "\n", encoding="utf-8")
         receipt.remove_mod(gd, mod.id)
     else:
-        det = _detect(mod)  # manually installed: we only know the main file for sure
-        for key in ("dll", "file"):
-            if det.get(key):
-                (gd / det[key]).unlink(missing_ok=True)
+        det = _detect(mod)  # manually installed: we only know the main file(s) for sure
+        for rel in det.get("dll", []) + det.get("file", []):
+            (gd / rel).unlink(missing_ok=True)
     for rel in mod.raw.get("uninstall_remove", []):  # folders the mod creates at runtime (venv, logs)
         p = _inside(gd, rel)
         if p.is_dir():

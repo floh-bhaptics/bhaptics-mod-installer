@@ -77,11 +77,23 @@ def resolve_github_asset(repo: str, asset_name: str | None = None,
 def resolve_source(src: dict) -> dict[str, ReleaseAsset]:
     """Resolve a manifest `source` block to {asset key: ReleaseAsset}.
 
+    pinned:         {"version", "assets": {key: {"url", "sha256"}}} - used whenever present; the
+                    installer then never asks GitHub what "latest" is and checks every hash
     github_release: "asset" (exact), "asset_pattern" (glob, needs the API) or "assets" (list of names)
                     optional "fallback_url"/"fallback_version" if the API is unavailable
     url:            fixed "url" (+ "version"), e.g. a pinned loader build
     The key is the asset name (or the pattern / "main") - steps refer to it with "asset".
     """
+    pinned = src.get("pinned")
+    if pinned:  # exact version, URL and SHA-256 written by scripts/update_index.py
+        out = {}
+        for key, a in pinned.get("assets", {}).items():
+            if not a.get("sha256"):
+                raise RuntimeError("Pinned asset without SHA-256 in the index - refusing to download.")
+            out[key] = ReleaseAsset(pinned.get("version"), a["url"], a["sha256"].lower())
+        if not out:
+            raise RuntimeError("Pinned source without assets in the index.")
+        return out
     t = src.get("type")
     if t == "url":
         return {"main": ReleaseAsset(src.get("version"), src["url"], src.get("sha256"))}

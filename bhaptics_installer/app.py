@@ -160,7 +160,10 @@ class InstallerApp:
         origin = {"remote": "Mod list is up to date", "cache": "Offline - using the last downloaded mod list",
                   "bundled": "Using the built-in mod list", "local": "Using local manifests (dev mode)"}
         n_mods = len(self.index.mods)
-        self.subtitle.value = f"v{__version__}  ·  {origin[self.index.origin]}  ·  {n_mods} mod(s) available"
+        trust = "" if self.index.origin == "local" else ("  ·  signed" if self.index.signed else "  ·  unsigned")
+        self.subtitle.value = f"v{__version__}  ·  {origin[self.index.origin]}  ·  {n_mods} mod(s) available{trust}"
+        if self.index.problem:
+            self.toast(f"{self.index.problem} The downloaded mod list was ignored.", error=True)
         self.render()
 
     # ---------------------------------------------------------------- rendering
@@ -328,19 +331,30 @@ class InstallerApp:
     async def run_install(self, ge: GameEntry, me: ModEntry) -> None:
         if self.busy:
             return
+        parts: list[ft.Control] = []
         warning = me.mod.raw.get("warning")
         if warning and me.status.state == "not_installed":
-            async def go(_):
-                self.page.pop_dialog()
-                await self._do_install(ge, me)
-            self.page.show_dialog(ft.AlertDialog(
-                title=ft.Text(f"Install {me.mod.name}?"),
-                content=ft.Text(warning),
-                actions=[ft.TextButton(content="Cancel", on_click=lambda _: self.page.pop_dialog()),
-                         ft.FilledButton(content="Install anyway", on_click=go)],
-            ))
+            parts.append(ft.Text(warning))
+        scripts = installer.planned_scripts(ge.game, me.mod)
+        if scripts:  # every install/update that runs a script asks first, not only the first one
+            parts.append(ft.Text("The installer will run these scripts from the mod in a console window:",
+                                 weight=ft.FontWeight.W_600))
+            parts += [ft.Text(f"•  {s}", font_family="Consolas") for s in scripts]
+            parts.append(ft.Text("Only continue if you trust this mod.", color=MUTED, size=12))
+        if not parts:
+            await self._do_install(ge, me)
             return
-        await self._do_install(ge, me)
+
+        async def go(_):
+            self.page.pop_dialog()
+            await self._do_install(ge, me)
+        verb = "Update" if me.status.state == "update" else "Install"
+        self.page.show_dialog(ft.AlertDialog(
+            title=ft.Text(f"{verb} {me.mod.name}?"),
+            content=ft.Container(ft.Column(parts, tight=True, spacing=8), width=480),
+            actions=[ft.TextButton(content="Cancel", on_click=lambda _: self.page.pop_dialog()),
+                     ft.FilledButton(content=f"{verb} anyway", on_click=go)],
+        ))
 
     async def _do_install(self, ge: GameEntry, me: ModEntry) -> None:
         self._set_busy(True)

@@ -1,0 +1,191 @@
+"""Pin every mod in manifests/index.json to its latest GitHub release (version, URL, SHA-256).
+
+    python scripts/update_index.py                    # re-pin mods whose release changed
+    python scripts/update_index.py --only rdr-bhaptics
+    python scripts/update_index.py --loaders          # also move loaders to their latest release
+    python scripts/update_index.py --force            # re-download and re-hash everything
+
+Afterwards: review the diff (git diff manifests/index.json), then sign:
+    python scripts/sign_index.py sign
+
+Set GITHUB_TOKEN (any classic/fine-grained token with public read access) to avoid the
+60 requests/hour limit for anonymous API calls.
+
+Which release asset belongs to a mod is described in its "source":
+    "asset": "Exact.zip" | "asset_pattern": "*.zip" | "assets": ["a.dll", "b.dll"]
+    loaders only: "arch_assets": {"x64": "MelonLoader.x64.zip", "x86": "MelonLoader.x86.zip"}
+"""
+from __future__ import annotations
+
+import argparse
+import fnmatch
+import hashlib
+import json
+import os
+import sys
+import tempfile
+import time
+import zipfile
+from pathlib import Path
+
+import requests
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from bhaptics_installer.core import pe_info  # noqa: E402
+from bhaptics_installer.core.util import norm_version  # noqa: E402
+
+INDEX = ROOT / "manifests" / "index.json"
+S = requests.Session()
+S.headers["Accept"] = "application/vnd.github+json"
+if os.environ.get("GITHUB_TOKEN"):
+    S.headers["Authorization"] = f"Bearer {os.environ['GITHUB_TOKEN']}"
+
+
+def latest_release(repo: str) -> dict:
+    r = S.get(f"https://api.github.com/repos/{repo}/releases/latest", timeout=20)
+    r.raise_for_status()
+    return r.json()
+
+
+def pick_assets(src: dict, release: dict) -> dict[str, dict]:
+    assets = release.get("assets", [])
+    by_name = {a["name"]: a for a in assets}
+
+    def one(pred, what) -> dict:
+        hits = [a for a in assets if pred(a["name"])]
+        if len(hits) != 1:
+            raise RuntimeError(f"{what}: expected exactly one matching asset, found "
+                               f"{[a['name'] for a in hits] or 'none'} in {release.get('tag_name')}")
+        return hits[0]
+
+    if "arch_assets" in src:
+        return {arch: one(lambda n, x=name: n == x, name) for arch, name in src["arch_assets"].items()}
+    if "assets" in src:
+        missing = [n for n in src["assets"] if n not in by_name]
+        if missing:
+            raise RuntimeError(f"assets {missing} not in release {release.get('tag_name')}")
+        return {n: by_name[n] for n in src["assets"]}
+    if "asset_pattern" in src:
+        pat = src["asset_pattern"].lower()
+        return {"main": one(lambda n: fnmatch.fnmatch(n.lower(), pat), src["asset_pattern"])}
+    return {"main": one(lambda n: n == src["asset"], src["asset"])}
+
+
+def download(url: str, dest: Path) -> str:
+    h = hashlib.sha256()
+    with S.get(url, stream=True, timeout=60, headers={"Accept": "application/octet-stream"}) as r:
+        r.raise_for_status()
+        with open(dest, "wb") as f:
+            for chunk in r.iter_content(1 << 16):
+                f.write(chunk)
+                h.update(chunk)
+    return h.hexdigest()
+
+
+def dll_version_of(files: list[Path], dll_names: list[str]) -> str | None:
+    """Version from MelonInfo/BepInPlugin of the mod's main DLL inside the downloaded assets."""
+    wanted = {Path(n).name.lower() for n in dll_names}
+    with tempfile.TemporaryDirectory() as td:
+        for f in files:
+            candidates: list[Path] = []
+            if f.suffix.lower() == ".dll":
+                candidates = [f]
+            elif zipfile.is_zipfile(f):
+                with zipfile.ZipFile(f) as z:
+                    for n in z.namelist():
+                        base = n.replace("\\", "/").rsplit("/", 1)[-1]
+                        if base.lower() in wanted:
+                            p = Path(td) / base
+                            p.write_bytes(z.read(n))
+                            candidates.append(p)
+            for c in candidates:
+                if c.name.lower() in wanted:
+                    info = pe_info.read_mod_info(c)
+                    if info and info.get("version"):
+                        return norm_version(info["version"])
+    return None
+
+
+def pin(entry_name: str, src: dict, dll_names: list[str], force: bool) -> bool:
+    """Update src["pinned"] in place. Returns True if something changed."""
+    if src.get("type") == "url":  # fixed URL (e.g. a pinned loader build): just hash it
+        if src.get("pinned") and not force:
+            return False
+        with tempfile.TemporaryDirectory() as td:
+            sha = download(src["url"], Path(td) / "a")
+        src["pinned"] = {"version": src.get("version"), "assets": {"main": {"url": src["url"], "sha256": sha}}}
+        print(f"  {entry_name}: pinned {src['url']}")
+        return True
+
+    rel = latest_release(src["repo"])
+    tag = rel.get("tag_name", "")
+    version = norm_version(tag)
+    old = src.get("pinned") or {}
+    if old.get("tag") == tag and not force:
+        return False
+    picked = pick_assets(src, rel)
+    pinned = {"version": version, "tag": tag, "published": rel.get("published_at"), "assets": {}}
+    with tempfile.TemporaryDirectory() as td:
+        files = []
+        for key, a in picked.items():
+            dest = Path(td) / a["name"]
+            sha = download(a["browser_download_url"], dest)
+            digest = (a.get("digest") or "").removeprefix("sha256:")
+            if digest and digest != sha:
+                raise RuntimeError(f"{entry_name}: GitHub digest and downloaded file differ for {a['name']}!")
+            pinned["assets"][key] = {"name": a["name"], "url": a["browser_download_url"],
+                                     "sha256": sha, "size": dest.stat().st_size}
+            files.append(dest)
+        if dll_names:
+            dv = dll_version_of(files, dll_names)
+            pinned["dll_version"] = dv
+            if dv and version and dv != version:
+                print(f"  ! {entry_name}: release {tag} contains DLL version {dv}")
+            if dll_names and dv is None:
+                print(f"  ! {entry_name}: main DLL {dll_names} not found in the release assets")
+    src["pinned"] = pinned
+    print(f"  {entry_name}: {old.get('tag', '-')} -> {tag}")
+    return True
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--only", nargs="*", help="mod ids to update")
+    ap.add_argument("--loaders", action="store_true", help="also update loaders")
+    ap.add_argument("--force", action="store_true")
+    args = ap.parse_args()
+
+    idx = json.loads(INDEX.read_text(encoding="utf-8"))
+    changed = False
+    errors = 0
+    for m in idx["mods"]:
+        if args.only and m["id"] not in args.only:
+            continue
+        det = m.get("detect", {}).get("dll", [])
+        try:
+            changed |= pin(m["id"], m["source"], [det] if isinstance(det, str) else det, args.force)
+        except (requests.RequestException, RuntimeError) as ex:
+            errors += 1
+            print(f"  ERROR {m['id']}: {ex}")
+    if args.loaders:
+        for lid, ld in idx.get("loaders", {}).items():
+            if "source" in ld:
+                try:
+                    changed |= pin(f"loader {lid}", ld["source"], [], args.force)
+                except (requests.RequestException, RuntimeError) as ex:
+                    errors += 1
+                    print(f"  ERROR loader {lid}: {ex}")
+    if changed:
+        idx["serial"] = int(time.time())
+        idx["generated"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        INDEX.write_text(json.dumps(idx, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"\nWrote {INDEX} (serial {idx['serial']}). Review it, then run: python scripts/sign_index.py sign")
+    else:
+        print("\nNothing changed.")
+    if errors:
+        sys.exit(f"{errors} error(s)")
+
+
+if __name__ == "__main__":
+    main()

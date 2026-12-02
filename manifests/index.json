@@ -1,9 +1,37 @@
 {
   "schema": 2,
+  "serial": 1796210449,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
-      "name": "MelonLoader"
+      "name": "MelonLoader",
+      "source": {
+        "type": "github_release",
+        "repo": "LavaGang/MelonLoader",
+        "arch_assets": {
+          "x64": "MelonLoader.x64.zip",
+          "x86": "MelonLoader.x86.zip"
+        },
+        "pinned": {
+          "version": "0.7.3",
+          "tag": "v0.7.3",
+          "published": null,
+          "assets": {
+            "x64": {
+              "name": "MelonLoader.x64.zip",
+              "url": "https://github.com/LavaGang/MelonLoader/releases/download/v0.7.3/MelonLoader.x64.zip",
+              "sha256": "5b2b2f3d1cd42b59ec886c5bdc2663edae87a0097a4f4a8f58c0965a99dda416",
+              "size": 20155622
+            },
+            "x86": {
+              "name": "MelonLoader.x86.zip",
+              "url": "https://github.com/LavaGang/MelonLoader/releases/download/v0.7.3/MelonLoader.x86.zip",
+              "sha256": "f389672bc234ed134b878492f057527e7029b9022936bbf99ecd43d0d55f51c3",
+              "size": 19861489
+            }
+          }
+        }
+      }
     },
     "bepinex5": {
       "name": "BepInEx 5",
@@ -12,7 +40,20 @@
         "repo": "BepInEx/BepInEx",
         "asset_pattern": "BepInEx_win_x64_5.*.zip",
         "fallback_url": "https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.6/BepInEx_win_x64_5.4.23.6.zip",
-        "fallback_version": "5.4.23.6"
+        "fallback_version": "5.4.23.6",
+        "pinned": {
+          "version": "5.4.23.6",
+          "tag": "v5.4.23.6",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "BepInEx_win_x64_5.4.23.6.zip",
+              "url": "https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.6/BepInEx_win_x64_5.4.23.6.zip",
+              "sha256": "6c57a714a892efb4e9e1fef63d608a3391f30ec984031c465404e4ee381a0755",
+              "size": 642076
+            }
+          }
+        }
       },
       "detect": "BepInEx/core/BepInEx.dll",
       "version_from": "file_version",
@@ -25,7 +66,16 @@
       "source": {
         "type": "url",
         "version": "6.0.0-pre.2",
-        "url": "https://github.com/BepInEx/BepInEx/releases/download/v6.0.0-pre.2/BepInEx-Unity.IL2CPP-win-x64-6.0.0-pre.2.zip"
+        "url": "https://github.com/BepInEx/BepInEx/releases/download/v6.0.0-pre.2/BepInEx-Unity.IL2CPP-win-x64-6.0.0-pre.2.zip",
+        "pinned": {
+          "version": "6.0.0-pre.2",
+          "assets": {
+            "main": {
+              "url": "https://github.com/BepInEx/BepInEx/releases/download/v6.0.0-pre.2/BepInEx-Unity.IL2CPP-win-x64-6.0.0-pre.2.zip",
+              "sha256": "616ec7eb06cf11b2a0000e8fcef04d1b12bb58e84a2e0bdac9523234fc193ceb"
+            }
+          }
+        }
       },
       "detect": "BepInEx/core/BepInEx.Unity.IL2CPP.dll",
       "version_from": "file_version",
@@ -38,7 +88,16 @@
       "source": {
         "type": "url",
         "version": "3.0.1",
-        "url": "https://github.com/UE4SS-RE/RE-UE4SS/releases/download/v3.0.1/UE4SS_v3.0.1.zip"
+        "url": "https://github.com/UE4SS-RE/RE-UE4SS/releases/download/v3.0.1/UE4SS_v3.0.1.zip",
+        "pinned": {
+          "version": "3.0.1",
+          "assets": {
+            "main": {
+              "url": "https://github.com/UE4SS-RE/RE-UE4SS/releases/download/v3.0.1/UE4SS_v3.0.1.zip",
+              "sha256": "4b47d4bceddd2f561a4e395bfa00924ccfc945af576a2d0c613e6537846c57ec"
+            }
+          }
+        }
       },
       "detect": "UE4SS.dll",
       "version_from": "changelog",
@@ -754,7 +813,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/ABlindLegend_bhaptics",
-        "asset": "ABlindLegend_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.1",
+          "tag": "v1.0.1",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "ABlindLegend_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/ABlindLegend_bhaptics/releases/download/v1.0.1/ABlindLegend_bhaptics.zip",
+              "sha256": "46847ef4b1fccf8455037b7c1e776dd7e15f8c913254a5e71bfbd09bb0807b59",
+              "size": 30506
+            }
+          },
+          "dll_version": "1.0.1"
+        }
       },
       "detect": {
         "dll": "Mods/ABlindLegend_bhaptics.dll"
@@ -786,7 +859,27 @@
         "assets": [
           "AfterTheFall_bhaptics.dll",
           "bhaptics_library.dll"
-        ]
+        ],
+        "pinned": {
+          "version": "1.0.1",
+          "tag": "v1.0.1",
+          "published": null,
+          "assets": {
+            "AfterTheFall_bhaptics.dll": {
+              "name": "AfterTheFall_bhaptics.dll",
+              "url": "https://github.com/floh-bhaptics/AfterTheFall_bhaptics/releases/download/v1.0.1/AfterTheFall_bhaptics.dll",
+              "sha256": "6616a79ab1946220370ba115743e93d9f1f68f7bac72d522b8dc4fe6a62b5482",
+              "size": 91648
+            },
+            "bhaptics_library.dll": {
+              "name": "bhaptics_library.dll",
+              "url": "https://github.com/floh-bhaptics/AfterTheFall_bhaptics/releases/download/v1.0.1/bhaptics_library.dll",
+              "sha256": "dd6c79fd65ed4ab2b9d980a8813a7b5d577fb4d81b055d1d9360d966f368960a",
+              "size": 5036032
+            }
+          },
+          "dll_version": "1.0.1"
+        }
       },
       "detect": {
         "dll": "BepInEx/plugins/AfterTheFall_bhaptics.dll"
@@ -822,7 +915,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/AGAINST_bhaptics",
-        "asset": "AGAINST_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "2.0.0",
+          "tag": "v2.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "AGAINST_bhaptics_2.0.0.zip",
+              "url": "https://github.com/floh-bhaptics/AGAINST_bhaptics/releases/download/v2.0.0/AGAINST_bhaptics_2.0.0.zip",
+              "sha256": "2630c5799a2d00e3d85baa1b56b78b7d31fe4247654c1900cb5edc19e3684c53",
+              "size": 22912
+            }
+          },
+          "dll_version": "2.0.0"
+        }
       },
       "detect": {
         "dll": "Mods/AGAINST_bhaptics.dll"
@@ -851,7 +958,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/ArizonaSunshine_bhaptics",
-        "asset": "ArizonaSunshine_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "2.0.1",
+          "tag": "v2.0.1",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "ArizonaSunshine_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/ArizonaSunshine_bhaptics/releases/download/v2.0.1/ArizonaSunshine_bhaptics.zip",
+              "sha256": "38ca41b90b69d157a4bdb13f3750d9fcc4c74970a69ec2f1000c20fd578628e4",
+              "size": 14828
+            }
+          },
+          "dll_version": "2.0.1"
+        }
       },
       "detect": {
         "dll": "Mods/ArizonaSunshine_bhaptics.dll"
@@ -880,7 +1001,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/ArizonaSunshine2_bhaptics",
-        "asset": "ArizonaSunshine2_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.2.0",
+          "tag": "v1.2.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "ArizonaSunshine2_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/ArizonaSunshine2_bhaptics/releases/download/v1.2.0/ArizonaSunshine2_bhaptics.zip",
+              "sha256": "50ea00f3e706f928e18e869286b179f2ab724269777fc509997f535a78d1342f",
+              "size": 1395999
+            }
+          },
+          "dll_version": "1.2.0"
+        }
       },
       "detect": {
         "dll": "Mods/ArizonaSunshine2_bhaptics.dll"
@@ -910,7 +1045,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/ArkenAge_bhaptics",
-        "asset": "ArkenAge_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.3",
+          "tag": "v1.0.3",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "ArkenAge_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/ArkenAge_bhaptics/releases/download/v1.0.3/ArkenAge_bhaptics.zip",
+              "sha256": "f0809035f0405d7a59568643a2cecbe54e9cc2bbf683de1e818e4b60c61c3d66",
+              "size": 1386763
+            }
+          },
+          "dll_version": "1.0.3"
+        }
       },
       "detect": {
         "dll": "Mods/ArkenAge_bhaptics.dll"
@@ -939,7 +1088,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/AUDICA_bhaptics",
-        "asset": "AUDICA_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "2.0.0",
+          "tag": "v2.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "AUDICA_bhaptics_2.0.0.zip",
+              "url": "https://github.com/floh-bhaptics/AUDICA_bhaptics/releases/download/v2.0.0/AUDICA_bhaptics_2.0.0.zip",
+              "sha256": "7c39609c9c7e8299161849a61b2fe899110ad72b62c2a5e9b542825ab6c774b8",
+              "size": 15377
+            }
+          },
+          "dll_version": "2.0.0"
+        }
       },
       "detect": {
         "dll": "Mods/AUDICA_bhaptics.dll"
@@ -968,7 +1131,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/AudioTrip_bhaptics",
-        "asset": "AudioTrip_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "2.0.0",
+          "tag": "v2.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "AudioTrip_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/AudioTrip_bhaptics/releases/download/v2.0.0/AudioTrip_bhaptics.zip",
+              "sha256": "8d3bfae4813414b087ccf923ad08d1f28c70d0fddfbee0038569f792898ab55b",
+              "size": 1347486
+            }
+          },
+          "dll_version": "2.0.0"
+        }
       },
       "detect": {
         "dll": "Mods/AudioTrip_bhaptics.dll"
@@ -998,7 +1175,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/Barbaria_bhaptics",
-        "asset": "Barbaria_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "2.0.1",
+          "tag": "v2.0.1",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "Barbaria_bhaptics_2.0.1.zip",
+              "url": "https://github.com/floh-bhaptics/Barbaria_bhaptics/releases/download/v2.0.1/Barbaria_bhaptics_2.0.1.zip",
+              "sha256": "50da299de1b6968bdac0b099d3bf8d4dffbdad8721a2e2d81ce569232de70a07",
+              "size": 15213
+            }
+          },
+          "dll_version": "2.0.1"
+        }
       },
       "detect": {
         "dll": "Mods/Barbaria_bhaptics.dll"
@@ -1027,7 +1218,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/Bonelab_bhaptics",
-        "asset": "Bonelab_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "3.2.0",
+          "tag": "v3.2.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "Bonelab_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/Bonelab_bhaptics/releases/download/v3.2.0/Bonelab_bhaptics.zip",
+              "sha256": "e24413791ab6859e8675907d3ee24b6d504332751aa98e5e972478577086017a",
+              "size": 36845
+            }
+          },
+          "dll_version": "3.2.0"
+        }
       },
       "detect": {
         "dll": "Mods/Bonelab_bhaptics.dll"
@@ -1057,7 +1262,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/BoomBox_bhaptics",
-        "asset": "BoomBox_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "BoomBox_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/BoomBox_bhaptics/releases/download/v1.0.0/BoomBox_bhaptics.zip",
+              "sha256": "0e775aa218ded6af360812428d6454a3877c935888d1672a97e38225e569b424",
+              "size": 13317
+            }
+          },
+          "dll_version": "1.0.0"
+        }
       },
       "detect": {
         "dll": "Mods/BoomBox_bhaptics.dll"
@@ -1087,7 +1306,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/BrokenEdge_bhaptics",
-        "asset_pattern": "BrokenEdge_bhaptics_*.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.1.1",
+          "tag": "v1.1.1",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "BrokenEdge_bhaptics_1.1.1.zip",
+              "url": "https://github.com/floh-bhaptics/BrokenEdge_bhaptics/releases/download/v1.1.1/BrokenEdge_bhaptics_1.1.1.zip",
+              "sha256": "1b799a7cb64e623d3b30597ed348ffa5e11f5f26464a0e12888539ac097a3ebd",
+              "size": 11374
+            }
+          },
+          "dll_version": "1.1.1"
+        }
       },
       "detect": {
         "dll": "Mods/BrokenEdge_bhaptics.dll"
@@ -1117,7 +1350,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/BudgetCuts2_bhaptics",
-        "asset": "BudgetCuts2_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "2.1.1",
+          "tag": "v2.1.1",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "BudgetCuts2_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/BudgetCuts2_bhaptics/releases/download/v2.1.1/BudgetCuts2_bhaptics.zip",
+              "sha256": "779e3fceb87e946d55e09e7719f847ab777c36b5fa90dcba5b4d1636a2582801",
+              "size": 26379
+            }
+          },
+          "dll_version": "2.1.1"
+        }
       },
       "detect": {
         "dll": "Mods/BudgetCutsBhaptics.dll"
@@ -1146,7 +1393,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/CONVRGENCE_bhaptics",
-        "asset": "CONVRGENCE_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.5",
+          "tag": "v1.0.5",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "CONVRGENCE_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/CONVRGENCE_bhaptics/releases/download/v1.0.5/CONVRGENCE_bhaptics.zip",
+              "sha256": "af458b7e535c9c0da490a60e7e3ec5e5ee85192690ffa4447053c093de02e8b2",
+              "size": 1386262
+            }
+          },
+          "dll_version": "1.0.5"
+        }
       },
       "detect": {
         "dll": "Mods/CONVRGENCE_bhaptics.dll"
@@ -1175,7 +1436,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/CookingSimulatorVR_bhaptics",
-        "asset": "CookingSimulatorVR_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "2.0.0",
+          "tag": "v2.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "CookingSimulatorVR_bhaptics_2.0.0.zip",
+              "url": "https://github.com/floh-bhaptics/CookingSimulatorVR_bhaptics/releases/download/v2.0.0/CookingSimulatorVR_bhaptics_2.0.0.zip",
+              "sha256": "e1bdfec182d36c2b8edf5058253a1ca0682367c4c35fd09d81866aa2bf672733",
+              "size": 18800
+            }
+          },
+          "dll_version": "2.0.0"
+        }
       },
       "detect": {
         "dll": "Mods/CookingSimulatorVR_bhaptics.dll"
@@ -1204,7 +1479,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/DrunknBarFight_bhaptics",
-        "asset": "DrunknBarFight_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "2.0.0",
+          "tag": "v2.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "DrunknBarFight_bhaptics_2.0.0.zip",
+              "url": "https://github.com/floh-bhaptics/DrunknBarFight_bhaptics/releases/download/v2.0.0/DrunknBarFight_bhaptics_2.0.0.zip",
+              "sha256": "be5ab0fd256a36985cc38168f929d3104d2aba5ced35da4fe33f8247fccac485",
+              "size": 11803
+            }
+          },
+          "dll_version": "2.0.0"
+        }
       },
       "detect": {
         "dll": "Mods/DrunknBarFight_bhaptics.dll"
@@ -1233,7 +1522,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/ElvenAssassin_bhaptics",
-        "asset": "ElvenAssassin_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "2.0.0",
+          "tag": "v2.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "ElvenAssassin_bhaptics_2.0.0.zip",
+              "url": "https://github.com/floh-bhaptics/ElvenAssassin_bhaptics/releases/download/v2.0.0/ElvenAssassin_bhaptics_2.0.0.zip",
+              "sha256": "fb33f619bdff4aa4bef7d84e6b50a3c58f443a83bbbf12c11f115b622b0048d9",
+              "size": 11329
+            }
+          },
+          "dll_version": "2.0.0"
+        }
       },
       "detect": {
         "dll": "Mods/ElvenAssassin_bhaptics.dll"
@@ -1262,7 +1565,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/FalconAge_bhaptics",
-        "asset": "FalconAge_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "2.0.0",
+          "tag": "v2.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "FalconAge_bhaptics_2.0.0.zip",
+              "url": "https://github.com/floh-bhaptics/FalconAge_bhaptics/releases/download/v2.0.0/FalconAge_bhaptics_2.0.0.zip",
+              "sha256": "bad685a410fb2ea77588614527ec7419850973aaaf2f65085c0a01e88161ba3f",
+              "size": 24892
+            }
+          },
+          "dll_version": "2.0.0"
+        }
       },
       "detect": {
         "dll": "Mods/FalconAge_bhaptics.dll"
@@ -1291,7 +1608,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/FloorPlan2_bhaptics",
-        "asset": "FloorPlan2_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "2.0.0",
+          "tag": "v2.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "FloorPlan2_bhaptics_2.0.0.zip",
+              "url": "https://github.com/floh-bhaptics/FloorPlan2_bhaptics/releases/download/v2.0.0/FloorPlan2_bhaptics_2.0.0.zip",
+              "sha256": "4afb0d2e8d9ed65c103768d70e90e329458b8019b45bc023d408497c894b0371",
+              "size": 20802
+            }
+          },
+          "dll_version": "2.0.0"
+        }
       },
       "detect": {
         "dll": "Mods/FloorPlan2_bhaptics.dll"
@@ -1320,7 +1651,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/FruitNinjaVR_bhaptics",
-        "asset": "FruitNinjaVR_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "2.0.0",
+          "tag": "v2.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "FruitNinjaVR_bhaptics_2.0.0.zip",
+              "url": "https://github.com/floh-bhaptics/FruitNinjaVR_bhaptics/releases/download/v2.0.0/FruitNinjaVR_bhaptics_2.0.0.zip",
+              "sha256": "a9d31eb7920ea59ee9becc93206b5074b5d4abc8eb5997dbcf988c5b989fa1a9",
+              "size": 9329
+            }
+          },
+          "dll_version": "2.0.0"
+        }
       },
       "detect": {
         "dll": "Mods/FruitNinjaVR_bhaptics.dll"
@@ -1349,7 +1694,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/FruitNinjaVR2_bhaptics",
-        "asset": "FruitNinjaVR2_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "2.0.0",
+          "tag": "v2.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "FruitNinjaVR2_bhaptics_2.0.0.zip",
+              "url": "https://github.com/floh-bhaptics/FruitNinjaVR2_bhaptics/releases/download/v2.0.0/FruitNinjaVR2_bhaptics_2.0.0.zip",
+              "sha256": "5ae9aa1ffacb3421f91f200f738cd17ca48c2e617458bceb66c97781cce615f5",
+              "size": 11528
+            }
+          },
+          "dll_version": "2.0.0"
+        }
       },
       "detect": {
         "dll": "Mods/FruitNinjaVR2_bhaptics.dll"
@@ -1378,7 +1737,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/GorillaTag_bhaptics",
-        "asset": "GorillaTag_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "3.0.1",
+          "tag": "v3.0.1",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "GorillaTag_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/GorillaTag_bhaptics/releases/download/v3.0.1/GorillaTag_bhaptics.zip",
+              "sha256": "315fb0d4d087145f50dfb024f452275e9c7d646308e71480672142908752dcba",
+              "size": 1390627
+            }
+          },
+          "dll_version": "3.0.1"
+        }
       },
       "detect": {
         "dll": "BepInEx/plugins/bHaptics/GorillaTag_bhaptics.dll"
@@ -1407,7 +1780,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/GunClubVR_bhaptics",
-        "asset": "GunClubVR_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "2.0.0",
+          "tag": "v2.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "GunClubVR_bhaptics_2.0.0.zip",
+              "url": "https://github.com/floh-bhaptics/GunClubVR_bhaptics/releases/download/v2.0.0/GunClubVR_bhaptics_2.0.0.zip",
+              "sha256": "98d4d4763e41be3481326cbbcf62aacdfa4859e7da070ac5a1eb70a5b25c0b88",
+              "size": 19989
+            }
+          },
+          "dll_version": "2.0.0"
+        }
       },
       "detect": {
         "dll": "Mods/GunClubVR_bhaptics.dll"
@@ -1436,7 +1823,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/GunmanContracts_bhaptics",
-        "asset": "GunmanContracts_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.3.0",
+          "tag": "v1.3.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "GunmanContracts_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/GunmanContracts_bhaptics/releases/download/v1.3.0/GunmanContracts_bhaptics.zip",
+              "sha256": "20ab1899a681a4b3bfcfad2a29908752261acb1dbc07cf913a17aaad687441f0",
+              "size": 1386668
+            }
+          },
+          "dll_version": "1.2.0"
+        }
       },
       "detect": {
         "dll": "Mods/GunmanContracts_bhaptics.dll"
@@ -1465,7 +1866,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/H3VR_bhaptics",
-        "asset": "H3VR_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.2.1",
+          "tag": "v1.2.1",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "H3VR_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/H3VR_bhaptics/releases/download/v1.2.1/H3VR_bhaptics.zip",
+              "sha256": "87363a69a6c998be2aa354efde92bbb3998e35beb09907060f36c7d96f6c79f7",
+              "size": 242558
+            }
+          },
+          "dll_version": "1.0"
+        }
       },
       "detect": {
         "dll": "BepInEx/plugins/H3VR_bhaptics/H3VR_bhaptics.dll"
@@ -1488,7 +1903,7 @@
       "author": "floh-bhaptics",
       "description": "",
       "homepage": "https://github.com/floh-bhaptics/IExpectYouToDie_bhaptics",
-      "requires_schema": 1,
+      "requires_schema": 2,
       "requires": [
         {
           "loader": "melonloader",
@@ -1498,16 +1913,36 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/IExpectYouToDie_bhaptics",
-        "asset": "IExpectYouToDie2_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "2.0.0",
+          "tag": "v2.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "IExpectYouToDie2_bhaptics_2.0.0.zip",
+              "url": "https://github.com/floh-bhaptics/IExpectYouToDie_bhaptics/releases/download/v2.0.0/IExpectYouToDie2_bhaptics_2.0.0.zip",
+              "sha256": "dd1b37cb1ce373766313e652a26ee82ff9c19148f7b3e3f9c1a4ee02f0c58581",
+              "size": 27605
+            }
+          },
+          "dll_version": "2.0.0"
+        }
       },
       "detect": {
-        "dll": "Mods/IEYTD2_bhaptics.dll"
+        "dll": [
+          "Mods/IExpectYouToDie_bhaptics.dll",
+          "Mods/IEYTD2_bhaptics.dll"
+        ]
       },
       "steps": [
         {
           "action": "extract",
           "to": "Mods"
         }
+      ],
+      "replaces": [
+        "Mods/IEYTD2_bhaptics.dll"
       ]
     },
     {
@@ -1527,7 +1962,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/Ironlights_bhaptics",
-        "asset": "Ironlights_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "2.0.1",
+          "tag": "v2.0.1",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "Ironlights_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/Ironlights_bhaptics/releases/download/v2.0.1/Ironlights_bhaptics.zip",
+              "sha256": "d78dc2926af84fdec0281b24c6a062f49b63c271a6843bb14d48df1032fdb58b",
+              "size": 14077
+            }
+          },
+          "dll_version": "2.0.1"
+        }
       },
       "detect": {
         "dll": "Mods/Ironlights_bhaptics.dll"
@@ -1556,7 +2005,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/KeepTalkingAndNobodyExplodes_bhaptics",
-        "asset": "KeepTalkingAndNobodyExplodes_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "KeepTalkingAndNobodyExplodes_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/KeepTalkingAndNobodyExplodes_bhaptics/releases/download/v1.0.0/KeepTalkingAndNobodyExplodes_bhaptics.zip",
+              "sha256": "e39c280fb2aa73ab783c026a1e5d556fa141cd0272249d0574bb7d6c3c1937a0",
+              "size": 10078
+            }
+          },
+          "dll_version": "1.0.0"
+        }
       },
       "detect": {
         "dll": "Mods/KeepTalkingAndNobodyExplodes_bhaptics.dll"
@@ -1590,7 +2053,20 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/NoMansSky_bhaptics_NMSpy",
-        "asset": "NoMansSky_bhaptics_NMSpy.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.5.0",
+          "tag": "v1.5.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "NoMansSky_bhaptics_NMSpy.zip",
+              "url": "https://github.com/floh-bhaptics/NoMansSky_bhaptics_NMSpy/releases/download/v1.5.0/NoMansSky_bhaptics_NMSpy.zip",
+              "sha256": "4e1b83cfb37123a650593a5b7bf0d3016ce37e17988b99e791fab0d66758817f",
+              "size": 17057
+            }
+          }
+        }
       },
       "detect": {
         "file": "bHaptics_NMSpy/NoMansSky_bhaptics_nmspy.py"
@@ -1635,7 +2111,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/OUTLIER_bhaptics",
-        "asset": "OUTLIER_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "2.0.0",
+          "tag": "v2.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "OUTLIER_bhaptics_2.0.0.zip",
+              "url": "https://github.com/floh-bhaptics/OUTLIER_bhaptics/releases/download/v2.0.0/OUTLIER_bhaptics_2.0.0.zip",
+              "sha256": "00dbd89b90595f5f9fbebe96d9848d8b28e254947da026565745e4704e1e8f6b",
+              "size": 19182
+            }
+          },
+          "dll_version": "2.0.0"
+        }
       },
       "detect": {
         "dll": "Mods/OUTLIER_bhaptics.dll"
@@ -1664,7 +2154,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/ParadoxOfHope_bhaptics",
-        "asset": "ParadoxOfHope_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "2.0.0",
+          "tag": "v2.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "ParadoxOfHope_bhaptics_2.0.0.zip",
+              "url": "https://github.com/floh-bhaptics/ParadoxOfHope_bhaptics/releases/download/v2.0.0/ParadoxOfHope_bhaptics_2.0.0.zip",
+              "sha256": "e908c2b5683b5e78995e03299f70971ae4058dc1985365c82a706b4c7ffcc0e1",
+              "size": 17093
+            }
+          },
+          "dll_version": "2.0.0"
+        }
       },
       "detect": {
         "dll": "Mods/ParadoxOfHope_bhaptics.dll"
@@ -1693,7 +2197,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/PistolWhip_bhaptics",
-        "asset": "PistolWhip_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.5.0",
+          "tag": "v1.5.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "PistolWhip_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/PistolWhip_bhaptics/releases/download/v1.5.0/PistolWhip_bhaptics.zip",
+              "sha256": "483617ee66ac2e65bfa3b41da22509a99e6016053e157fa98186311018bd04f7",
+              "size": 11872
+            }
+          },
+          "dll_version": "1.5.0"
+        }
       },
       "detect": {
         "dll": "Mods/PistolWhip_bhaptics.dll"
@@ -1722,7 +2240,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/RacketNX_bhaptics",
-        "asset": "RacketNX_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.2.2",
+          "tag": "v1.2.2",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "RacketNX_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/RacketNX_bhaptics/releases/download/v1.2.2/RacketNX_bhaptics.zip",
+              "sha256": "f8febd1a1989162c969d06a2382bbef7e583ff651d3e9f9424dc001dd9d6585c",
+              "size": 16788
+            }
+          },
+          "dll_version": "1.2.2"
+        }
       },
       "detect": {
         "dll": "Mods/RacketNX_bhaptics.dll"
@@ -1751,7 +2283,20 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/RDR_bhaptics",
-        "asset": "RDR_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.2.1",
+          "tag": "v1.2.1",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "RDR_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/RDR_bhaptics/releases/download/v1.2.1/RDR_bhaptics.zip",
+              "sha256": "eed7b8b40912b24b41148b3935edfa9e201388fb5c02b59be677a859c0a4afaa",
+              "size": 2108108
+            }
+          }
+        }
       },
       "detect": {
         "file": "RDR_bhaptics.red"
@@ -1791,7 +2336,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/Resist_bhaptics",
-        "asset": "Resist_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "Resist_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/Resist_bhaptics/releases/download/v1.0.0/Resist_bhaptics.zip",
+              "sha256": "f2e59ace2e05aecd2ad08a286a9c1eb39981ee3b2fa7ca3840a88ef3872db52e",
+              "size": 15584
+            }
+          },
+          "dll_version": "1.0.0"
+        }
       },
       "detect": {
         "dll": "Mods/Resist_bhaptics.dll"
@@ -1820,7 +2379,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/Ruinsmagus_bhaptics",
-        "asset": "Ruinsmagus_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "Ruinsmagus_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/Ruinsmagus_bhaptics/releases/download/v1.0.0/Ruinsmagus_bhaptics.zip",
+              "sha256": "bfe2b372d03243e4115f1f4f5682188a4daa9a45415aa5efad5326a70f956580",
+              "size": 19199
+            }
+          },
+          "dll_version": "1.0.0"
+        }
       },
       "detect": {
         "dll": "Mods/Ruinsmagus_bhaptics.dll"
@@ -1850,7 +2423,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/Rush_bhaptics",
-        "asset": "Rush_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.1.0",
+          "tag": "v1.1.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "Rush_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/Rush_bhaptics/releases/download/v1.1.0/Rush_bhaptics.zip",
+              "sha256": "8d3c81b08bf2dde29225f23950509f17801e9a3245cfb96d8b751c55fd472f9f",
+              "size": 283404
+            }
+          },
+          "dll_version": "1.1.0"
+        }
       },
       "detect": {
         "dll": "Mods/Rush_bhaptics.dll"
@@ -1879,7 +2466,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/ShadowLegend_bhaptics",
-        "asset": "ShadowLegend_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.3",
+          "tag": "v1.3",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "ShadowLegend_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/ShadowLegend_bhaptics/releases/download/v1.3/ShadowLegend_bhaptics.zip",
+              "sha256": "b37b9669e59018dd86d895bc939f513fd8808f6db137a6ae57a4732e062f6afd",
+              "size": 27998
+            }
+          },
+          "dll_version": "1.3"
+        }
       },
       "detect": {
         "dll": "Mods/ShadowLegend_bhaptics.dll"
@@ -1908,7 +2509,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/ShadowgateVR_bhaptics",
-        "asset": "ShadowgateVR_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "2.0.0",
+          "tag": "v2.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "ShadowgateVR_bhaptics_2.0.0.zip",
+              "url": "https://github.com/floh-bhaptics/ShadowgateVR_bhaptics/releases/download/v2.0.0/ShadowgateVR_bhaptics_2.0.0.zip",
+              "sha256": "3168be54c2ea16eaea4012fbae8871cedc306e10bc7e0b454bcfe843805194aa",
+              "size": 29862
+            }
+          },
+          "dll_version": "2.0.0"
+        }
       },
       "detect": {
         "dll": "Mods/ShadowgateVR_bhaptics.dll"
@@ -1938,7 +2553,20 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/Behemoth_bhaptics_LUA",
-        "asset": "Behemoth_bhaptics_LUA.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.1.2",
+          "tag": "v1.1.2",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "Behemoth_bhaptics_LUA.zip",
+              "url": "https://github.com/floh-bhaptics/Behemoth_bhaptics_LUA/releases/download/v1.1.2/Behemoth_bhaptics_LUA.zip",
+              "sha256": "70dd0d6ea94ac0530bcef9c77586c47efead9db80511ec9306f230d573e50f32",
+              "size": 1429951
+            }
+          }
+        }
       },
       "detect": {
         "file": "BHM/Binaries/Win64/Mods/BehemothHaptics/scripts/main.lua"
@@ -1980,7 +2608,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/SoulCovenant_bhaptics",
-        "asset": "SoulCovenant_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.1",
+          "tag": "v1.0.1",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "SoulCovenant_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/SoulCovenant_bhaptics/releases/download/v1.0.1/SoulCovenant_bhaptics.zip",
+              "sha256": "8eabf7c6786aee971af95b45ea9e491b44baa9551158d48d20f0038fe3f7a4e5",
+              "size": 1392019
+            }
+          },
+          "dll_version": "1.0.1"
+        }
       },
       "detect": {
         "dll": "Mods/SoulCovenant_bhaptics.dll"
@@ -2009,7 +2651,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/SpacePirateTrainer_bhaptics",
-        "asset": "SpacePirateTrainer_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0",
+          "tag": "v1.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "SpacePirateTrainer_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/SpacePirateTrainer_bhaptics/releases/download/v1.0/SpacePirateTrainer_bhaptics.zip",
+              "sha256": "0368d247f2b4a747806d6d44c9383982e500160751f5eee3e0442f3b97312f23",
+              "size": 16159
+            }
+          },
+          "dll_version": "1.0"
+        }
       },
       "detect": {
         "dll": "Mods/SpacePirateTrainer_bhaptics.dll"
@@ -2038,7 +2694,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/SwordReverie_bhaptics",
-        "asset": "SwordReverie_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "2.0.1",
+          "tag": "v2.0.1",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "SwordReverie_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/SwordReverie_bhaptics/releases/download/v2.0.1/SwordReverie_bhaptics.zip",
+              "sha256": "77d05ec6aa05526ce953634db63d672b782894974e828ced237798b8bd6fd94e",
+              "size": 17727
+            }
+          },
+          "dll_version": "2.0.1"
+        }
       },
       "detect": {
         "dll": "Mods/SwordReverie_bhaptics.dll"
@@ -2067,7 +2737,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/TheForest_bhaptics",
-        "asset": "TheForest_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "2.0.0",
+          "tag": "v2.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "TheForest_bhaptics_2.0.0.zip",
+              "url": "https://github.com/floh-bhaptics/TheForest_bhaptics/releases/download/v2.0.0/TheForest_bhaptics_2.0.0.zip",
+              "sha256": "1bb31bce4530b673b445928ecda619b9aea7faae919cd9cc77bcbbce8a942471",
+              "size": 36800
+            }
+          },
+          "dll_version": "2.0.0"
+        }
       },
       "detect": {
         "dll": "Mods/TheForest_bhaptics.dll"
@@ -2096,7 +2780,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/TheLightBrigade_bhaptics",
-        "asset": "TheLightBrigade_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.1.0",
+          "tag": "v1.1.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "TheLightBrigade_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/TheLightBrigade_bhaptics/releases/download/v1.1.0/TheLightBrigade_bhaptics.zip",
+              "sha256": "449b564288326650c878ab6bf3ebe9b4c9cd0cffc62a330d74dd1e80c445b6c2",
+              "size": 55163
+            }
+          },
+          "dll_version": "1.1.0"
+        }
       },
       "detect": {
         "dll": "Mods/TheLightBrigade_bhaptics.dll"
@@ -2126,7 +2824,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/TheLivingRemain_bhaptics",
-        "asset": "TheLivingRemain_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.3.0",
+          "tag": "v1.3.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "TheLivingRemain_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/TheLivingRemain_bhaptics/releases/download/v1.3.0/TheLivingRemain_bhaptics.zip",
+              "sha256": "a871bad8cdc71b9517526261a21197c507d182fb439f0797d1cfc65af16da756",
+              "size": 33072
+            }
+          },
+          "dll_version": "1.3.0"
+        }
       },
       "detect": {
         "dll": "Mods/TheLivingRemain_bhaptics.dll"
@@ -2156,7 +2868,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/ThiefVR_bhaptics",
-        "asset": "ThiefVR_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "ThiefVR_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/ThiefVR_bhaptics/releases/download/v1.0.0/ThiefVR_bhaptics.zip",
+              "sha256": "4b72bcc004e80a86ad7e2603f8755548ddcbf10a33477e07ece46ef9516691fd",
+              "size": 1384667
+            }
+          },
+          "dll_version": "1.0.0"
+        }
       },
       "detect": {
         "dll": "Mods/ThiefVR_bhaptics.dll"
@@ -2189,7 +2915,20 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/Titanfall2VR_bhaptics",
-        "asset": "Titanfall2VR_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.7.2",
+          "tag": "v1.7.2",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "Titanfall2VR_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/Titanfall2VR_bhaptics/releases/download/v1.7.2/Titanfall2VR_bhaptics.zip",
+              "sha256": "479d5ed8b021b97bac6bb0bb470972f302b3d9ddc1cad5d580379e55a6855741",
+              "size": 1581815
+            }
+          }
+        }
       },
       "detect": {
         "file": "TF2VR/plugins/Titanfall2VR_bhaptics.dll"
@@ -2218,7 +2957,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/Underdogs_bhaptics",
-        "asset": "Underdogs_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.1.1",
+          "tag": "v1.1.1",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "Underdogs_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/Underdogs_bhaptics/releases/download/v1.1.1/Underdogs_bhaptics.zip",
+              "sha256": "7be5746c7e86d1709db1320490b6193a2ca4f2063479fa5b5265f76029090f08",
+              "size": 1394601
+            }
+          },
+          "dll_version": "1.1.1"
+        }
       },
       "detect": {
         "dll": "Mods/Underdogs_bhaptics.dll"
@@ -2238,7 +2991,7 @@
       "author": "floh-bhaptics",
       "description": "",
       "homepage": "https://github.com/floh-bhaptics/UntilYouFall_bhaptics",
-      "requires_schema": 1,
+      "requires_schema": 2,
       "requires": [
         {
           "loader": "melonloader",
@@ -2248,16 +3001,36 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/UntilYouFall_bhaptics",
-        "asset": "UntilYouFall_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "2.0.0",
+          "tag": "v2.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "UntilYouFall_bhaptics_2.0.0.zip",
+              "url": "https://github.com/floh-bhaptics/UntilYouFall_bhaptics/releases/download/v2.0.0/UntilYouFall_bhaptics_2.0.0.zip",
+              "sha256": "c77d2411ff8d5539ceb97be922b6a0cf02b8075851d20cdc98e94ea8b99f8f94",
+              "size": 30290
+            }
+          },
+          "dll_version": "2.0.0"
+        }
       },
       "detect": {
-        "dll": "Mods/TactsuitUntilYouFall.dll"
+        "dll": [
+          "Mods/UntilYouFall_bhaptics.dll",
+          "Mods/TactsuitUntilYouFall.dll"
+        ]
       },
       "steps": [
         {
           "action": "extract",
           "to": "Mods"
         }
+      ],
+      "replaces": [
+        "Mods/TactsuitUntilYouFall.dll"
       ]
     },
     {
@@ -2277,7 +3050,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/VanishingRealms_bhaptics",
-        "asset": "VanishingRealms_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.1",
+          "tag": "v1.1",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "VanishingRealms_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/VanishingRealms_bhaptics/releases/download/v1.1/VanishingRealms_bhaptics.zip",
+              "sha256": "af8152c0fee1ab57fe5f239ea05a3676337b28ce6e2b931a4b7f42b11d879485",
+              "size": 27812
+            }
+          },
+          "dll_version": "1.1"
+        }
       },
       "detect": {
         "dll": "Mods/VanishingRealms_bhaptics.dll"
@@ -2306,7 +3093,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/VengefulRites_bhaptics",
-        "asset": "VengefulRites_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "2.0.0",
+          "tag": "v2.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "VengefulRites_bhaptics_2.0.0.zip",
+              "url": "https://github.com/floh-bhaptics/VengefulRites_bhaptics/releases/download/v2.0.0/VengefulRites_bhaptics_2.0.0.zip",
+              "sha256": "60345be94d419cfcbe9a46e5d58820d8cf00471a02bce91ce51d5c617596c29d",
+              "size": 38329
+            }
+          },
+          "dll_version": "2.0.0"
+        }
       },
       "detect": {
         "dll": "Mods/VengefulRites_bhaptics.dll"
@@ -2335,7 +3136,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/VertigoRemastered_bhaptics",
-        "asset": "VertigoRemastered_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "2.0.0",
+          "tag": "v2.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "Vertigo_Remastered_bhaptics_2.0.0.zip",
+              "url": "https://github.com/floh-bhaptics/VertigoRemastered_bhaptics/releases/download/v2.0.0/Vertigo_Remastered_bhaptics_2.0.0.zip",
+              "sha256": "10c4c0d6260820b96c4a9d70872d665faeb73256360fed97dc368072c5bdc899",
+              "size": 48781
+            }
+          },
+          "dll_version": "2.0.0"
+        }
       },
       "detect": {
         "dll": "Mods/Vertigo_Remastered_bhaptics.dll"
@@ -2364,7 +3179,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/VoxMachinae_bhaptics",
-        "asset": "VoxMachinae_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.1.0",
+          "tag": "v1.1.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "VoxMachinae_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/VoxMachinae_bhaptics/releases/download/v1.1.0/VoxMachinae_bhaptics.zip",
+              "sha256": "43d40fff0666d3db19ab0d78538227cf72d289771d767c15af5b8333d128acef",
+              "size": 14313
+            }
+          },
+          "dll_version": "1.1.0"
+        }
       },
       "detect": {
         "dll": "Mods/VoxMachinae_bhaptics.dll"
@@ -2393,7 +3222,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/Wands_bhaptics",
-        "asset": "Wands_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "2.0.0",
+          "tag": "v2.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "Wands_bhaptics_2.0.0.zip",
+              "url": "https://github.com/floh-bhaptics/Wands_bhaptics/releases/download/v2.0.0/Wands_bhaptics_2.0.0.zip",
+              "sha256": "55a0529fdf4d61682ec3936b77f52f8f0a6f9d4731cbe6b1f753a74cc1def210",
+              "size": 16065
+            }
+          },
+          "dll_version": "2.0.0"
+        }
       },
       "detect": {
         "dll": "Mods/Wands_bhaptics.dll"
@@ -2422,7 +3265,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/BattleSister_bhaptics",
-        "asset": "BattleSister_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "2.0.0",
+          "tag": "v2.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "BattleSister_bhaptics_2.0.0.zip",
+              "url": "https://github.com/floh-bhaptics/BattleSister_bhaptics/releases/download/v2.0.0/BattleSister_bhaptics_2.0.0.zip",
+              "sha256": "9b0bc6978561c49f236f591a17d82d88bcaa89784045a80c4a4555bb5014b019",
+              "size": 34169
+            }
+          },
+          "dll_version": "2.0.0"
+        }
       },
       "detect": {
         "dll": "Mods/BattleSister_bhaptics.dll"
@@ -2451,7 +3308,21 @@
       "source": {
         "type": "github_release",
         "repo": "floh-bhaptics/Zombieland_bhaptics",
-        "asset": "Zombieland_bhaptics.zip"
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "2.0.0",
+          "tag": "v2.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "Zombieland_bhaptics_2.0.0.zip",
+              "url": "https://github.com/floh-bhaptics/Zombieland_bhaptics/releases/download/v2.0.0/Zombieland_bhaptics_2.0.0.zip",
+              "sha256": "b20d0c85c4a0e698a7d3886d5b789c3f6f35def92ce91218d13ff40852140aef",
+              "size": 14143
+            }
+          },
+          "dll_version": "2.0.0"
+        }
       },
       "detect": {
         "dll": "Mods/Zombieland_bhaptics.dll"
@@ -2463,5 +3334,6 @@
         }
       ]
     }
-  ]
+  ],
+  "generated": "2026-12-02T11:20:49Z"
 }

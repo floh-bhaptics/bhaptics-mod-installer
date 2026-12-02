@@ -81,7 +81,7 @@ class MelonLoaderLoader(Loader):
         return melonloader.installed_version(base)
 
     def install(self, base: Path, arch: str, progress: Progress, game_dir: Path | None = None) -> str:
-        return melonloader.install(base, arch, progress)
+        return melonloader.install(base, arch, progress, self.d.get("source"))
 
 
 def get_loader(loader_id: str, definitions: dict[str, dict]) -> Loader:

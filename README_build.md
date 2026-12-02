@@ -1,0 +1,138 @@
+# bHaptics Mod Installer – build & maintenance notes (v0.3)
+
+A small GUI that finds your VR games (Steam and Meta/Oculus libraries, plus manually added folders),
+shows which bHaptics mods are available, and installs or updates them, including the mod loader they need.
+The index currently has 57 mods: 50 for MelonLoader, 2 for BepInEx 5, 1 for BepInEx 6 (IL2CPP),
+1 for UE4SS, and 3 without a loader (Titanfall 2 VR, Red Dead Redemption, No Man's Sky).
+
+## Run from source (Windows)
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\pip install -r requirements.txt
+.\.venv\Scripts\python main.py
+```
+
+Build a single exe with `.\build.ps1`. Output: `dist\bHapticsModInstaller.exe`.
+
+## How it works
+
+```
+manifests/index.json        loaders + games + mods (data only, no code)
+bhaptics_installer/
+  app.py                    Flet GUI
+  core/manifests.py         index loading: remote -> cache -> bundled, schema check
+  core/stores.py            Steam (libraryfolders.vdf + appmanifest_*.acf) and Meta (registry libraries)
+  core/games.py             matching installs to game definitions (Steam app id, Unity app.info, folder/exe name)
+  core/loaders.py           data-driven loaders from the index (BepInEx, UE4SS, ...)
+  core/melonloader.py       MelonLoader detection + install (same logic as LavaGang's installer)
+  core/installer.py         mod status + generic step engine
+  core/prereqs.py           requirements we can check but not install (TF2VR, Python, RedHook)
+  core/pe_info.py           versions from DLLs without loading them (MelonInfo/BepInPlugin via dnfile, FileVersion via pefile)
+  core/receipt.py           bhaptics-installer.json in each game folder (versions, file hashes, created folders)
+  core/icons.py             thumbnails: Steam library cache -> Steam CDN header -> exe icon
+scripts/scan.py             command-line check of what the installer detects
+scripts/update_index.py     pins every mod/loader to its latest release (version, URL, SHA-256, DLL version)
+scripts/sign_index.py       Ed25519 key generation, signing and verification of index.json
+```
+
+## Publishing a mod release (workflow)
+
+1. On GitHub, create the release as a **draft**, attach the zip, then publish
+   (with immutable releases on, assets can't be changed after publishing).
+2. `python scripts/update_index.py --only <mod id>` (or without `--only` for everything).
+   It prints a warning if the DLL inside the zip has a different version than the release tag.
+3. Review `git diff manifests/index.json`.
+4. `python scripts/sign_index.py sign` → writes `manifests/index.json.sig`.
+5. Commit and push `index.json` **and** `index.json.sig`. Installers pick it up on their next start.
+
+Loaders are only moved to new versions on purpose: `python scripts/update_index.py --loaders`.
+
+## Signing setup (once)
+
+1. `python scripts/sign_index.py keygen` – creates an encrypted private key in
+   `%USERPROFILE%\.bhaptics-installer\` and prints the public key.
+2. Paste the public key into `INDEX_PUBLIC_KEYS` in `bhaptics_installer/core/manifests.py`,
+   sign the index, and build + release the installer.
+3. Back up the private key offline. Never commit it or put it into GitHub secrets.
+
+From then on, installers only accept a remote or cached index with a valid signature and a
+`serial` not older than the one they already have. If the check fails, they fall back to the last
+good cached copy or the list built into the exe, and show a warning.
+
+**Index updates without a new exe:** on startup the app fetches `INDEX_URL` (default:
+`manifests/index.json` on the `main` branch of `floh-bhaptics/bhaptics-mod-installer`, change it in
+`core/manifests.py`). If that fails it uses the last downloaded copy, then the bundled one.
+A mod with `requires_schema` higher than the app's `SCHEMA_VERSION` (now 2) shows "Needs newer installer".
+Loaders are part of the index too, so a new BepInEx flavour doesn't need a new exe either.
+
+**Detecting installed mods:** first our receipt, then the version inside the DLL in `detect.dll`
+(`MelonInfo` or `BepInPlugin`), then just the presence of `detect.file`. A receipt with changed or missing
+files shows as "Files changed" and offers a Repair. Files installed with `keep_existing` (config files)
+are tracked but never flagged as changed.
+
+**Pinned downloads:** every source in the index carries a `pinned` block written by
+`update_index.py`: exact version, URL and SHA-256 per asset, plus the version of the mod's DLL.
+The installer only downloads pinned URLs and refuses files whose hash doesn't match; it never asks
+GitHub what "latest" is (no API rate limit for users). Manually installed mods are compared by DLL
+version against `pinned.dll_version`. Sources without a `pinned` block (while developing) fall back
+to the GitHub API.
+
+## Manifest format (schema 2)
+
+```jsonc
+// loader (in "loaders"; MelonLoader is built in)
+"ue4ss": { "name": "UE4SS",
+           "source": { "type": "url", "url": "...", "version": "3.0.1" },   // or github_release
+           "detect": "UE4SS.dll", "version_from": "changelog",             // or "file_version"
+           "keep": ["Mods/mods.txt", "UE4SS-settings.ini"] }               // never overwritten
+
+// game
+{ "id": "behemoth", "name": "...", "engine": "unity",
+  "stores": { "steam": 1707990, "meta": "<folder name in the Oculus Software dir>" },
+  "unity": { "company": "...", "product": "..." },     // = MelonGame / <Game>_Data/app.info, matches any store
+  "folder_names": ["..."], "exe_names": ["BHM/Binaries/Win64/BHM-Win64-Shipping.exe"] }
+
+// mod
+{ "id": "...", "name": "...", "game": "<game id>", "author": "...", "description": "...", "homepage": "...",
+  "requires_schema": 2,
+  "requires": [ { "loader": "ue4ss", "version": "==3.0.1", "path": "BHM/Binaries/Win64" } ],
+  "prerequisites": [ { "name": "...", "url": "...", "check": { "path_exists": "TF2VR" } } ],  // or {"python": ">=3.9,<3.12"}, or no check = hint
+  "warning": "shown in a confirmation dialog before the first install",
+  "note": "always shown under the mod",
+  "source": { "type": "github_release", "repo": "owner/repo",
+              "asset": "File.zip" | "asset_pattern": "*.zip" | "assets": ["a.dll", "b.dll"],
+              "pinned": { "version": "2.0.0", "tag": "v2.0.0", "dll_version": "2.0.0",
+                          "assets": { "main": { "name": "...", "url": "...", "sha256": "...", "size": 123 } } } },
+  "detect": { "dll": ["Mods/New.dll", "Mods/OldName.dll"] } | { "file": "some/file.lua" },
+  "replaces": ["Mods/OldName.dll"],            // deleted before installing (renamed DLLs)
+  "steps": [
+    { "action": "extract", "asset": "...", "to": "Mods", "include": ["*.dll"], "exclude": [...],
+      "strip_root": false, "flatten": false, "keep_existing": false },
+    { "action": "copy", "asset": "a.dll", "to": "BepInEx/plugins", "name": "x.dll" },
+    { "action": "mkdir", "path": "UserData/Foo" },
+    { "action": "ensure_line", "file": "Mods/mods.txt", "line": "MyMod : 1",
+      "match": "^\\s*MyMod\\s*:", "insert_before": "^;\\s*Built-in keybinds" },   // removed on uninstall
+    { "action": "run", "file": "Setup.bat", "unless_exists": "venv" }               // opens a console window
+  ],
+  "launch": { "file": "Launch.bat" },          // the game's Launch button runs this instead
+  "uninstall_remove": ["folder created at runtime"] }
+```
+
+## Dev / test switches
+
+| Env var | Effect |
+|---|---|
+| `BHMI_LOCAL_MANIFESTS=manifests` | use local manifests instead of the remote index |
+| `BHMI_INDEX_URL=...` | different remote index |
+| `BHMI_STEAM_PATH=...` | override the Steam root |
+| `BHMI_META_LIBRARY=...` | add an extra Meta library root |
+
+Cache, config and manually added folders are stored in `%LOCALAPPDATA%\bHapticsModInstaller`.
+
+## Not done yet
+
+- Epic / GOG / EA app detection (Titanfall 2 from the EA app has to be added manually)
+- Check that the bHaptics Player is installed and running
+- GitHub Action that builds `index.json` and adds asset SHA-256 hashes and the DLL version of each release
+- Self-update check for the installer itself

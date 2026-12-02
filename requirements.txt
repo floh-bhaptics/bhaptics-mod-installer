@@ -6,3 +6,4 @@ dnfile>=0.18
 packaging>=24
 icoextract>=0.3
 pillow>=10
+cryptography>=42

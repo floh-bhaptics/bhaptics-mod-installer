@@ -58,8 +58,16 @@ def _remove_old(game_dir: Path) -> None:
         (game_dir / name).unlink(missing_ok=True)
 
 
-def install(game_dir: Path, arch: str, progress: Progress) -> str:
-    asset = latest(arch)
+def install(game_dir: Path, arch: str, progress: Progress, source: dict | None = None) -> str:
+    """`source` is the loader's index entry source; if it is pinned, the build for `arch`
+    is downloaded from the pinned URL and checked against its SHA-256."""
+    if source and source.get("pinned"):
+        assets = net.resolve_source(source)
+        if arch not in assets:
+            raise RuntimeError(f"The index has no pinned MelonLoader build for {arch}.")
+        asset = assets[arch]
+    else:
+        asset = latest(arch)
     progress(0.0, "Downloading MelonLoader…")
     zip_path = paths.cache_dir() / f"MelonLoader.{arch}.{asset.version or 'latest'}.zip"
     net.download(asset.url, zip_path, lambda f: progress(f * 0.7, "Downloading MelonLoader…"))
