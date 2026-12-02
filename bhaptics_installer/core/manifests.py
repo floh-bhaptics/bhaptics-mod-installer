@@ -36,7 +36,7 @@ INDEX_URL = os.environ.get("BHMI_INDEX_URL", DEFAULT_INDEX_URL)
 # Create a key pair with `python scripts/sign_index.py keygen` and paste the printed public key here.
 # While this list is empty, an unsigned index is accepted (development only!). More than one key
 # allows rotating keys: ship a build with old + new key, then switch signing to the new one.
-INDEX_PUBLIC_KEYS: list[str] = []
+INDEX_PUBLIC_KEYS: list[str] = ["Codxxkh3SN7qqC4WBNgn7q9CTWieK1MnLLarG3OnDAg="]
 
 
 @dataclass
