@@ -1,0 +1,355 @@
+"""Flet GUI for the bHaptics Mod Installer."""
+from __future__ import annotations
+
+import asyncio
+import os
+import subprocess
+import sys
+from dataclasses import dataclass
+
+import flet as ft
+
+from . import __version__
+from .core import games as games_mod
+from .core import icons, installer, manifests, paths
+from .core.games import DetectedGame
+from .core.installer import ModStatus
+from .core.manifests import Index, ModDef
+
+ACCENT = "#18B6C9"
+MUTED = ft.Colors.ON_SURFACE_VARIANT
+
+STATE_STYLE = {
+    # state: (label, color)
+    "installed": ("Installed", "#3FB950"),
+    "update": ("Update available", "#E3B341"),
+    "not_installed": ("Not installed", "#8B949E"),
+    "modified": ("Files changed", "#F0883E"),
+    "unsupported": ("Needs newer installer", "#F85149"),
+}
+
+STORE_LABEL = {"steam": "Steam", "meta": "Meta", "manual": "Added manually"}
+
+
+@dataclass
+class ModEntry:
+    mod: ModDef
+    status: ModStatus
+
+
+@dataclass
+class GameEntry:
+    game: DetectedGame
+    thumb: icons.Thumbnail | None
+    mods: list[ModEntry]
+
+
+# --------------------------------------------------------------------------- helpers
+
+def open_path(target: str) -> None:
+    if sys.platform == "win32":
+        os.startfile(target)  # noqa: S606 - also handles steam:// URLs
+    elif sys.platform == "darwin":
+        subprocess.Popen(["open", target])
+    else:
+        subprocess.Popen(["xdg-open", target])
+
+
+def pill(text: str, color: str) -> ft.Control:
+    return ft.Container(
+        content=ft.Text(text, size=11, weight=ft.FontWeight.W_600, color=color),
+        bgcolor=ft.Colors.with_opacity(0.14, color),
+        border_radius=ft.BorderRadius.all(20),
+        padding=ft.Padding.symmetric(horizontal=10, vertical=3),
+    )
+
+
+def thumb_control(t: icons.Thumbnail | None) -> ft.Control:
+    w, h = 156, 73  # Steam header aspect ratio (460x215)
+    generic = ft.Icon(ft.Icons.SPORTS_ESPORTS_OUTLINED, size=32, color=MUTED)
+    if t is None:
+        inner: ft.Control = generic
+    elif t.kind == "wide":
+        fallback = ft.Image(src=t.fallback, width=48, height=48) if t.fallback else generic
+        inner = ft.Image(src=t.src, width=w, height=h, fit=ft.BoxFit.COVER, error_content=fallback,
+                         gapless_playback=True)
+    else:
+        inner = ft.Image(src=t.src, width=52, height=52, fit=ft.BoxFit.CONTAIN)
+    return ft.Container(
+        content=inner, width=w, height=h, alignment=ft.Alignment.CENTER,
+        bgcolor=ft.Colors.SURFACE_CONTAINER_HIGHEST,
+        border_radius=ft.BorderRadius.all(8), clip_behavior=ft.ClipBehavior.ANTI_ALIAS,
+    )
+
+
+# --------------------------------------------------------------------------- app
+
+class InstallerApp:
+    def __init__(self, page: ft.Page):
+        self.page = page
+        self.index: Index | None = None
+        self.entries: list[GameEntry] = []
+        self.busy = False
+        self.config = paths.load_config()
+
+        self.subtitle = ft.Text("", size=12, color=MUTED)
+        self.list_view = ft.ListView(expand=True, spacing=14, padding=ft.Padding.only(bottom=12))
+        self.progress = ft.ProgressBar(value=0, color=ACCENT, bar_height=6, border_radius=3)
+        self.progress_text = ft.Text("", size=12, color=MUTED)
+        self.progress_box = ft.Container(
+            content=ft.Column([self.progress_text, self.progress], spacing=6),
+            padding=ft.Padding.symmetric(horizontal=4, vertical=8), visible=False,
+        )
+
+    # ---------------------------------------------------------------- layout
+    def build(self) -> None:
+        p = self.page
+        p.title = "bHaptics Mod Installer"
+        p.theme_mode = ft.ThemeMode.DARK
+        p.theme = ft.Theme(color_scheme_seed=ACCENT)
+        p.dark_theme = ft.Theme(color_scheme_seed=ACCENT)
+        p.padding = ft.Padding.only(left=24, right=24, top=20, bottom=12)
+        p.window.width, p.window.height = 960, 720
+        p.window.min_width, p.window.min_height = 720, 480
+
+        logo = ft.Container(
+            content=ft.Icon(ft.Icons.VIBRATION, color=ft.Colors.BLACK, size=26),
+            bgcolor=ACCENT, width=44, height=44, border_radius=ft.BorderRadius.all(12),
+            alignment=ft.Alignment.CENTER,
+        )
+        header = ft.Row(
+            [
+                logo,
+                ft.Column([ft.Text("bHaptics Mod Installer", size=22, weight=ft.FontWeight.BOLD),
+                           self.subtitle], spacing=0, expand=True),
+                ft.OutlinedButton(content="Add game folder", icon=ft.Icons.CREATE_NEW_FOLDER_OUTLINED,
+                                  on_click=self.on_add_folder),
+                ft.IconButton(ft.Icons.REFRESH, tooltip="Rescan games and check for updates",
+                              on_click=self.on_refresh),
+            ],
+            vertical_alignment=ft.CrossAxisAlignment.CENTER,
+        )
+        p.add(ft.Column([header, ft.Divider(height=20), self.list_view, self.progress_box], expand=True))
+
+    # ---------------------------------------------------------------- data
+    def _load(self) -> tuple[Index, list[GameEntry]]:
+        """Runs in a worker thread: index, store scan, version checks, thumbnails."""
+        index = manifests.load_index(os.environ.get("BHMI_LOCAL_MANIFESTS"))
+        detected = games_mod.detect_games(index, self.config.get("manual_games", []))
+        latest_cache: dict[str, str | None] = {}
+        entries = []
+        for g in detected:
+            mods = []
+            for m in index.mods_for(g.game.id):
+                if m.id not in latest_cache:
+                    latest_cache[m.id] = installer.latest_version(m)
+                mods.append(ModEntry(m, installer.mod_status(g, m, latest_cache[m.id])))
+            entries.append(GameEntry(g, icons.thumbnail(g), mods))
+        return index, entries
+
+    async def refresh(self) -> None:
+        self.list_view.controls = [ft.Row([ft.ProgressRing(width=22, height=22, stroke_width=3),
+                                           ft.Text("Looking for games…", color=MUTED)], spacing=12)]
+        self.page.update()
+        self.index, self.entries = await asyncio.to_thread(self._load)
+        origin = {"remote": "Mod list is up to date", "cache": "Offline - using the last downloaded mod list",
+                  "bundled": "Using the built-in mod list", "local": "Using local manifests (dev mode)"}
+        n_mods = len(self.index.mods)
+        self.subtitle.value = f"v{__version__}  ·  {origin[self.index.origin]}  ·  {n_mods} mod(s) available"
+        self.render()
+
+    # ---------------------------------------------------------------- rendering
+    def render(self) -> None:
+        if not self.entries:
+            self.list_view.controls = [self.empty_state()]
+        else:
+            self.list_view.controls = [self.game_card(e) for e in self.entries]
+        self.page.update()
+
+    def empty_state(self) -> ft.Control:
+        names = ", ".join(g.name for g in self.index.games.values()) if self.index else ""
+        return ft.Container(
+            content=ft.Column(
+                [
+                    ft.Icon(ft.Icons.SEARCH_OFF, size=48, color=MUTED),
+                    ft.Text("No supported games found", size=18, weight=ft.FontWeight.W_600),
+                    ft.Text(f"Supported right now: {names}", color=MUTED, text_align=ft.TextAlign.CENTER),
+                    ft.Text("Installed somewhere unusual? Add the game folder manually.", color=MUTED),
+                    ft.FilledButton(content="Add game folder", icon=ft.Icons.CREATE_NEW_FOLDER_OUTLINED,
+                                    on_click=self.on_add_folder),
+                ],
+                horizontal_alignment=ft.CrossAxisAlignment.CENTER, spacing=10,
+            ),
+            padding=40, alignment=ft.Alignment.CENTER,
+        )
+
+    def game_card(self, e: GameEntry) -> ft.Control:
+        g = e.game
+        chips = [pill(STORE_LABEL.get(g.store, g.store), ACCENT)]
+        if g.il2cpp is not None:
+            chips.append(pill("IL2CPP" if g.il2cpp else "Mono", "#8B949E"))
+        loader_versions = {m.status.loader_name: m.status.loader_version for m in e.mods if m.status.loader_name}
+        for name, ver in loader_versions.items():
+            label = "MelonLoader" if name == "melonloader" else name
+            chips.append(pill(f"{label} {ver}" if ver else f"No {label}", "#A371F7" if ver else "#8B949E"))
+
+        launch_target = f"steam://rungameid/{g.store_id}" if g.store == "steam" else (str(g.exe) if g.exe else None)
+        header = ft.Row(
+            [
+                thumb_control(e.thumb),
+                ft.Column(
+                    [
+                        ft.Text(g.game.name, size=17, weight=ft.FontWeight.W_600),
+                        ft.Row(chips, spacing=6, wrap=True),
+                        ft.Text(str(g.path), size=11, color=MUTED, selectable=True,
+                                max_lines=1, overflow=ft.TextOverflow.ELLIPSIS),
+                    ],
+                    spacing=6, expand=True,
+                ),
+                ft.IconButton(ft.Icons.FOLDER_OPEN_OUTLINED, tooltip="Open game folder",
+                              on_click=lambda _, p=str(g.path): open_path(p)),
+                ft.IconButton(ft.Icons.PLAY_ARROW_ROUNDED, tooltip="Launch game",
+                              disabled=launch_target is None,
+                              on_click=lambda _, t=launch_target: open_path(t)),
+            ],
+            spacing=16, vertical_alignment=ft.CrossAxisAlignment.CENTER,
+        )
+        mod_rows = [self.mod_row(e, m) for m in e.mods]
+        return ft.Container(
+            content=ft.Column([header, ft.Divider(height=1, color=ft.Colors.OUTLINE_VARIANT), *mod_rows],
+                              spacing=12),
+            bgcolor=ft.Colors.SURFACE_CONTAINER, border_radius=ft.BorderRadius.all(14),
+            border=ft.Border.all(1, ft.Colors.OUTLINE_VARIANT), padding=16,
+        )
+
+    def mod_row(self, ge: GameEntry, me: ModEntry) -> ft.Control:
+        m, s = me.mod, me.status
+        label, color = STATE_STYLE.get(s.state, (s.state, "#8B949E"))
+
+        versions = []
+        if s.installed_version:
+            via = " (manual install)" if s.detected_via == "dll" else ""
+            versions.append(f"v{s.installed_version} installed{via}")
+        if s.latest_version and s.state in ("not_installed", "update"):
+            versions.append(f"v{s.latest_version} available")
+        if s.loader_name and not s.loader_ok and s.state != "unsupported":
+            versions.append("MelonLoader will be installed too" if not s.loader_version
+                            else "MelonLoader will be updated too")
+
+        action = {"not_installed": ("Install", ft.Icons.DOWNLOAD),
+                  "update": ("Update", ft.Icons.UPGRADE),
+                  "modified": ("Repair", ft.Icons.BUILD_OUTLINED)}.get(s.state)
+        if s.state == "installed" and not s.loader_ok:
+            action = ("Repair", ft.Icons.BUILD_OUTLINED)
+        buttons: list[ft.Control] = []
+        if action:
+            buttons.append(ft.FilledButton(content=action[0], icon=action[1], disabled=self.busy,
+                                           on_click=lambda _, a=ge, b=me: self.run_install(a, b)))
+        menu_items = []
+        if s.state not in ("not_installed", "unsupported"):
+            menu_items += [
+                ft.PopupMenuItem(content="Reinstall", icon=ft.Icons.REFRESH,
+                                 on_click=lambda _, a=ge, b=me: self.run_install(a, b)),
+                ft.PopupMenuItem(content="Uninstall", icon=ft.Icons.DELETE_OUTLINE,
+                                 on_click=lambda _, a=ge, b=me: self.confirm_uninstall(a, b)),
+            ]
+        if m.homepage:
+            menu_items.append(ft.PopupMenuItem(content="Open mod page", icon=ft.Icons.OPEN_IN_NEW,
+                                               on_click=lambda _, u=m.homepage: open_path(u)))
+        if menu_items:
+            buttons.append(ft.PopupMenuButton(items=menu_items, icon=ft.Icons.MORE_VERT, disabled=self.busy))
+
+        return ft.Row(
+            [
+                ft.Icon(ft.Icons.VIBRATION, color=ACCENT, size=20),
+                ft.Column(
+                    [
+                        ft.Row([ft.Text(m.name, weight=ft.FontWeight.W_600), pill(label, color)], spacing=10),
+                        ft.Text(f"by {m.author}" + (f"  ·  {m.description}" if m.description else ""),
+                                size=12, color=MUTED, max_lines=2, overflow=ft.TextOverflow.ELLIPSIS),
+                        ft.Text("  ·  ".join(versions), size=12, color=MUTED, visible=bool(versions)),
+                    ],
+                    spacing=3, expand=True,
+                ),
+                *buttons,
+            ],
+            vertical_alignment=ft.CrossAxisAlignment.CENTER,
+        )
+
+    # ---------------------------------------------------------------- progress
+    async def _set_progress(self, value: float, text: str) -> None:
+        self.progress.value = value
+        self.progress_text.value = text
+        self.progress_box.update()
+
+    def _progress_cb(self, value: float, text: str) -> None:  # called from worker threads
+        self.page.run_task(self._set_progress, value, text)
+
+    def _set_busy(self, busy: bool) -> None:
+        self.busy = busy
+        self.progress_box.visible = busy
+        if busy:
+            self.progress.value, self.progress_text.value = 0, "Starting…"
+        self.render()
+
+    def toast(self, text: str, error: bool = False) -> None:
+        self.page.show_dialog(ft.SnackBar(
+            ft.Text(text, color=ft.Colors.WHITE if error else None),
+            bgcolor="#8E1519" if error else None, duration=ft.Duration(seconds=7),
+        ))
+
+    # ---------------------------------------------------------------- actions
+    async def run_install(self, ge: GameEntry, me: ModEntry) -> None:
+        if self.busy:
+            return
+        self._set_busy(True)
+        try:
+            version = await asyncio.to_thread(installer.install_mod, ge.game, me.mod, self._progress_cb)
+            first_run = " The first start with MelonLoader can take a few minutes." if ge.game.il2cpp else ""
+            self.toast(f"{me.mod.name} v{version} installed.{first_run}")
+        except PermissionError:
+            self.toast("Could not write to the game folder. Please close the game and try again.", error=True)
+        except Exception as ex:  # show anything else to the user instead of failing silently
+            self.toast(f"Installation failed: {ex}", error=True)
+        finally:
+            self._set_busy(False)
+            await self.refresh()
+
+    def confirm_uninstall(self, ge: GameEntry, me: ModEntry) -> None:
+        async def do_it(_):
+            self.page.pop_dialog()
+            try:
+                await asyncio.to_thread(installer.uninstall_mod, ge.game, me.mod)
+                self.toast(f"{me.mod.name} removed. MelonLoader was left in place.")
+            except PermissionError:
+                self.toast("Could not remove the files. Please close the game and try again.", error=True)
+            await self.refresh()
+
+        self.page.show_dialog(ft.AlertDialog(
+            title=ft.Text(f"Uninstall {me.mod.name}?"),
+            content=ft.Text(f"This removes the mod files from\n{ge.game.path}"),
+            actions=[ft.TextButton(content="Cancel", on_click=lambda _: self.page.pop_dialog()),
+                     ft.FilledButton(content="Uninstall", on_click=do_it)],
+        ))
+
+    async def on_refresh(self, _=None) -> None:
+        if not self.busy:
+            await self.refresh()
+
+    async def on_add_folder(self, _=None) -> None:
+        path = await ft.FilePicker().get_directory_path(dialog_title="Select the game folder (where the .exe is)")
+        if not path:
+            return
+        manual = self.config.setdefault("manual_games", [])
+        if path not in manual:
+            manual.append(path)
+            paths.save_config(self.config)
+        await self.refresh()
+        if not any(str(e.game.path) == path for e in self.entries):
+            self.toast("No supported game was recognised in that folder.", error=True)
+
+
+async def main(page: ft.Page) -> None:
+    app = InstallerApp(page)
+    app.build()
+    await app.refresh()

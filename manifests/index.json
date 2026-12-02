@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "games": [
+    {
+      "id": "gunman-contracts",
+      "name": "Gunman Contracts - Stand Alone",
+      "engine": "unity",
+      "stores": {
+        "steam": 2421750
+      },
+      "unity": {
+        "company": "ANB_Seth",
+        "product": "GunmanContracts"
+      },
+      "folder_names": ["Gunman Contracts - Stand Alone"]
+    }
+  ],
+  "mods": [
+    {
+      "id": "gunman-contracts-bhaptics",
+      "name": "bHaptics for Gunman Contracts",
+      "game": "gunman-contracts",
+      "author": "floh-bhaptics",
+      "description": "Damage, recoil, holstering, ammo pouch, low-health heartbeat and more.",
+      "homepage": "https://github.com/floh-bhaptics/GunmanContracts_bhaptics",
+      "requires_schema": 1,
+      "requires": [
+        { "loader": "melonloader", "version": ">=0.6.0" }
+      ],
+      "source": {
+        "type": "github_release",
+        "repo": "floh-bhaptics/GunmanContracts_bhaptics",
+        "asset": "GunmanContracts_bhaptics.zip"
+      },
+      "detect": {
+        "melon_dll": "Mods/GunmanContracts_bhaptics.dll"
+      },
+      "steps": [
+        { "action": "extract", "to": "Mods" }
+      ]
+    }
+  ]
+}
