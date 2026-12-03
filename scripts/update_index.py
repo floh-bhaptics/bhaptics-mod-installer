@@ -15,6 +15,11 @@ Which release asset belongs to a mod is described in its "source":
     "asset": "Exact.zip" | "asset_pattern": "*.zip" | "assets": ["a.dll", "b.dll"]
     loaders only: "arch_assets": {"x64": "MelonLoader.x64.zip", "x86": "MelonLoader.x86.zip"}
     "tag": "v0.6.0" pins a source to that release instead of following the latest one
+Other source types:
+    "type": "url"               fixed URL (e.g. a Notion attachment): hashed once (--force re-hashes)
+    "type": "bhaptics_release"  "name": app name on bHaptics' download service (the "Download the
+                                mod" links in the guides on bhaptics.notion.site); re-pinned when
+                                bHaptics serves a new file. The version is taken from the file name.
 """
 from __future__ import annotations
 
@@ -79,9 +84,20 @@ def pick_assets(src: dict, release: dict) -> dict[str, dict]:
     return {"main": one(lambda n: n == src["asset"], src["asset"])}
 
 
+PLAIN = requests.Session()  # for everything that is not GitHub - never send the GitHub token there
+PLAIN.headers["User-Agent"] = "bHapticsModInstaller-update_index"
+
+
+def _session_for(url: str) -> requests.Session:
+    from urllib.parse import urlsplit
+    host = urlsplit(url).hostname or ""
+    return S if host in ("github.com", "api.github.com") else PLAIN
+
+
 def download(url: str, dest: Path) -> str:
     h = hashlib.sha256()
-    with S.get(url, stream=True, timeout=60, headers={"Accept": "application/octet-stream"}) as r:
+    with _session_for(url).get(url, stream=True, timeout=60,
+                               headers={"Accept": "application/octet-stream"}) as r:
         r.raise_for_status()
         with open(dest, "wb") as f:
             for chunk in r.iter_content(1 << 16):
@@ -149,14 +165,61 @@ def needs_vcredist(files: list[Path]) -> str | None:
     return found
 
 
+def bhaptics_latest(app_name: str) -> tuple[str, str, str]:
+    """(tag, file name, temporary download URL) of the file bHaptics currently serves for an app.
+    The redirect target looks like .../release/<release uuid>/<revision>/<File_1.2.3.zip>?<signature>."""
+    from urllib.parse import unquote, urlsplit
+    sys.path.insert(0, str(ROOT))
+    from bhaptics_installer.core.net import bhaptics_release_url
+    r = PLAIN.get(bhaptics_release_url(app_name), allow_redirects=False, timeout=30)
+    if r.status_code not in (301, 302, 303, 307, 308) or "Location" not in r.headers:
+        raise RuntimeError(f"bHaptics download service: unexpected answer {r.status_code} for {app_name!r}")
+    loc = r.headers["Location"]
+    parts = unquote(urlsplit(loc).path).rstrip("/").split("/")
+    fname = parts[-1]
+    tag = "/".join(parts[-3:])  # release uuid / revision / file name
+    return tag, fname, loc
+
+
+def version_from_filename(fname: str) -> str | None:
+    import re
+    m = re.search(r"(\d+(?:\.\d+)+)", Path(fname).stem.replace("_v", "_"))
+    return m.group(1) if m else None
+
+
 def pin(entry_name: str, src: dict, dll_names: list[str], force: bool) -> bool:
     """Update src["pinned"] in place. Returns True if something changed."""
+    if src.get("type") == "bhaptics_release":
+        from bhaptics_installer.core.net import bhaptics_release_url
+        old = src.get("pinned") or {}
+        tag, fname, loc = bhaptics_latest(src["name"])
+        if old.get("tag") == tag and not force:
+            return False
+        with tempfile.TemporaryDirectory() as td:
+            dest = Path(td) / fname
+            sha = download(loc, dest)
+            files = [dest]
+            version = src.get("version") or version_from_filename(fname) or tag.split("/")[1]
+            pinned = {"version": version, "tag": tag, "published": None,
+                      "assets": {"main": {"name": fname, "url": bhaptics_release_url(src["name"]),
+                                          "sha256": sha, "size": dest.stat().st_size}}}
+            vc = needs_vcredist(files)
+            if vc:
+                pinned["needs_vcredist"] = vc
+            if dll_names:
+                pinned["dll_version"] = dll_version_of(files, dll_names)
+        src["pinned"] = pinned
+        print(f"  {entry_name}: {old.get('tag', '-')} -> {tag} (version {version})")
+        return True
     if src.get("type") == "url":  # fixed URL (e.g. a pinned loader build): just hash it
         if src.get("pinned") and not force:
             return False
         with tempfile.TemporaryDirectory() as td:
             sha = download(src["url"], Path(td) / "a")
-        src["pinned"] = {"version": src.get("version"), "assets": {"main": {"url": src["url"], "sha256": sha}}}
+        main = {"url": src["url"], "sha256": sha}
+        if src.get("file"):
+            main["name"] = src["file"]
+        src["pinned"] = {"version": src.get("version"), "assets": {"main": main}}
         print(f"  {entry_name}: pinned {src['url']}")
         return True
 

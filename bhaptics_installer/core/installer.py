@@ -265,7 +265,8 @@ def install_mod(game: DetectedGame, mod: ModDef, index: Index, progress: Progres
     files: dict[str, Path] = {}
     names: dict[str, str] = {}
     for i, (key, asset) in enumerate(assets.items()):
-        name = Path(asset.url.split("?")[0]).name
+        name = asset.name or Path(asset.url.split("?")[0]).name
+        name = "".join(c if c.isalnum() or c in "._-" else "_" for c in name)[-80:] or "download.zip"
         names[key] = name
         dest = paths.cache_dir() / f"{mod.id}-{asset.version or 'latest'}-{name}"
         frac = (i, len(assets))
@@ -274,7 +275,9 @@ def install_mod(game: DetectedGame, mod: ModDef, index: Index, progress: Progres
             base + scale * 0.6 * (frac[0] + f) / frac[1], f"Downloading {mod.name}…"), sha256=asset.sha256)
         if asset.sha256 and pe_info.sha256(dest) != asset.sha256:
             dest.unlink(missing_ok=True)
-            raise RuntimeError("Download is corrupted (checksum mismatch). Please try again.")
+            raise RuntimeError("The download does not match the checksum in the mod list. Either it was "
+                               "corrupted (try again) or the author has just published a new version "
+                               "and the mod list has not been updated yet (try again later).")
         files[key] = dest
     default_key = next(iter(files))
     version = norm_version(next(iter(assets.values())).version)

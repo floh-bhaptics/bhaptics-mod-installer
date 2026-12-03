@@ -360,6 +360,17 @@
       }
     },
     {
+      "id": "cyberpunk-2077",
+      "name": "Cyberpunk 2077",
+      "engine": "other",
+      "stores": {
+        "steam": 1091240
+      },
+      "folder_names": [
+        "Cyberpunk 2077"
+      ]
+    },
+    {
       "id": "driftwood",
       "name": "Driftwood",
       "engine": "unity",
@@ -4736,6 +4747,118 @@
         }
       ],
       "note": "Launch the game as usual (Steam or exe) with SteamVR running."
+    },
+    {
+      "id": "cyberpunk-2077-bhaptics",
+      "name": "bHaptics for Cyberpunk 2077 (game version 2.5)",
+      "game": "cyberpunk-2077",
+      "author": "yuiver",
+      "homepage": "https://bhaptics.notion.site/Cyberpunk-2077-2926d5724b8b8016a9d5f102d0695d2a",
+      "requires_schema": 3,
+      "detect": {
+        "file": "red4ext/plugins/bHapticsMod/BhapticsWrapper.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "."
+        }
+      ],
+      "prerequisites": [
+        {
+          "name": "Cyberpunk 2077 REDMOD (free DLC on Steam) - then enable \"Enable Mods\" in the game launcher's settings",
+          "url": "https://store.steampowered.com/app/2060310/",
+          "check": {
+            "path_exists": "tools/redmod/bin/redMod.exe"
+          }
+        },
+        {
+          "name": "Visual C++ 2015-2022 Redistributable (x64)",
+          "url": "https://aka.ms/vs/17/release/vc_redist.x64.exe",
+          "check": {
+            "vcredist": "x64"
+          }
+        }
+      ],
+      "note": "Start the game once without mods before installing. Comes with RED4ext and redscript (all-in-one package).",
+      "warning": "Contains RED4ext and redscript. If you already use other Cyberpunk mods, their copies of these files are replaced (the installer keeps a backup and restores it on uninstall).",
+      "description": "For the current game version 2.5.",
+      "source": {
+        "type": "url",
+        "url": "https://bhaptics.notion.site/signed/attachment%3A7d803a90-0dce-43d6-8a7a-6c25569350ac%3ACyberpunk2077-bHaptics-v1.0.1-2.5-AllInOne.zip?table=block&id=4066d572-4b8b-80dd-bc60-c82fc845af86&spaceId=845b38b7-3e55-4fed-951b-c3b809faa25c&download=true",
+        "version": "1.0.1",
+        "file": "Cyberpunk2077-bHaptics-v1.0.1-2.5-AllInOne.zip",
+        "pinned": {
+          "version": "1.0.1",
+          "assets": {
+            "main": {
+              "name": "Cyberpunk2077-bHaptics-v1.0.1-2.5-AllInOne.zip",
+              "url": "https://bhaptics.notion.site/signed/attachment%3A7d803a90-0dce-43d6-8a7a-6c25569350ac%3ACyberpunk2077-bHaptics-v1.0.1-2.5-AllInOne.zip?table=block&id=4066d572-4b8b-80dd-bc60-c82fc845af86&spaceId=845b38b7-3e55-4fed-951b-c3b809faa25c&download=true",
+              "sha256": "948b9edcca9ca5d4860deaa8bec8b2857bad748cd87f22262b5e561ec170782b",
+              "size": 2984920
+            }
+          }
+        }
+      },
+      "conflicts": [
+        "cyberpunk-2077-bhaptics-231"
+      ]
+    },
+    {
+      "id": "cyberpunk-2077-bhaptics-231",
+      "name": "bHaptics for Cyberpunk 2077 (game version 2.31)",
+      "game": "cyberpunk-2077",
+      "author": "yuiver",
+      "homepage": "https://bhaptics.notion.site/Cyberpunk-2077-2926d5724b8b8016a9d5f102d0695d2a",
+      "requires_schema": 3,
+      "detect": {
+        "file": "red4ext/plugins/bHapticsMod/BhapticsWrapper.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "."
+        }
+      ],
+      "prerequisites": [
+        {
+          "name": "Cyberpunk 2077 REDMOD (free DLC on Steam) - then enable \"Enable Mods\" in the game launcher's settings",
+          "url": "https://store.steampowered.com/app/2060310/",
+          "check": {
+            "path_exists": "tools/redmod/bin/redMod.exe"
+          }
+        },
+        {
+          "name": "Visual C++ 2015-2022 Redistributable (x64)",
+          "url": "https://aka.ms/vs/17/release/vc_redist.x64.exe",
+          "check": {
+            "vcredist": "x64"
+          }
+        }
+      ],
+      "note": "Start the game once without mods before installing. Comes with RED4ext and redscript (all-in-one package).",
+      "warning": "Contains RED4ext and redscript. If you already use other Cyberpunk mods, their copies of these files are replaced (the installer keeps a backup and restores it on uninstall).",
+      "description": "Only if you play the older game version 2.31 (e.g. via a Steam beta branch).",
+      "source": {
+        "type": "url",
+        "url": "https://bhaptics.notion.site/signed/attachment%3A1b01f190-b400-495e-a2f6-139858ee64fb%3ACyberpunk2077-bHaptics-v1.0.1-2.31-AllInOne.zip?table=block&id=4066d572-4b8b-805a-8d77-c5dc3de0bc8d&spaceId=845b38b7-3e55-4fed-951b-c3b809faa25c&download=true",
+        "version": "1.0.1",
+        "file": "Cyberpunk2077-bHaptics-v1.0.1-2.31-AllInOne.zip",
+        "pinned": {
+          "version": "1.0.1",
+          "assets": {
+            "main": {
+              "name": "Cyberpunk2077-bHaptics-v1.0.1-2.31-AllInOne.zip",
+              "url": "https://bhaptics.notion.site/signed/attachment%3A1b01f190-b400-495e-a2f6-139858ee64fb%3ACyberpunk2077-bHaptics-v1.0.1-2.31-AllInOne.zip?table=block&id=4066d572-4b8b-805a-8d77-c5dc3de0bc8d&spaceId=845b38b7-3e55-4fed-951b-c3b809faa25c&download=true",
+              "sha256": "ecb7ba19a1638677d31c42bd3319ba4a1177a295c063824670f2dfa46778fc8c",
+              "size": 3004433
+            }
+          }
+        }
+      },
+      "conflicts": [
+        "cyberpunk-2077-bhaptics"
+      ]
     }
   ],
   "generated": "2026-12-03T10:02:31Z"

@@ -24,6 +24,18 @@ class ReleaseAsset:
     version: str | None     # tag without leading "v"; None if unknown (API unavailable)
     url: str
     sha256: str | None      # GitHub provides "digest": "sha256:..." for release assets
+    name: str | None = None  # file name (pinned assets); else taken from the URL
+
+
+# bHaptics' own download service (used by the guides on bhaptics.notion.site). Always serves the
+# latest upload of an app - so these sources must be pinned (version + SHA-256) by update_index.py.
+BHAPTICS_RELEASE_URL = ("https://sdk-apis.bhaptics.com/api/v1/release-files/"
+                        "download-latest-by-application-name?name={name}")
+
+
+def bhaptics_release_url(app_name: str) -> str:
+    from urllib.parse import quote
+    return BHAPTICS_RELEASE_URL.format(name=quote(app_name, safe=""))
 
 
 def _strip_v(tag: str) -> str:
@@ -81,7 +93,9 @@ def resolve_source(src: dict) -> dict[str, ReleaseAsset]:
                     installer then never asks GitHub what "latest" is and checks every hash
     github_release: "asset" (exact), "asset_pattern" (glob, needs the API) or "assets" (list of names)
                     optional "fallback_url"/"fallback_version" if the API is unavailable
-    url:            fixed "url" (+ "version"), e.g. a pinned loader build
+    url:            fixed "url" (+ "version"), e.g. a pinned loader build or a Notion attachment
+    bhaptics_release: "name" = application name on bHaptics' download service (always "latest",
+                    so the index pins it; unpinned it is downloaded without a hash check)
     The key is the asset name (or the pattern / "main") - steps refer to it with "asset".
     """
     pinned = src.get("pinned")
@@ -90,13 +104,15 @@ def resolve_source(src: dict) -> dict[str, ReleaseAsset]:
         for key, a in pinned.get("assets", {}).items():
             if not a.get("sha256"):
                 raise RuntimeError("Pinned asset without SHA-256 in the index - refusing to download.")
-            out[key] = ReleaseAsset(pinned.get("version"), a["url"], a["sha256"].lower())
+            out[key] = ReleaseAsset(pinned.get("version"), a["url"], a["sha256"].lower(), a.get("name"))
         if not out:
             raise RuntimeError("Pinned source without assets in the index.")
         return out
     t = src.get("type")
     if t == "url":
         return {"main": ReleaseAsset(src.get("version"), src["url"], src.get("sha256"))}
+    if t == "bhaptics_release":
+        return {"main": ReleaseAsset(None, bhaptics_release_url(src["name"]), None)}
     if t != "github_release":
         raise RuntimeError(f"Unsupported source type: {t}")
     repo = src["repo"]

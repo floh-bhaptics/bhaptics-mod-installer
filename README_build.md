@@ -107,6 +107,12 @@ to the GitHub API.
               "pinned": { "version": "2.0.0", "tag": "v2.0.0", "dll_version": "2.0.0",
                           "needs_vcredist": "x64",   // set by update_index.py if a native DLL imports msvcp140/vcruntime140
                           "assets": { "main": { "name": "...", "url": "...", "sha256": "...", "size": 123 } } } },
+  // other sources (pinned the same way by update_index.py):
+  //   { "type": "url", "url": "...", "version": "1.0.1", "file": "Name.zip" }      e.g. a Notion attachment:
+  //       https://bhaptics.notion.site/signed/<urlencoded "attachment:<file id>:<name>">?table=block&id=<block id>&spaceId=<space id>&download=true
+  //   { "type": "bhaptics_release", "name": "bHaptics_Valheim" }   bHaptics' download service ("Download the mod"
+  //       links in the Notion guides). Always serves the latest file -> re-run update_index.py when yuiver updates;
+  //       until then the installer reports a checksum mismatch. Inspect new ones: python scripts/inspect_source.py bhaptics "<name>"
   "detect": { "dll": ["Mods/New.dll", "Mods/OldName.dll"] } | { "file": "some/file.lua" },
   "replaces": ["Mods/OldName.dll"],            // deleted before installing (renamed DLLs)
   "steps": [
