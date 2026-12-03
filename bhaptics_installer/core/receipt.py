@@ -35,7 +35,8 @@ def save(game_dir: Path, data: dict) -> None:
 
 
 def record_mod(game_dir: Path, mod_id: str, version: str | None, files: dict[str, str],
-               dll_version: str | None = None, lines: list[dict] | None = None, dirs: list[str] | None = None) -> None:
+               dll_version: str | None = None, lines: list[dict] | None = None, dirs: list[str] | None = None,
+               backups: list[str] | None = None) -> None:
     data = load(game_dir)
     data["mods"][mod_id] = {
         "version": version,          # release tag
@@ -43,7 +44,8 @@ def record_mod(game_dir: Path, mod_id: str, version: str | None, files: dict[str
         "installed_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
         "files": files,  # relative path -> sha256
         "lines": lines or [],
-        "dirs": dirs or [],    # folders created by the install, removed on uninstall if empty  # lines added to text files (e.g. UE4SS mods.txt), removed on uninstall
+        "dirs": dirs or [],
+        "backups": backups or [],  # files that existed before and were overwritten (restored on uninstall)    # folders created by the install, removed on uninstall if empty  # lines added to text files (e.g. UE4SS mods.txt), removed on uninstall
     }
     save(game_dir, data)
 

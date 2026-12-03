@@ -25,7 +25,7 @@ import requests
 
 from . import paths
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 
 DEFAULT_INDEX_URL = (
     "https://raw.githubusercontent.com/floh-bhaptics/bhaptics-mod-installer/master/manifests/index.json"

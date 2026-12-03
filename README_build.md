@@ -119,6 +119,11 @@ to the GitHub API.
     { "action": "run", "file": "Setup.bat", "unless_exists": "venv" }               // opens a console window
   ],
   "launch": { "file": "Launch.bat" },          // the game's Launch button runs this instead
+  // schema 3:
+  "conflicts": ["other-mod-id"],              // variants that can't be installed together; the other one is uninstalled first
+  "actions": [{ "label": "Start relay", "file": "Tool/relay.exe" }],   // extra buttons once installed
+  "detect": { ..., "not_if": "file only another variant ships" },
+  // loaders: "source": { ..., "tag": "v0.6.0" } pins a loader variant (e.g. "melonloader-0.6") to that release
   "uninstall_remove": ["folder created at runtime"] }
 ```
 

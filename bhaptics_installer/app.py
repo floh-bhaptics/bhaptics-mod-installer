@@ -60,8 +60,8 @@ def _simplify(text: str) -> str:
 
 
 def open_path(target: str) -> None:
-    if target.lower().endswith((".bat", ".cmd")):  # launcher scripts need their own folder as cwd
-        installer.run_detached(Path(target))
+    if target.lower().endswith((".bat", ".cmd", ".exe")) and Path(target).exists():
+        installer.run_file(Path(target))  # launchers/tools need their own folder as working dir
         return
     if sys.platform == "win32":
         os.startfile(target)  # noqa: S606 - also handles steam:// URLs
@@ -355,6 +355,12 @@ class InstallerApp:
         if m.homepage:
             menu_items.append(ft.PopupMenuItem(content="Open mod page", icon=ft.Icons.OPEN_IN_NEW,
                                                on_click=lambda _, u=m.homepage: open_path(u)))
+        if s.state not in ("not_installed", "unsupported"):
+            for act in m.raw.get("actions", []):
+                target = ge.game.path / act["file"]
+                buttons.insert(0, ft.OutlinedButton(content=act.get("label", "Start"), icon=ft.Icons.PLAY_ARROW,
+                                                    disabled=not target.exists(),
+                                                    on_click=lambda _, t=str(target): open_path(t)))
         if menu_items:
             buttons.append(ft.PopupMenuButton(items=menu_items, icon=ft.Icons.MORE_VERT, disabled=self.busy))
 
@@ -424,6 +430,11 @@ class InstallerApp:
         if self.busy:
             return
         parts: list[ft.Control] = []
+        conflicts = installer.conflicting_installed(me.mod, [(x.mod, x.status) for x in ge.mods])
+        if conflicts:
+            names = ", ".join(c.name for c in conflicts)
+            parts.append(ft.Text(f"{names} can't be used together with {me.mod.name}. "
+                                 f"It will be uninstalled first.", weight=ft.FontWeight.W_600))
         warning = me.mod.raw.get("warning")
         if warning and me.status.state == "not_installed":
             parts.append(ft.Text(warning))
@@ -439,7 +450,7 @@ class InstallerApp:
 
         async def go(_):
             self.page.pop_dialog()
-            await self._do_install(ge, me)
+            await self._do_install(ge, me, uninstall_first=conflicts)
         verb = "Update" if me.status.state == "update" else "Install"
         self.page.show_dialog(ft.AlertDialog(
             title=ft.Text(f"{verb} {me.mod.name}?"),
@@ -448,9 +459,12 @@ class InstallerApp:
                      ft.FilledButton(content=f"{verb} anyway", on_click=go)],
         ))
 
-    async def _do_install(self, ge: GameEntry, me: ModEntry) -> None:
+    async def _do_install(self, ge: GameEntry, me: ModEntry, uninstall_first: list | None = None) -> None:
         self._set_busy(True)
         try:
+            for other in uninstall_first or []:
+                log.info("Uninstalling %s (conflicts with %s)", other.id, me.mod.id)
+                await asyncio.to_thread(installer.uninstall_mod, ge.game, other)
             res = await asyncio.to_thread(installer.install_mod, ge.game, me.mod, self.index, self._progress_cb)
             log.info("Installed %s %s into %s", me.mod.id, res.version, ge.game.path)
             msg = f"{me.mod.name} v{res.version} installed."

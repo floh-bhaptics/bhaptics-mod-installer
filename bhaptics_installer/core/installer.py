@@ -26,6 +26,7 @@ from .util import (clear_readonly, is_newer, make_dirs, norm_version, retry_on_l
 
 Progress = Callable[[float, str], None]
 log = logging.getLogger("bhaptics_installer")
+BACKUP_DIR = ".bhaptics-installer-backup"
 
 
 # =========================================================================== helpers
@@ -51,7 +52,7 @@ def _detect(mod: ModDef) -> dict:
     d = dict(mod.raw.get("detect", {}))
     if "melon_dll" in d:  # schema-1 name
         d.setdefault("dll", d.pop("melon_dll"))
-    for key in ("dll", "file"):  # a single path or a list (current name first, then old names)
+    for key in ("dll", "file", "not_if"):  # a single path or a list (current name first, then old names)
         if isinstance(d.get(key), str):
             d[key] = [d[key]]
     return d
@@ -154,7 +155,14 @@ def mod_status(game: DetectedGame, mod: ModDef, latest: str | None, index: Index
                 return status("update", installed, "receipt")
             return status("installed", installed, "receipt")
 
-    det = _detect(mod)
+    # Files another mod's install created (e.g. a variant of this mod shipping the same DLL)
+    # are no evidence that *this* mod is installed.
+    others = {f.lower() for mid, e in receipt.load(game.path)["mods"].items() if mid != mod.id
+              for f in e.get("files", {})}
+    det_all = _detect(mod)
+    det = {k: [r for r in v if r.lower() not in others] for k, v in det_all.items() if isinstance(v, list)}
+    if any((game.path / r).exists() for r in det_all.get("not_if", [])):
+        return status("not_installed")  # a file that only a different variant ships is present
     dll = _first_existing(game.path, det.get("dll"))
     if dll:
         info = pe_info.read_mod_info(game.path / dll) or {}
@@ -162,7 +170,7 @@ def mod_status(game: DetectedGame, mod: ModDef, latest: str | None, index: Index
         # Compare DLL version with the DLL version of the latest release, not with its tag
         latest_dll = norm_version((mod.raw.get("source", {}).get("pinned") or {}).get("dll_version"))
         newer = is_newer(latest_dll, installed) if latest_dll else is_newer(latest, installed)
-        if dll != det["dll"][0]:
+        if dll != det_all["dll"][0]:
             newer = True  # an old DLL name is installed -> the update replaces it
         return status("update" if newer else "installed", installed, "dll")
     if _first_existing(game.path, det.get("file")):
@@ -276,6 +284,23 @@ def install_mod(game: DetectedGame, mod: ModDef, index: Index, progress: Progres
         _remove(_inside(gd, rel))
     progress(base + scale * 0.6, f"Installing {mod.name}…")
     written: list[Path] = []
+    prev_entry = receipt.load(gd)["mods"].get(mod.id, {})
+    owned = {r.lower() for r in prev_entry.get("files", {})}
+    backups: set[str] = set(prev_entry.get("backups", []))
+    backup_root = gd / BACKUP_DIR / mod.id
+
+    def backup(target: Path) -> None:
+        """Before overwriting a file that isn't ours (game file, another mod's, a loader the user
+        installed), keep a copy so uninstalling puts the original back."""
+        rel = _rel(gd, target)
+        if rel.lower() in owned or rel in backups or not target.is_file():
+            return
+        dest = backup_root / rel
+        make_dirs(dest.parent)
+        retry_on_lock(lambda: shutil.copy2(target, dest))
+        backups.add(rel)
+        log.info("%s: backed up %s before overwriting it", mod.id, rel)
+
     kept: list[Path] = []        # user-editable files: part of the mod, but not hash-checked
     created: set[Path] = set()   # folders this install created (removed again on uninstall if empty)
     lines: list[dict] = []
@@ -292,7 +317,7 @@ def install_mod(game: DetectedGame, mod: ModDef, index: Index, progress: Progres
                                include=step.get("include"), exclude=step.get("exclude"),
                                strip_root=step.get("strip_root", False), flatten=step.get("flatten", False),
                                keep_existing=step.get("keep_existing", False), kept=skipped,
-                               created_dirs=created)
+                               created_dirs=created, before_write=backup)
             if step.get("keep_existing"):   # config files: part of the mod, but user edits are fine
                 kept += out + skipped
             else:
@@ -300,6 +325,7 @@ def install_mod(game: DetectedGame, mod: ModDef, index: Index, progress: Progres
         elif action == "copy":
             target = _inside(gd, step.get("to", ".")) / step.get("name", names[key])
             make_dirs(target.parent, created)
+            backup(target)
             clear_readonly(target)
             retry_on_lock(lambda s=src, t=target: shutil.copy2(s, t))
             written.append(target)
@@ -322,6 +348,9 @@ def install_mod(game: DetectedGame, mod: ModDef, index: Index, progress: Progres
     old_files = receipt.load(gd)["mods"].get(mod.id, {}).get("files", {})
     for rel in set(old_files) - new_files:
         _remove(gd / rel)
+        if rel in backups:  # the new version no longer overwrites this file: put the original back
+            _restore_backups_some(gd, mod.id, [rel])
+            backups.discard(rel)
 
     # 5. receipt: release tag is what updates are compared against; the DLL's own
     #    version is stored too, which helps spot releases where the two disagree.
@@ -336,7 +365,7 @@ def install_mod(game: DetectedGame, mod: ModDef, index: Index, progress: Progres
     prev_dirs = receipt.load(gd)["mods"].get(mod.id, {}).get("dirs", [])
     dirs = sorted(set(prev_dirs) | {_rel(gd, d) for d in created})
     receipt.record_mod(gd, mod.id, version, hashes,
-                       dll_version=dll_version, lines=lines, dirs=dirs)
+                       dll_version=dll_version, lines=lines, dirs=dirs, backups=sorted(backups))
 
     # 6. setup scripts (e.g. creating a Python venv) run in their own window
     for script in to_open:
@@ -357,6 +386,7 @@ def uninstall_mod(game: DetectedGame, mod: ModDef) -> None:
                 kept = [l for l in f.read_text(encoding="utf-8", errors="replace").splitlines()
                         if not re.search(ln["match"], l)]
                 f.write_text("\n".join(kept) + "\n", encoding="utf-8")
+        _restore_backups(gd, mod.id, entry.get("backups", []))
         receipt.remove_mod(gd, mod.id)
     else:
         det = _detect(mod)  # manually installed: we only know the main file(s) for sure
@@ -374,6 +404,48 @@ def uninstall_mod(game: DetectedGame, mod: ModDef) -> None:
                 d.rmdir()
         except OSError:
             pass
+
+
+def _restore_backups(gd: Path, mod_id: str, rels: list[str]) -> None:
+    root = gd / BACKUP_DIR / mod_id
+    for rel in rels:
+        src = root / rel
+        if src.is_file():
+            dest = gd / rel
+            make_dirs(dest.parent)
+            clear_readonly(dest)
+            retry_on_lock(lambda s=src, d=dest: shutil.move(str(s), str(d)))
+            log.info("%s: restored original %s", mod_id, rel)
+    shutil.rmtree(root, ignore_errors=True)
+    try:
+        (gd / BACKUP_DIR).rmdir()  # only if no other mod has backups
+    except OSError:
+        pass
+
+
+def _restore_backups_some(gd: Path, mod_id: str, rels: list[str]) -> None:
+    for rel in rels:
+        src = gd / BACKUP_DIR / mod_id / rel
+        if src.is_file():
+            make_dirs((gd / rel).parent)
+            retry_on_lock(lambda s=src, d=gd / rel: shutil.move(str(s), str(d)))
+
+
+def conflicting_installed(mod: ModDef, others: list[tuple[ModDef, ModStatus]]) -> list[ModDef]:
+    """Installed mods for the same game that can't be used together with `mod`
+    (declared on either side with "conflicts": [mod ids])."""
+    mine = set(mod.raw.get("conflicts", []))
+    return [m for m, s in others
+            if m.id != mod.id and s.state not in ("not_installed", "unsupported")
+            and (m.id in mine or mod.id in m.raw.get("conflicts", []))]
+
+
+def run_file(path: Path) -> None:
+    """Start a .bat/.cmd/.exe from the game folder with its own folder as working directory."""
+    if path.suffix.lower() in (".bat", ".cmd"):
+        run_detached(path)
+    elif sys.platform == "win32":
+        subprocess.Popen([str(path)], cwd=str(path.parent))
 
 
 def launch_target(game: DetectedGame, mods: list[tuple[ModDef, ModStatus]]) -> str | None:

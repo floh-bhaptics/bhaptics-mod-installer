@@ -1,6 +1,6 @@
 {
-  "schema": 2,
-  "serial": 1796221767,
+  "schema": 3,
+  "serial": 1796291807,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -105,9 +105,49 @@
         "Mods/mods.txt",
         "UE4SS-settings.ini"
       ]
+    },
+    "melonloader-0.6": {
+      "type": "melonloader",
+      "name": "MelonLoader 0.6",
+      "source": {
+        "type": "github_release",
+        "repo": "LavaGang/MelonLoader",
+        "tag": "v0.6.0",
+        "arch_assets": {
+          "x64": "MelonLoader.x64.zip",
+          "x86": "MelonLoader.x86.zip"
+        },
+        "pinned": {
+          "version": "0.6.0",
+          "tag": "v0.6.0",
+          "published": null,
+          "assets": {
+            "x64": {
+              "name": "MelonLoader.x64.zip",
+              "url": "https://github.com/LavaGang/MelonLoader/releases/download/v0.6.0/MelonLoader.x64.zip",
+              "sha256": "8b36a09aad45443751c4b320668bc7ffc58e056250f478c25f52e5acabbe076b",
+              "size": 22515068
+            },
+            "x86": {
+              "name": "MelonLoader.x86.zip",
+              "url": "https://github.com/LavaGang/MelonLoader/releases/download/v0.6.0/MelonLoader.x86.zip",
+              "sha256": "065b8c905f01deab8d1694736ef7cc071578a7177a679f99faa89d3f047a0cfe",
+              "size": 22491709
+            }
+          }
+        }
+      }
     }
   },
   "games": [
+    {
+      "id": "7-days-to-die",
+      "name": "7 Days to Die",
+      "engine": "unity",
+      "stores": {
+        "steam": 251570
+      }
+    },
     {
       "id": "a-blind-legend",
       "name": "A Blind Legend",
@@ -139,6 +179,17 @@
         "company": "JoyWay",
         "product": "AGAINST"
       }
+    },
+    {
+      "id": "amid-evil-vr",
+      "name": "AMID EVIL VR",
+      "engine": "unreal",
+      "stores": {
+        "steam": 2320910
+      },
+      "exe_names": [
+        "AmidEvilVR.exe"
+      ]
     },
     {
       "id": "arizona-sunshine",
@@ -201,6 +252,18 @@
       }
     },
     {
+      "id": "ballisticng",
+      "name": "BallisticNG",
+      "engine": "unity",
+      "stores": {
+        "steam": 473770
+      },
+      "unity": {
+        "company": "Vonsnake",
+        "product": "BallisticNG"
+      }
+    },
+    {
       "id": "barbaria",
       "name": "Barbaria",
       "engine": "unity",
@@ -210,6 +273,14 @@
       "unity": {
         "company": "Stalwart Games",
         "product": "Barbaria"
+      }
+    },
+    {
+      "id": "bendy-and-the-ink-machine",
+      "name": "Bendy and the Ink Machine",
+      "engine": "unity",
+      "stores": {
+        "steam": 622650
       }
     },
     {
@@ -261,6 +332,22 @@
       }
     },
     {
+      "id": "circuit-superstars",
+      "name": "Circuit Superstars",
+      "engine": "unity",
+      "stores": {
+        "steam": 1097130
+      }
+    },
+    {
+      "id": "compound",
+      "name": "COMPOUND",
+      "engine": "unity",
+      "stores": {
+        "steam": 615120
+      }
+    },
+    {
       "id": "convrgence",
       "name": "CONVRGENCE",
       "engine": "unity",
@@ -285,6 +372,14 @@
       }
     },
     {
+      "id": "driftwood",
+      "name": "Driftwood",
+      "engine": "unity",
+      "stores": {
+        "steam": 2223700
+      }
+    },
+    {
       "id": "drunkn-bar-fight",
       "name": "Drunkn Bar Fight",
       "engine": "unity",
@@ -294,6 +389,14 @@
       "unity": {
         "company": "KeithKurby",
         "product": "Drunkn Bar Fight"
+      }
+    },
+    {
+      "id": "elite-dangerous",
+      "name": "Elite Dangerous",
+      "engine": "other",
+      "stores": {
+        "steam": 359320
       }
     },
     {
@@ -357,6 +460,14 @@
       }
     },
     {
+      "id": "gazzlers",
+      "name": "GAZZLERS",
+      "engine": "unity",
+      "stores": {
+        "steam": 1707620
+      }
+    },
+    {
       "id": "gorilla-tag",
       "name": "Gorilla Tag",
       "engine": "unity",
@@ -395,6 +506,14 @@
       ]
     },
     {
+      "id": "high-on-life",
+      "name": "High On Life",
+      "engine": "unreal",
+      "stores": {
+        "steam": 1583230
+      }
+    },
+    {
       "id": "h3vr",
       "name": "Hot Dogs, Horseshoes & Hand Grenades (H3VR)",
       "engine": "unity",
@@ -415,6 +534,14 @@
       "unity": {
         "company": "Schell Games",
         "product": "I Expect You To Die 2"
+      }
+    },
+    {
+      "id": "into-the-radius-2",
+      "name": "Into the Radius 2",
+      "engine": "unreal",
+      "stores": {
+        "steam": 2307350
       }
     },
     {
@@ -442,6 +569,34 @@
       }
     },
     {
+      "id": "lethal-company",
+      "name": "Lethal Company",
+      "engine": "unity",
+      "stores": {
+        "steam": 1966720
+      }
+    },
+    {
+      "id": "madison-vr",
+      "name": "MADiSON VR",
+      "engine": "unity",
+      "stores": {
+        "steam": 2414550
+      },
+      "unity": {
+        "company": "BLOODIOUS GAMES LLC",
+        "product": "MADiSON VR"
+      }
+    },
+    {
+      "id": "medal-of-honor-above-and-beyond",
+      "name": "Medal of Honor: Above and Beyond",
+      "engine": "unreal",
+      "stores": {
+        "steam": 1402320
+      }
+    },
+    {
       "id": "no-mans-sky",
       "name": "No Man's Sky",
       "engine": "other",
@@ -465,6 +620,14 @@
       "unity": {
         "company": "JoyWay",
         "product": "Outlier"
+      }
+    },
+    {
+      "id": "panzer-dragoon-remake",
+      "name": "Panzer Dragoon: Remake",
+      "engine": "unity",
+      "stores": {
+        "steam": 1178880
       }
     },
     {
@@ -504,6 +667,14 @@
       }
     },
     {
+      "id": "ready-or-not",
+      "name": "Ready or Not",
+      "engine": "unreal",
+      "stores": {
+        "steam": 1144200
+      }
+    },
+    {
       "id": "red-dead-redemption",
       "name": "Red Dead Redemption",
       "engine": "rage",
@@ -513,6 +684,30 @@
       "exe_names": [
         "RDR.exe"
       ]
+    },
+    {
+      "id": "resident-evil-7",
+      "name": "Resident Evil 7 Biohazard",
+      "engine": "re-engine",
+      "stores": {
+        "steam": 418370
+      }
+    },
+    {
+      "id": "resident-evil-requiem",
+      "name": "Resident Evil Requiem",
+      "engine": "re-engine",
+      "stores": {
+        "steam": 3764200
+      }
+    },
+    {
+      "id": "resident-evil-village",
+      "name": "Resident Evil Village",
+      "engine": "re-engine",
+      "stores": {
+        "steam": 1196590
+      }
     },
     {
       "id": "resist",
@@ -525,6 +720,17 @@
         "company": "The Binary Mill",
         "product": "Resist"
       }
+    },
+    {
+      "id": "rogue-pinatas",
+      "name": "Rogue Piñatas: VRmageddon",
+      "engine": "unity",
+      "stores": {
+        "steam": 2700990
+      },
+      "folder_names": [
+        "Piñata Apocalypse"
+      ]
     },
     {
       "id": "ruinsmagus",
@@ -548,6 +754,14 @@
       "unity": {
         "company": "The Binary Mill",
         "product": "Rush"
+      }
+    },
+    {
+      "id": "sayonara-wild-hearts",
+      "name": "Sayonara Wild Hearts",
+      "engine": "unity",
+      "stores": {
+        "steam": 1122720
       }
     },
     {
@@ -613,6 +827,22 @@
       }
     },
     {
+      "id": "subnautica",
+      "name": "Subnautica",
+      "engine": "unity",
+      "stores": {
+        "steam": 264710
+      }
+    },
+    {
+      "id": "subnautica-below-zero",
+      "name": "Subnautica: Below Zero",
+      "engine": "unity",
+      "stores": {
+        "steam": 848450
+      }
+    },
+    {
       "id": "sword-reverie",
       "name": "Sword Reverie",
       "engine": "unity",
@@ -661,6 +891,14 @@
       }
     },
     {
+      "id": "twd-saints-and-sinners-2",
+      "name": "The Walking Dead: Saints & Sinners - Chapter 2: Retribution",
+      "engine": "unreal",
+      "stores": {
+        "steam": 1947500
+      }
+    },
+    {
       "id": "thief-vr-legacy-of-shadow",
       "name": "Thief VR: Legacy of Shadow",
       "engine": "unity",
@@ -685,6 +923,14 @@
       "folder_names": [
         "Titanfall2"
       ]
+    },
+    {
+      "id": "tormented-souls",
+      "name": "Tormented Souls",
+      "engine": "unity",
+      "stores": {
+        "steam": 1367590
+      }
     },
     {
       "id": "underdogs",
@@ -797,6 +1043,504 @@
   ],
   "mods": [
     {
+      "id": "bendy-vr-bhaptics",
+      "name": "Bendy VR + bHaptics (TeamBeef VR mod included)",
+      "game": "bendy-and-the-ink-machine",
+      "author": "Astienth",
+      "description": "TeamBeef's VR mod and the bHaptics mod in one package, including BepInEx.",
+      "homepage": "https://github.com/Astienth/BendyInkMachine_bHaptics",
+      "requires_schema": 3,
+      "source": {
+        "type": "github_release",
+        "repo": "Astienth/BendyInkMachine_bHaptics",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0",
+          "tag": "1.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "BendyInkMachine_bHaptics_withVR.zip",
+              "url": "https://github.com/Astienth/BendyInkMachine_bHaptics/releases/download/1.0/BendyInkMachine_bHaptics_withVR.zip",
+              "sha256": "cff4c9c7391725e71f189959d4a75dc35c36a02559ba10e334ba36715fafb1f8",
+              "size": 24697745
+            }
+          },
+          "dll_version": "1.0"
+        }
+      },
+      "detect": {
+        "file": "BepInEx/plugins/BendyVR_5.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "."
+        }
+      ],
+      "conflicts": [
+        "bendy-bhaptics"
+      ],
+      "warning": "If you installed TeamBeef's VR mod for Bendy before, uninstall it first - this package contains it."
+    },
+    {
+      "id": "into-the-radius-2-bhaptics",
+      "name": "bHaptics + ForceTube for Into the Radius 2",
+      "game": "into-the-radius-2",
+      "author": "Astienth",
+      "description": "",
+      "homepage": "https://github.com/Astienth/IntoTheRadius2_bHaptics_ForceTube",
+      "requires_schema": 3,
+      "source": {
+        "type": "github_release",
+        "repo": "Astienth/IntoTheRadius2_bHaptics_ForceTube",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.2",
+          "tag": "1.0.2",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "ITR2_bhaptics_protube_1.0.2.zip",
+              "url": "https://github.com/Astienth/IntoTheRadius2_bHaptics_ForceTube/releases/download/1.0.2/ITR2_bhaptics_protube_1.0.2.zip",
+              "sha256": "3fef8c3a0532a3b163365137bd2f275fcde35f47d919dbb7c7e9b057801b07a1",
+              "size": 9935047
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "IntoTheRadius2/Binaries/Win64/dwmapi.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "."
+        }
+      ],
+      "warning": "This mod release is made for game version 1.0.2. With other game versions it may not work."
+    },
+    {
+      "id": "high-on-life-bhaptics",
+      "name": "bHaptics + ProTube for High On Life",
+      "game": "high-on-life",
+      "author": "Astienth",
+      "description": "",
+      "homepage": "https://github.com/Astienth/HighOnLife_bHaptics_ProtubeVR",
+      "requires_schema": 3,
+      "source": {
+        "type": "github_release",
+        "repo": "Astienth/HighOnLife_bHaptics_ProtubeVR",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0",
+          "tag": "1.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "HighOnLife_bHaptics_Protube.zip",
+              "url": "https://github.com/Astienth/HighOnLife_bHaptics_ProtubeVR/releases/download/1.0/HighOnLife_bHaptics_Protube.zip",
+              "sha256": "a1c7668570656cdb8e5846756dd4544d6a4bfa6c1f8d4ddfec375dfda188eeab",
+              "size": 9744560
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "Oregon/Binaries/Win64/Mods/Bhaptics/bhapticsPython/bhaptics_server.exe"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "."
+        }
+      ],
+      "note": "Also works together with the UEVR VR injector."
+    },
+    {
+      "id": "moh-above-and-beyond-bhaptics",
+      "name": "bHaptics + ProTube for Medal of Honor: Above and Beyond",
+      "game": "medal-of-honor-above-and-beyond",
+      "author": "Astienth",
+      "description": "",
+      "homepage": "https://github.com/Astienth/MedalOfHonorAAB_bHaptics_ProVolver",
+      "requires_schema": 3,
+      "source": {
+        "type": "github_release",
+        "repo": "Astienth/MedalOfHonorAAB_bHaptics_ProVolver",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0",
+          "tag": "1.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "MOHAB_Bhaptics.zip",
+              "url": "https://github.com/Astienth/MedalOfHonorAAB_bHaptics_ProVolver/releases/download/1.0/MOHAB_Bhaptics.zip",
+              "sha256": "9d54607e13e03992c03591aa5fbe2cb6a67cba775c84395b6fd2221624e33e53",
+              "size": 9932537
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "MOHAB_Bhaptics.bat"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "."
+        }
+      ],
+      "launch": {
+        "file": "MOHAB_Bhaptics.bat"
+      },
+      "note": "Starts a small bHaptics server next to the game, so always launch through the Launch button. Wait until you are in the game before expecting effects."
+    },
+    {
+      "id": "ready-or-not-bhaptics",
+      "name": "bHaptics + ProTube for Ready or Not (VR)",
+      "game": "ready-or-not",
+      "author": "Astienth",
+      "description": "",
+      "homepage": "https://github.com/Astienth/ReadyOrNot_Protube_bHaptics",
+      "requires_schema": 3,
+      "source": {
+        "type": "github_release",
+        "repo": "Astienth/ReadyOrNot_Protube_bHaptics",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "1.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "RON_bHaptics_Protube.zip",
+              "url": "https://github.com/Astienth/ReadyOrNot_Protube_bHaptics/releases/download/1.0.0/RON_bHaptics_Protube.zip",
+              "sha256": "7caa34ff1cdf6d44c8506e922cf04ad831155c4509d5f9c75874805c1b02d439",
+              "size": 9433695
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "ReadyOrNot/Binaries/Win64/Mods/Bhaptics/bhapticsServer/bHapticsServer.exe"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "ReadyOrNot/Binaries/Win64"
+        }
+      ],
+      "prerequisites": [
+        {
+          "name": "Ready or Not VR mod",
+          "url": "https://www.nexusmods.com/readyornot/mods/6914?tab=files"
+        }
+      ],
+      "note": "This mod only adds haptics. You need the VR mod for the game as well."
+    },
+    {
+      "id": "resident-evil-7-bhaptics",
+      "name": "bHaptics + ProTube for Resident Evil 7 Biohazard",
+      "game": "resident-evil-7",
+      "author": "Astienth",
+      "description": "",
+      "homepage": "https://github.com/Astienth/RE7_bHaptics_Provolver",
+      "requires_schema": 3,
+      "source": {
+        "type": "github_release",
+        "repo": "Astienth/RE7_bHaptics_Provolver",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0",
+          "tag": "1.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "RE7_bHaptics_Protube.zip",
+              "url": "https://github.com/Astienth/RE7_bHaptics_Provolver-/releases/download/1.0/RE7_bHaptics_Protube.zip",
+              "sha256": "5b04e24e7aee7ca98da8a7e6345cd8954c5ba4fbb87f4970681ac3fc1ecc248a",
+              "size": 7060428
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "RE7_Bhaptics.bat"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "."
+        }
+      ],
+      "launch": {
+        "file": "RE7_Bhaptics.bat"
+      },
+      "prerequisites": [
+        {
+          "name": "REFramework by praydog",
+          "url": "https://github.com/praydog/REFramework-nightly/releases",
+          "check": {
+            "path_exists": "dinput8.dll"
+          }
+        }
+      ],
+      "note": "Starts a small bHaptics server next to the game, so always launch through the Launch button. REFramework: use RE7.zip for the current game version, RE7_TDB49.zip for the old one without ray tracing."
+    },
+    {
+      "id": "resident-evil-requiem-bhaptics",
+      "name": "bHaptics + ProTube for Resident Evil Requiem",
+      "game": "resident-evil-requiem",
+      "author": "Astienth",
+      "description": "",
+      "homepage": "https://github.com/Astienth/RE9_Requiem_bHaptics_Protube",
+      "requires_schema": 3,
+      "source": {
+        "type": "github_release",
+        "repo": "Astienth/RE9_Requiem_bHaptics_Protube",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "1.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "RE9_bHaptics_Protube.zip",
+              "url": "https://github.com/Astienth/RE9_Requiem_bHaptics_Protube/releases/download/1.0.0/RE9_bHaptics_Protube.zip",
+              "sha256": "0db41fd962aa7d8c31b789cbd03b1b870c6471ebfd4199e10f5541d89686349a",
+              "size": 1429851
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "reframework/plugins/managed/RE9_bHapticsProtube.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "."
+        }
+      ],
+      "prerequisites": [
+        {
+          "name": "REFramework by praydog",
+          "url": "https://github.com/praydog/REFramework-nightly/releases",
+          "check": {
+            "path_exists": "dinput8.dll"
+          }
+        },
+        {
+          "name": "REFramework csharp-api.zip (same download page)",
+          "url": "https://github.com/praydog/REFramework-nightly/releases"
+        },
+        {
+          "name": ".NET 10 Runtime (x64)",
+          "url": "https://aka.ms/dotnet/10.0/dotnet-runtime-win-x64.exe",
+          "check": {
+            "dotnet": "10",
+            "arch": "x64"
+          }
+        }
+      ],
+      "note": "The first start takes a while: a console window compiles the mod. Just wait."
+    },
+    {
+      "id": "resident-evil-village-bhaptics",
+      "name": "bHaptics + ProTube for Resident Evil Village",
+      "game": "resident-evil-village",
+      "author": "Astienth",
+      "description": "",
+      "homepage": "https://github.com/Astienth/RE8_bHaptics_Provolver",
+      "requires_schema": 3,
+      "source": {
+        "type": "github_release",
+        "repo": "Astienth/RE8_bHaptics_Provolver",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0",
+          "tag": "1.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "RE8_bHaptics_Protube.zip",
+              "url": "https://github.com/Astienth/RE8_bHaptics_Provolver/releases/download/1.0/RE8_bHaptics_Protube.zip",
+              "sha256": "5a7cd3aaca2acef3480553b402662523479bc644862e592a334c937e1b81743d",
+              "size": 7060317
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "RE8_Bhaptics.bat"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "."
+        }
+      ],
+      "launch": {
+        "file": "RE8_Bhaptics.bat"
+      },
+      "prerequisites": [
+        {
+          "name": "REFramework by praydog",
+          "url": "https://github.com/praydog/REFramework-nightly/releases",
+          "check": {
+            "path_exists": "dinput8.dll"
+          }
+        }
+      ],
+      "note": "Starts a small bHaptics server next to the game, so always launch through the Launch button. REFramework: use RE8.zip."
+    },
+    {
+      "id": "twdss2-bhaptics",
+      "name": "bHaptics + ProTube for TWD:S&S Retribution",
+      "game": "twd-saints-and-sinners-2",
+      "author": "Astienth",
+      "description": "",
+      "homepage": "https://github.com/Astienth/TWDSS_Retribution_bhaptics_protube",
+      "requires_schema": 3,
+      "source": {
+        "type": "github_release",
+        "repo": "Astienth/TWDSS_Retribution_bhaptics_protube",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0",
+          "tag": "1.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "TWDSS_Retribution_bhaptics_protube.zip",
+              "url": "https://github.com/Astienth/TWDSS_Retribution_bhaptics_protube/releases/download/1.0/TWDSS_Retribution_bhaptics_protube.zip",
+              "sha256": "9a1874dba81dbc727bf4d09b816cbfcc7bcaa7adacf43801bdc2b581b6daf16d",
+              "size": 9746340
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "TWD/Binaries/Win64/xinput1_3.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "."
+        }
+      ],
+      "launch": {
+        "file": "TWD_Bhaptics.bat"
+      },
+      "conflicts": [
+        "twdss2-alt-bhaptics"
+      ],
+      "note": "Starts a small bHaptics server next to the game, so always launch through the Launch button. The game can take a long time to start."
+    },
+    {
+      "id": "twdss2-alt-bhaptics",
+      "name": "bHaptics + ProTube for TWD:S&S Retribution (alternative launch)",
+      "game": "twd-saints-and-sinners-2",
+      "author": "Astienth",
+      "description": "",
+      "homepage": "https://github.com/Astienth/TWDSS_Retribution_bhaptics_protube",
+      "requires_schema": 3,
+      "source": {
+        "type": "github_release",
+        "repo": "Astienth/TWDSS_Retribution_bhaptics_protube",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0",
+          "tag": "1.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "TWDSS_Retribution_Alt_Launch.zip",
+              "url": "https://github.com/Astienth/TWDSS_Retribution_bhaptics_protube/releases/download/1.0/TWDSS_Retribution_Alt_Launch.zip",
+              "sha256": "ee5543205eb8c4e48a38440db5659d736a629362759b3dcd7e475226261fe600",
+              "size": 9929603
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "TWD/Binaries/Win64/bhaptics_protube_hook.exe"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "."
+        }
+      ],
+      "launch": {
+        "file": "TWD_Bhaptics.bat"
+      },
+      "conflicts": [
+        "twdss2-bhaptics"
+      ],
+      "note": "Try this variant only if the normal one doesn't work for you. Starts a small bHaptics server next to the game, so always launch through the Launch button."
+    },
+    {
+      "id": "7-days-to-die-bhaptics",
+      "name": "bHaptics for 7 Days to Die",
+      "game": "7-days-to-die",
+      "author": "Astienth",
+      "description": "",
+      "homepage": "https://github.com/Astienth/7Days_bHaptics",
+      "requires_schema": 3,
+      "requires": [
+        {
+          "loader": "bepinex5",
+          "version": ">=5.4"
+        }
+      ],
+      "source": {
+        "type": "github_release",
+        "repo": "Astienth/7Days_bHaptics",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "1.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "7Days_bHaptics.zip",
+              "url": "https://github.com/Astienth/7Days_bHaptics/releases/download/1.0.0/7Days_bHaptics.zip",
+              "sha256": "6e847205077378e920d10e0f37704902508aa204a254e18813ff45f0bd2a0ef6",
+              "size": 147663
+            }
+          },
+          "dll_version": "1.4"
+        }
+      },
+      "detect": {
+        "dll": "BepInEx/plugins/7Days_bHaptics.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "BepInEx/plugins"
+        }
+      ],
+      "prerequisites": [
+        {
+          "name": "7 Days to Die VR mod (optional, for VR)",
+          "url": "https://www.nexusmods.com/7daystodie/mods/3011"
+        }
+      ]
+    },
+    {
       "id": "a-blind-legend-bhaptics",
       "name": "bHaptics for A Blind Legend",
       "game": "a-blind-legend",
@@ -843,7 +1587,7 @@
       "id": "after-the-fall-bhaptics",
       "name": "bHaptics for After the Fall",
       "game": "after-the-fall",
-      "author": "floh-bhaptics",
+      "author": "floh-bhaptics, Dteyn",
       "description": "",
       "homepage": "https://github.com/floh-bhaptics/AfterTheFall_bhaptics",
       "requires_schema": 2,
@@ -943,6 +1687,47 @@
       ]
     },
     {
+      "id": "amid-evil-vr-bhaptics",
+      "name": "bHaptics for AMID EVIL VR",
+      "game": "amid-evil-vr",
+      "author": "Astienth",
+      "description": "",
+      "homepage": "https://github.com/Astienth/AmidEvilVR_bHaptics",
+      "requires_schema": 3,
+      "source": {
+        "type": "github_release",
+        "repo": "Astienth/AmidEvilVR_bHaptics",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "0.1",
+          "tag": "0.1",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "AmidEvilVR_bHaptics.zip",
+              "url": "https://github.com/Astienth/AmidEvilVR_bHaptics/releases/download/0.1/AmidEvilVR_bHaptics.zip",
+              "sha256": "3c82b329510d0fd4b1c767f95aa6fdf1c94d361f30d52c6f0bdc2aabc52070a9",
+              "size": 10426529
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "Amid_Bhaptics.bat"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "."
+        }
+      ],
+      "launch": {
+        "file": "Amid_Bhaptics.bat"
+      },
+      "note": "Starts a small bHaptics server next to the game, so always launch through the Launch button."
+    },
+    {
       "id": "arizona-sunshine-bhaptics",
       "name": "bHaptics for Arizona Sunshine",
       "game": "arizona-sunshine",
@@ -1027,6 +1812,57 @@
           "action": "extract",
           "to": "Mods"
         }
+      ],
+      "warning": "This game now supports bHaptics natively. Only install this mod if you play an older version of the game, otherwise you may feel effects twice.",
+      "conflicts": [
+        "arizona-sunshine2-astienth-bhaptics"
+      ]
+    },
+    {
+      "id": "arizona-sunshine2-astienth-bhaptics",
+      "name": "bHaptics for Arizona Sunshine 2 (Astienth)",
+      "game": "arizona-sunshine-2",
+      "author": "Astienth",
+      "description": "",
+      "homepage": "https://github.com/Astienth/ArizonaSunshine2_bHaptics",
+      "requires_schema": 3,
+      "requires": [
+        {
+          "loader": "melonloader",
+          "version": ">=0.6.1"
+        }
+      ],
+      "source": {
+        "type": "github_release",
+        "repo": "Astienth/ArizonaSunshine2_bHaptics",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.2",
+          "tag": "1.2",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "ArizonaSunshine2_bhaptics.zip",
+              "url": "https://github.com/Astienth/ArizonaSunshine2_bHaptics/releases/download/1.2/ArizonaSunshine2_bhaptics.zip",
+              "sha256": "aef2b85a3efec0560fc80f4cd66e1eabde8dae6b8bb6929b48ee12f0ad3f2fc0",
+              "size": 1349891
+            }
+          },
+          "dll_version": "1.1.1",
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "dll": "Mods/ArizonaSunshine2_bhaptics.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "Mods"
+        }
+      ],
+      "conflicts": [
+        "arizona-sunshine2-bhaptics"
       ],
       "warning": "This game now supports bHaptics natively. Only install this mod if you play an older version of the game, otherwise you may feel effects twice."
     },
@@ -1163,6 +1999,50 @@
       "warning": "This game now supports bHaptics natively. Only install this mod if you play an older version of the game, otherwise you may feel effects twice."
     },
     {
+      "id": "ballisticng-bhaptics",
+      "name": "bHaptics for BallisticNG",
+      "game": "ballisticng",
+      "author": "Astienth",
+      "description": "",
+      "homepage": "https://github.com/Astienth/BallistiCNG_bHaptics",
+      "requires_schema": 3,
+      "requires": [
+        {
+          "loader": "melonloader-0.6",
+          "version": ">=0.6.0,<0.7"
+        }
+      ],
+      "source": {
+        "type": "github_release",
+        "repo": "Astienth/BallistiCNG_bHaptics",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0",
+          "tag": "1.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "BallistiCNG_bHaptics.zip",
+              "url": "https://github.com/Astienth/BallistiCNG_bHaptics/releases/download/1.0/BallistiCNG_bHaptics.zip",
+              "sha256": "5e2ad43584ae82d8d2e402204dbc4bd4e11f63f4749a1c5bde1c651fd243e488",
+              "size": 17408
+            }
+          },
+          "dll_version": "1.0"
+        }
+      },
+      "detect": {
+        "dll": "Mods/BallistiCNG_bHaptics.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "Mods"
+        }
+      ],
+      "note": "Uses MelonLoader 0.6.0, as the mod's README asks for."
+    },
+    {
       "id": "barbaria-bhaptics",
       "name": "bHaptics for Barbaria",
       "game": "barbaria",
@@ -1203,6 +2083,53 @@
           "action": "extract",
           "to": "Mods"
         }
+      ]
+    },
+    {
+      "id": "bendy-bhaptics",
+      "name": "bHaptics for Bendy (flatscreen or own VR mod)",
+      "game": "bendy-and-the-ink-machine",
+      "author": "Astienth",
+      "description": "",
+      "homepage": "https://github.com/Astienth/BendyInkMachine_bHaptics",
+      "requires_schema": 3,
+      "requires": [
+        {
+          "loader": "bepinex5",
+          "version": ">=5.4"
+        }
+      ],
+      "source": {
+        "type": "github_release",
+        "repo": "Astienth/BendyInkMachine_bHaptics",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0",
+          "tag": "1.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "BendyInkMachine_bHaptics.zip",
+              "url": "https://github.com/Astienth/BendyInkMachine_bHaptics/releases/download/1.0/BendyInkMachine_bHaptics.zip",
+              "sha256": "3e4ae388fdc0c82ecb2e71e0e409dfc3a268f3c5d499d9c3505ec2ed538283c4",
+              "size": 137298
+            }
+          },
+          "dll_version": "1.0"
+        }
+      },
+      "detect": {
+        "dll": "BepInEx/plugins/BendyInkMachine_bHaptics.dll",
+        "not_if": "BepInEx/plugins/BendyVR_5.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "BepInEx/plugins"
+        }
+      ],
+      "conflicts": [
+        "bendy-vr-bhaptics"
       ]
     },
     {
@@ -1381,6 +2308,49 @@
       ]
     },
     {
+      "id": "compound-bhaptics",
+      "name": "bHaptics for COMPOUND",
+      "game": "compound",
+      "author": "Astienth",
+      "description": "",
+      "homepage": "https://github.com/Astienth/compound-bhaptics",
+      "requires_schema": 3,
+      "requires": [
+        {
+          "loader": "bepinex5",
+          "version": ">=5.4"
+        }
+      ],
+      "source": {
+        "type": "github_release",
+        "repo": "Astienth/compound-bhaptics",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.3",
+          "tag": "1.3",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "bhaptics_compound_1_3.zip",
+              "url": "https://github.com/Astienth/compound-bhaptics/releases/download/1.3/bhaptics_compound_1_3.zip",
+              "sha256": "14c93bc1dda3bfdb056541fe3076cf321bbd1bf9b720192a1a5f1b0d20b073ec",
+              "size": 131409
+            }
+          },
+          "dll_version": "1.4"
+        }
+      },
+      "detect": {
+        "dll": "BepInEx/plugins/Compound_bhaptics.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "BepInEx/plugins"
+        }
+      ]
+    },
+    {
       "id": "convrgence-bhaptics",
       "name": "bHaptics for CONVRGENCE",
       "game": "convrgence",
@@ -1509,6 +2479,50 @@
           "to": "Mods"
         }
       ]
+    },
+    {
+      "id": "elite-dangerous-bhaptics",
+      "name": "bHaptics for Elite Dangerous",
+      "game": "elite-dangerous",
+      "author": "Astienth",
+      "description": "A small relay app that reads the game's events and plays the effects - nothing in the game is modified.",
+      "homepage": "https://github.com/Astienth/Elite_Dangerous_bHaptics",
+      "requires_schema": 3,
+      "source": {
+        "type": "github_release",
+        "repo": "Astienth/Elite_Dangerous_bHaptics",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "1.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "EliteDangerous_bHaptics.zip",
+              "url": "https://github.com/Astienth/Elite_Dangerous_bHaptics/releases/download/1.0.0/EliteDangerous_bHaptics.zip",
+              "sha256": "11b662b7675c1020684dc4c59c3e7f23212996bb09349d076f1a2a8325cadcd1",
+              "size": 2948560
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "EliteDangerous_bHaptics/bHapticsRelay.exe"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "."
+        }
+      ],
+      "actions": [
+        {
+          "label": "Start relay",
+          "file": "EliteDangerous_bHaptics/bHapticsRelay.exe"
+        }
+      ],
+      "note": "Start the relay with the button, wait until \"Player Connected\" turns green, then start the game. You can close and restart the relay at any time."
     },
     {
       "id": "elven-assassin-bhaptics",
@@ -1722,6 +2736,52 @@
         {
           "action": "extract",
           "to": "Mods"
+        }
+      ]
+    },
+    {
+      "id": "gazzlers-bhaptics",
+      "name": "bHaptics for GAZZLERS",
+      "game": "gazzlers",
+      "author": "Astienth",
+      "description": "",
+      "homepage": "https://github.com/Astienth/Gazzlers_bHaptics",
+      "requires_schema": 3,
+      "requires": [
+        {
+          "loader": "bepinex5",
+          "version": ">=5.4"
+        }
+      ],
+      "source": {
+        "type": "github_release",
+        "repo": "Astienth/Gazzlers_bHaptics",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0",
+          "tag": "1.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "Gazzlers_bHaptics.zip",
+              "url": "https://github.com/Astienth/Gazzlers_bHaptics/releases/download/1.0/Gazzlers_bHaptics.zip",
+              "sha256": "e66408c78c60e625c89078d413e5e28f4dbafb2b811ee4a4090124d8e5fd4511",
+              "size": 748462
+            }
+          },
+          "dll_version": "1.0"
+        }
+      },
+      "detect": {
+        "dll": "BepInEx/plugins/Gazzlers_bhaptics.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": ".",
+          "include": [
+            "BepInEx/plugins/*"
+          ]
         }
       ]
     },
@@ -2032,6 +3092,100 @@
       },
       "detect": {
         "dll": "Mods/KeepTalkingAndNobodyExplodes_bhaptics.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "Mods"
+        }
+      ]
+    },
+    {
+      "id": "lethal-company-bhaptics",
+      "name": "bHaptics for Lethal Company (VR)",
+      "game": "lethal-company",
+      "author": "Astienth",
+      "description": "",
+      "homepage": "https://github.com/Astienth/LethalCompany_bHaptics",
+      "requires_schema": 3,
+      "requires": [
+        {
+          "loader": "bepinex5",
+          "version": ">=5.4"
+        }
+      ],
+      "source": {
+        "type": "github_release",
+        "repo": "Astienth/LethalCompany_bHaptics",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "1.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "LethalCompany_bHaptics.zip",
+              "url": "https://github.com/Astienth/LethalCompany_bHaptics/releases/download/1.0.0/LethalCompany_bHaptics.zip",
+              "sha256": "22443a7f489bada6baf338cf3ce7364f2f3f67e5314ca4099effbbd2101c22ec",
+              "size": 127629
+            }
+          },
+          "dll_version": "1.0"
+        }
+      },
+      "detect": {
+        "dll": "BepInEx/plugins/bHaptics/LethalCompany_bHaptics.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "BepInEx/plugins"
+        }
+      ],
+      "prerequisites": [
+        {
+          "name": "LethalCompanyVR by DaXcess",
+          "url": "https://thunderstore.io/c/lethal-company/p/DaXcess/LethalCompanyVR/"
+        }
+      ],
+      "note": "This mod only adds haptics. You need the VR mod for the game as well."
+    },
+    {
+      "id": "madison-vr-bhaptics",
+      "name": "bHaptics for MADiSON VR",
+      "game": "madison-vr",
+      "author": "Astienth",
+      "description": "",
+      "homepage": "https://github.com/Astienth/Madison_VR_bHaptics",
+      "requires_schema": 3,
+      "requires": [
+        {
+          "loader": "melonloader",
+          "version": ">=0.6.1"
+        }
+      ],
+      "source": {
+        "type": "github_release",
+        "repo": "Astienth/Madison_VR_bHaptics",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "0.0.1",
+          "tag": "0.0.1",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "Madison_bHaptics.zip",
+              "url": "https://github.com/Astienth/Madison_VR_bHaptics/releases/download/0.0.1/Madison_bHaptics.zip",
+              "sha256": "d212212b981ccfc5141167f5f7bd73ebce90c8cb34d37f38b6a2988aaf40a2ed",
+              "size": 1348178
+            }
+          },
+          "dll_version": "1.1.1",
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "dll": "Mods/MadisonVR_bHaptics.dll"
       },
       "steps": [
         {
@@ -2373,6 +3527,54 @@
       ]
     },
     {
+      "id": "rogue-pinatas-bhaptics",
+      "name": "bHaptics for Rogue Piñatas",
+      "game": "rogue-pinatas",
+      "author": "Dteyn",
+      "description": "Player damage, explosions, heal, revive, candy pickups, level-ups and weapon effects for vest and arms. Settings in BepInEx/config/RoguePinatas_bHaptics.cfg.",
+      "homepage": "https://github.com/Dteyn/RoguePinatas_bHaptics",
+      "requires_schema": 3,
+      "requires": [
+        {
+          "loader": "bepinex5",
+          "version": ">=5.4"
+        }
+      ],
+      "source": {
+        "type": "github_release",
+        "repo": "Dteyn/RoguePinatas_bHaptics",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "RoguePinatas_bHaptics-v1.0.0.zip",
+              "url": "https://github.com/Dteyn/RoguePinatas_bHaptics/releases/download/v1.0.0/RoguePinatas_bHaptics-v1.0.0.zip",
+              "sha256": "28e67381bf5d54775154254d1abc1a1e4eed21aff072d2533e1db37718bd4d0a",
+              "size": 1977642
+            }
+          },
+          "dll_version": "1.0.0",
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "dll": "BepInEx/plugins/RoguePinatas_bHaptics.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": ".",
+          "include": [
+            "BepInEx/plugins/*"
+          ]
+        }
+      ],
+      "note": "Steam version only - the Meta Quest version of the game can't be modded."
+    },
+    {
       "id": "ruinsmagus-bhaptics",
       "name": "bHaptics for RUINSMAGUS",
       "game": "ruinsmagus",
@@ -2690,6 +3892,98 @@
       ]
     },
     {
+      "id": "subnautica-bhaptics",
+      "name": "bHaptics for Subnautica",
+      "game": "subnautica",
+      "author": "Astienth",
+      "description": "",
+      "homepage": "https://github.com/Astienth/Subnautica_bhaptics",
+      "requires_schema": 3,
+      "requires": [
+        {
+          "loader": "bepinex5",
+          "version": ">=5.4"
+        }
+      ],
+      "source": {
+        "type": "github_release",
+        "repo": "Astienth/Subnautica_bhaptics",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0",
+          "tag": "1.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "Subnautica_bhaptics.zip",
+              "url": "https://github.com/Astienth/Subnautica_bhaptics/releases/download/1.0/Subnautica_bhaptics.zip",
+              "sha256": "043ce9d5794e8c600589aa9cd121ff355122b8e3ed664d5e6744bf04fd0682f1",
+              "size": 145115
+            }
+          },
+          "dll_version": "1.0"
+        }
+      },
+      "detect": {
+        "dll": "BepInEx/plugins/Subnautica_bhaptics/Subnautica_bhaptics.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "BepInEx/plugins"
+        }
+      ],
+      "prerequisites": [
+        {
+          "name": "Subnautica VR enhancements (optional)",
+          "url": "https://www.nexusmods.com/subnautica/mods/173"
+        }
+      ]
+    },
+    {
+      "id": "subnautica-below-zero-bhaptics",
+      "name": "bHaptics for Subnautica: Below Zero",
+      "game": "subnautica-below-zero",
+      "author": "Astienth",
+      "description": "",
+      "homepage": "https://github.com/Astienth/Subnautica_below_zero_bhaptics",
+      "requires_schema": 3,
+      "requires": [
+        {
+          "loader": "bepinex5",
+          "version": ">=5.4"
+        }
+      ],
+      "source": {
+        "type": "github_release",
+        "repo": "Astienth/Subnautica_below_zero_bhaptics",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0",
+          "tag": "1.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "Subnautica_below_zero_bhaptics.zip",
+              "url": "https://github.com/Astienth/Subnautica_below_zero_bhaptics/releases/download/1.0/Subnautica_below_zero_bhaptics.zip",
+              "sha256": "3a1a855c0be573d695fc3099fa6232bae66f45034cf38406b4f88064e7da4765",
+              "size": 147600
+            }
+          },
+          "dll_version": "1.0"
+        }
+      },
+      "detect": {
+        "dll": "BepInEx/plugins/Subnautica_below_zero_bhaptics/Subnautica_below_zero_bhaptics.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "BepInEx/plugins"
+        }
+      ]
+    },
+    {
       "id": "sword-reverie-bhaptics",
       "name": "bHaptics for Sword Reverie",
       "game": "sword-reverie",
@@ -2951,6 +4245,55 @@
         {
           "action": "extract",
           "to": "TF2VR"
+        }
+      ]
+    },
+    {
+      "id": "tormented-souls-bhaptics",
+      "name": "bHaptics for Tormented Souls",
+      "game": "tormented-souls",
+      "author": "Astienth",
+      "description": "",
+      "homepage": "https://github.com/Astienth/TormentedSouls_bHaptics",
+      "requires_schema": 3,
+      "requires": [
+        {
+          "loader": "bepinex5",
+          "version": ">=5.4"
+        }
+      ],
+      "source": {
+        "type": "github_release",
+        "repo": "Astienth/TormentedSouls_bHaptics",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "0.0.1",
+          "tag": "0.0.1",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "TormentedSoulsBhaptics.zip",
+              "url": "https://github.com/Astienth/TormentedSouls_bHaptics/releases/download/0.0.1/TormentedSoulsBhaptics.zip",
+              "sha256": "7536ffbb00dfd66cbb1c5b9de9247e0c34d221833a20e12e13de28f5586a84e3",
+              "size": 119734
+            }
+          },
+          "dll_version": "1.0"
+        }
+      },
+      "detect": {
+        "dll": "BepInEx/plugins/TormentedSouls_bHaptics.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "BepInEx/plugins"
+        }
+      ],
+      "prerequisites": [
+        {
+          "name": "TormentedSoulsVR by cybensis (optional, for VR)",
+          "url": "https://github.com/cybensis/TormentedSoulsVR"
         }
       ]
     },
@@ -3348,7 +4691,160 @@
           "to": "Mods"
         }
       ]
+    },
+    {
+      "id": "circuit-superstars-vr-bhaptics",
+      "name": "Circuit Superstars VR + bHaptics",
+      "game": "circuit-superstars",
+      "author": "Astienth",
+      "description": "Complete package: the VR mod by Astienth with bHaptics support built in. It brings its own BepInEx, so you don't need to install anything else.",
+      "homepage": "https://github.com/Astienth/Circuit_Superstars_VR",
+      "requires_schema": 3,
+      "source": {
+        "type": "github_release",
+        "repo": "Astienth/Circuit_Superstars_VR",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "1.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "CircuitSuperstars_VRMod.zip",
+              "url": "https://github.com/Astienth/Circuit_Superstars_VR/releases/download/1.0.0/CircuitSuperstars_VRMod.zip",
+              "sha256": "26579afa1f12db4754fbf7e57fbf06540f685dfe4fc60f5c9a49bb9e751d3cbb",
+              "size": 3205246
+            }
+          },
+          "dll_version": "1.0.0"
+        }
+      },
+      "detect": {
+        "dll": "BepInEx/plugins/CircuitSuperstars_VR.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "."
+        }
+      ],
+      "note": "Launch the game as usual (Steam or exe) with SteamVR running. Settings: BepInEx/config/CircuitSuperstars_VR.cfg."
+    },
+    {
+      "id": "driftwood-vr-bhaptics",
+      "name": "Driftwood VR + bHaptics",
+      "game": "driftwood",
+      "author": "Astienth",
+      "description": "Complete package: the VR mod by Astienth with bHaptics support built in. It brings its own BepInEx, so you don't need to install anything else.",
+      "homepage": "https://github.com/Astienth/DriftWood_VR_bHaptics",
+      "requires_schema": 3,
+      "source": {
+        "type": "github_release",
+        "repo": "Astienth/DriftWood_VR_bHaptics",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0",
+          "tag": "1.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "Drifwood_VRMod_bHaptics.zip",
+              "url": "https://github.com/Astienth/DriftWood_VR_bHaptics/releases/download/1.0/Drifwood_VRMod_bHaptics.zip",
+              "sha256": "0629dc52eb2bd1f75408d6861e1a2a6ede850340bfb46fcba8627e06222c01c9",
+              "size": 8250424
+            }
+          },
+          "dll_version": "1.0.0"
+        }
+      },
+      "detect": {
+        "dll": "BepInEx/plugins/Driftwood_VR.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "."
+        }
+      ],
+      "note": "Launch the game as usual (Steam or exe) with SteamVR running. Settings: BepInEx/config/Driftwood_VR.cfg."
+    },
+    {
+      "id": "panzer-dragoon-remake-vr-bhaptics",
+      "name": "Panzer Dragoon: Remake VR + bHaptics",
+      "game": "panzer-dragoon-remake",
+      "author": "Astienth",
+      "description": "Complete package: the VR mod by Astienth with bHaptics support built in. It brings its own BepInEx, so you don't need to install anything else.",
+      "homepage": "https://github.com/Astienth/Panzer_Dragoon_Remake_VR_bHaptics_Provolver",
+      "requires_schema": 3,
+      "source": {
+        "type": "github_release",
+        "repo": "Astienth/Panzer_Dragoon_Remake_VR_bHaptics_Provolver",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0",
+          "tag": "1.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "PanzerDragoonRemakeVR_bHaptics_Provolver.zip",
+              "url": "https://github.com/Astienth/Panzer_Dragoon_Remake_VR_bHaptics_Provolver/releases/download/1.0/PanzerDragoonRemakeVR_bHaptics_Provolver.zip",
+              "sha256": "e5f70224ea04d68b2955f64bfab5c03cac5554d616ddc49824e06af107a33f41",
+              "size": 6907927
+            }
+          },
+          "dll_version": "1.0",
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "dll": "BepInEx/plugins/PanzerDragoonRemakeVR.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "."
+        }
+      ],
+      "note": "Launch the game as usual (Steam or exe) with SteamVR running. Settings: BepInEx/config/com.astien.PanzerDragoonRemakeVR.cfg."
+    },
+    {
+      "id": "sayonara-wild-hearts-vr-bhaptics",
+      "name": "Sayonara Wild Hearts VR + bHaptics",
+      "game": "sayonara-wild-hearts",
+      "author": "Astienth",
+      "description": "Complete package: the VR mod by Astienth with bHaptics support built in. It brings its own BepInEx, so you don't need to install anything else.",
+      "homepage": "https://github.com/Astienth/Sayonara_Wild_Hearts_VR_bHaptics",
+      "requires_schema": 3,
+      "source": {
+        "type": "github_release",
+        "repo": "Astienth/Sayonara_Wild_Hearts_VR_bHaptics",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "1.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "SayonaraWildHearts_VRMod_bHaptics.zip",
+              "url": "https://github.com/Astienth/Sayonara_Wild_Hearts_VR_bHaptics/releases/download/1.0.0/SayonaraWildHearts_VRMod_bHaptics.zip",
+              "sha256": "d2c7327a4f06c8687303ef00b0342b87ccce659f3483cfedb8e69d1a4a11db61",
+              "size": 2334949
+            }
+          },
+          "dll_version": "1.0.0"
+        }
+      },
+      "detect": {
+        "dll": "BepInEx/plugins/UnityVRPlugin_SayonaraWildHearts.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "."
+        }
+      ],
+      "note": "Launch the game as usual (Steam or exe) with SteamVR running."
     }
   ],
-  "generated": "2026-12-02T14:29:27Z"
+  "generated": "2026-12-03T09:56:47Z"
 }

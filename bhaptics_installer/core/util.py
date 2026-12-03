@@ -53,6 +53,7 @@ def safe_extract(zip_path: Path, dest: Path, include: list[str] | None = None,
                  exclude: list[str] | None = None, strip_root: bool = False, flatten: bool = False,
                  skip_existing: list[str] | None = None, keep_existing: bool = False,
                  kept: list[Path] | None = None, created_dirs: set[Path] | None = None,
+                 before_write: Callable[[Path], None] | None = None,
                  progress: Callable[[float], None] | None = None) -> list[Path]:
     """Extract a zip, refusing entries that would escape `dest` (zip slip). Returns written files.
 
@@ -61,6 +62,7 @@ def safe_extract(zip_path: Path, dest: Path, include: list[str] | None = None,
     skip_existing:   relative target paths that are never overwritten (user config files)
     keep_existing:   never overwrite any existing file (for config files the user may have edited);
                      skipped files are appended to `kept`
+    before_write:    called with each target path before it is written (used for backups)
     """
     dest = dest.resolve()
     keep = {k.replace("\\", "/").lower() for k in (skip_existing or [])}
@@ -86,6 +88,8 @@ def safe_extract(zip_path: Path, dest: Path, include: list[str] | None = None,
                     kept.append(target)
                 continue
             make_dirs(target.parent, created_dirs)
+            if before_write:
+                before_write(target)
             with z.open(m) as src:
                 write_file(target, src)
             written.append(target)
