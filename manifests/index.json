@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1796292151,
+  "serial": 1796294202,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -391,6 +391,17 @@
       }
     },
     {
+      "id": "dying-light",
+      "name": "Dying Light",
+      "engine": "other",
+      "stores": {
+        "steam": 239140
+      },
+      "exe_names": [
+        "DyingLightGame.exe"
+      ]
+    },
+    {
       "id": "elite-dangerous",
       "name": "Elite Dangerous",
       "engine": "other",
@@ -511,6 +522,17 @@
       "stores": {
         "steam": 1583230
       }
+    },
+    {
+      "id": "hogwarts-legacy",
+      "name": "Hogwarts Legacy",
+      "engine": "unreal",
+      "stores": {
+        "steam": 990080
+      },
+      "exe_names": [
+        "HogwartsLegacy.exe"
+      ]
     },
     {
       "id": "h3vr",
@@ -685,6 +707,20 @@
       ]
     },
     {
+      "id": "red-dead-redemption-2",
+      "name": "Red Dead Redemption 2",
+      "engine": "rage",
+      "stores": {
+        "steam": 1174180
+      },
+      "exe_names": [
+        "RDR2.exe"
+      ],
+      "folder_names": [
+        "Red Dead Redemption 2"
+      ]
+    },
+    {
       "id": "resident-evil-7",
       "name": "Resident Evil 7 Biohazard",
       "engine": "re-engine",
@@ -785,6 +821,14 @@
       "unity": {
         "company": "Zojoi",
         "product": "Shadowgate VR"
+      }
+    },
+    {
+      "id": "silent-hill-f",
+      "name": "SILENT HILL f",
+      "engine": "unreal",
+      "stores": {
+        "steam": 2947440
       }
     },
     {
@@ -953,6 +997,14 @@
       "unity": {
         "company": "Schell Games",
         "product": "UntilYouFall"
+      }
+    },
+    {
+      "id": "valheim",
+      "name": "Valheim",
+      "engine": "unity",
+      "stores": {
+        "steam": 892970
       }
     },
     {
@@ -3841,6 +3893,9 @@
           "name": "Subnautica VR enhancements (optional)",
           "url": "https://www.nexusmods.com/subnautica/mods/173"
         }
+      ],
+      "conflicts": [
+        "subnautica-bhaptics-yuiver"
       ]
     },
     {
@@ -4859,7 +4914,354 @@
       "conflicts": [
         "cyberpunk-2077-bhaptics"
       ]
+    },
+    {
+      "id": "rdr2-bhaptics",
+      "name": "bHaptics for Red Dead Redemption 2",
+      "game": "red-dead-redemption-2",
+      "author": "yuiver",
+      "description": "Story Mode only. Press F8 in game for the settings (also dialogue resonance from the game audio).",
+      "homepage": "https://bhaptics.notion.site/Red-Dead-Redemption-2-3f76d5724b8b80439c56f0f14f7f3291",
+      "requires_schema": 3,
+      "source": {
+        "type": "bhaptics_release",
+        "name": "bHaptics Red Dead Redemption 2",
+        "pinned": {
+          "version": "1.0.3",
+          "tag": "e5d565c6-2cdd-447c-bed9-20f3717cea1e/2/RDR2Haptics-1.0.3.zip",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "RDR2Haptics-1.0.3.zip",
+              "url": "https://sdk-apis.bhaptics.com/api/v1/release-files/download-latest-by-application-name?name=bHaptics%20Red%20Dead%20Redemption%202",
+              "sha256": "5d7add2f6369b8e1617303d0ef9eaee067b7cf8aeb222e54308b8b13b4a22447",
+              "size": 7455719
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "RDR2Haptics.asi"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": ".",
+          "exclude": [
+            "RDR2Haptics/haptics.ini"
+          ]
+        },
+        {
+          "action": "extract",
+          "to": ".",
+          "include": [
+            "RDR2Haptics/haptics.ini"
+          ],
+          "keep_existing": true
+        }
+      ],
+      "prerequisites": [
+        {
+          "name": "Script Hook RDR2 by Alexander Blade - copy ScriptHookRDR2.dll and dinput8.dll into the game folder",
+          "url": "https://www.dev-c.com/rdr2/scripthookrdr2/",
+          "check": {
+            "path_exists": "ScriptHookRDR2.dll"
+          }
+        },
+        {
+          "name": "ASI Loader (dinput8.dll, part of the Script Hook RDR2 download)",
+          "url": "https://www.dev-c.com/rdr2/scripthookrdr2/",
+          "check": {
+            "path_exists": "dinput8.dll"
+          }
+        }
+      ],
+      "actions": [
+        {
+          "label": "Settings",
+          "file": "RDR2Haptics/RDR2HapticsSettings.exe"
+        }
+      ],
+      "note": "Red Dead Online is not supported - Script Hook closes the game when you go online."
+    },
+    {
+      "id": "silent-hill-f-bhaptics",
+      "name": "bHaptics for SILENT HILL f",
+      "game": "silent-hill-f",
+      "author": "yuiver",
+      "description": "Press F8 in game for overall, device and per-event intensity.",
+      "homepage": "https://bhaptics.notion.site/SILENT-HILL-f-3ff6d5724b8b800c82b0d290f64b4157",
+      "requires_schema": 3,
+      "source": {
+        "type": "bhaptics_release",
+        "name": "bHaptics SILENT HILL f",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "e6252aff-3c51-4383-a839-aacc7d778e4f/1/SilentHillFHaptics-1.0.0.zip",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "SilentHillFHaptics-1.0.0.zip",
+              "url": "https://sdk-apis.bhaptics.com/api/v1/release-files/download-latest-by-application-name?name=bHaptics%20SILENT%20HILL%20f",
+              "sha256": "b8632e62f39c03f124da14302dad4b715dd639081f51513c3c50ac3803d63faa",
+              "size": 2688566
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "SHf/Binaries/Win64/SilentHillFHaptics.asi"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": ".",
+          "exclude": [
+            "SHf/Binaries/Win64/SilentHillFHaptics/haptics.ini"
+          ]
+        },
+        {
+          "action": "extract",
+          "to": ".",
+          "include": [
+            "SHf/Binaries/Win64/SilentHillFHaptics/haptics.ini"
+          ],
+          "keep_existing": true
+        }
+      ],
+      "actions": [
+        {
+          "label": "Settings",
+          "file": "SHf/Binaries/Win64/SilentHillFHaptics/SilentHillFHaptics.Settings.exe"
+        }
+      ],
+      "warning": "Comes with the Ultimate ASI Loader as SHf\\Binaries\\Win64\\dsound.dll. If another mod already uses a dsound.dll there, it is replaced (the installer keeps a backup and restores it on uninstall)."
+    },
+    {
+      "id": "dying-light-bhaptics",
+      "name": "bHaptics for Dying Light",
+      "game": "dying-light",
+      "author": "yuiver",
+      "description": "Flat screen and Sadboi's Dying Light VR. Press F8 in game to toggle haptics and adjust the intensity.",
+      "homepage": "https://bhaptics.notion.site/Dying-Light-41a6d5724b8b8037aef9f03492f7d096",
+      "requires_schema": 3,
+      "source": {
+        "type": "bhaptics_release",
+        "name": "bHaptics Dying Light",
+        "pinned": {
+          "version": "1.3.1",
+          "tag": "e0e15a89-991e-4fc9-81d5-c535847cd31c/3/DyingLightHaptics-1.3.1.zip",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "DyingLightHaptics-1.3.1.zip",
+              "url": "https://sdk-apis.bhaptics.com/api/v1/release-files/download-latest-by-application-name?name=bHaptics%20Dying%20Light",
+              "sha256": "9714396c2bf3441fa173b0c6e605fad9670a81e7b2212ee685551c49d8ffca21",
+              "size": 3094953
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "scripts/DyingLightHaptics.asi"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": ".",
+          "exclude": [
+            "DyingLightHaptics/haptics.ini"
+          ]
+        },
+        {
+          "action": "extract",
+          "to": ".",
+          "include": [
+            "DyingLightHaptics/haptics.ini"
+          ],
+          "keep_existing": true
+        }
+      ],
+      "prerequisites": [
+        {
+          "name": "Sadboi Dying Light VR v1.07 (optional, for VR)",
+          "url": "https://github.com/bymodify-ux/Dying-Light-VR/releases"
+        }
+      ],
+      "warning": "Comes with the Ultimate ASI Loader as winmm.dll in the game folder. If another mod already uses a winmm.dll there, it is replaced (the installer keeps a backup and restores it on uninstall)."
+    },
+    {
+      "id": "hogwarts-legacy-bhaptics",
+      "name": "bHaptics for Hogwarts Legacy",
+      "game": "hogwarts-legacy",
+      "author": "yuiver",
+      "description": "Flat screen, also works together with UEVR. UE4SS is included.",
+      "homepage": "https://bhaptics.notion.site/Hogwarts-Legacy-3f26d5724b8b80a5a229c684bd1ff6a5",
+      "requires_schema": 3,
+      "source": {
+        "type": "bhaptics_release",
+        "name": "bHaptics_HogwartsLegacy",
+        "pinned": {
+          "version": "1.1.1",
+          "tag": "733f3bd3-dd21-4d3b-9405-97cc504af46f/7/HogwartsLegacyHaptics-1.1.1.zip",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "HogwartsLegacyHaptics-1.1.1.zip",
+              "url": "https://sdk-apis.bhaptics.com/api/v1/release-files/download-latest-by-application-name?name=bHaptics_HogwartsLegacy",
+              "sha256": "b5a8918e687fd97c6939e51daac2245d7f44d01d86c773a2a71189f2f2c82596",
+              "size": 10883974
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "Phoenix/Binaries/Win64/ue4ss/Mods/HogwartsLegacyHaptics/dlls/HogwartsLegacyHaptics.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": ".",
+          "exclude": [
+            "Phoenix/Binaries/Win64/ue4ss/Mods/HogwartsLegacyHaptics/haptics.ini",
+            "Phoenix/Binaries/Win64/ue4ss/Mods/mods.txt"
+          ]
+        },
+        {
+          "action": "extract",
+          "to": ".",
+          "include": [
+            "Phoenix/Binaries/Win64/ue4ss/Mods/HogwartsLegacyHaptics/haptics.ini",
+            "Phoenix/Binaries/Win64/ue4ss/Mods/mods.txt"
+          ],
+          "keep_existing": true
+        }
+      ],
+      "actions": [
+        {
+          "label": "Settings",
+          "file": "Phoenix/Binaries/Win64/ue4ss/Mods/HogwartsLegacyHaptics/HogwartsLegacyHaptics.Settings.exe"
+        }
+      ],
+      "prerequisites": [
+        {
+          "name": "UEVR (optional, for VR)",
+          "url": "https://github.com/praydog/UEVR/releases"
+        }
+      ],
+      "warning": "Comes with its own UE4SS (dwmapi.dll + ue4ss folder in Phoenix\\Binaries\\Win64). If you already use UE4SS with other mods, its DLL and settings are replaced (the installer keeps a backup and restores it on uninstall); your mods.txt is kept."
+    },
+    {
+      "id": "valheim-bhaptics",
+      "name": "bHaptics for Valheim",
+      "game": "valheim",
+      "author": "yuiver",
+      "description": "",
+      "homepage": "https://bhaptics.notion.site/Valheim-2496d5724b8b80efbb1ad69d7e787ca8",
+      "requires_schema": 3,
+      "requires": [
+        {
+          "loader": "bepinex5",
+          "version": ">=5.4"
+        }
+      ],
+      "source": {
+        "type": "bhaptics_release",
+        "name": "bHaptics_Valheim",
+        "pinned": {
+          "version": "1.1.0",
+          "tag": "55a2da92-0e62-423b-a5d0-3dd30a81626b/4/Valheim_bHaptics_Mod_v1.1.0.zip",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "Valheim_bHaptics_Mod_v1.1.0.zip",
+              "url": "https://sdk-apis.bhaptics.com/api/v1/release-files/download-latest-by-application-name?name=bHaptics_Valheim",
+              "sha256": "e140d611e6d5337d748b93eddd8213d019b378d34c2a9a5b5551682da82946a9",
+              "size": 2077320
+            }
+          },
+          "needs_vcredist": "x64",
+          "dll_version": "1.0.1"
+        }
+      },
+      "detect": {
+        "dll": "BepInEx/plugins/BhapticsValheim.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": ".",
+          "strip_root": true,
+          "include": [
+            "BepInEx/plugins/BhapticsValheim.dll",
+            "BepInEx/plugins/bhaptics_library.dll"
+          ]
+        }
+      ],
+      "note": "Installs only the mod - BepInEx comes from the installer. If you manage Valheim mods with r2modman/Thunderstore, use yuiver's Thunderstore package there instead."
+    },
+    {
+      "id": "subnautica-bhaptics-yuiver",
+      "name": "bHaptics for Subnautica (yuiver)",
+      "game": "subnautica",
+      "author": "yuiver",
+      "description": "Includes Tobey's Subnautica BepInEx helpers (ConfigHandler, UnityAudio, FileTree).",
+      "homepage": "https://bhaptics.notion.site/Subnautica-2b26d5724b8b805a8a36eb2846e7f449",
+      "requires_schema": 3,
+      "requires": [
+        {
+          "loader": "bepinex5",
+          "version": ">=5.4"
+        }
+      ],
+      "source": {
+        "type": "bhaptics_release",
+        "name": "bHaptics_Subnautica",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "f17c6d54-59b3-476f-b878-9dc85321b114/1/BhapticsSubnauticaMod_1.0.0.zip",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "BhapticsSubnauticaMod_1.0.0.zip",
+              "url": "https://sdk-apis.bhaptics.com/api/v1/release-files/download-latest-by-application-name?name=bHaptics_Subnautica",
+              "sha256": "2d78accdfd141c3aeb59ebb02cd37eb3022c73e2ad0b753c5f8fb76f98b67d80",
+              "size": 3490160
+            }
+          },
+          "needs_vcredist": "x64",
+          "dll_version": "1.0.0"
+        }
+      },
+      "detect": {
+        "dll": "BepInEx/plugins/BhapticsSubnautica.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": ".",
+          "include": [
+            "BepInEx/plugins/*",
+            "BepInEx/patchers/*"
+          ]
+        },
+        {
+          "action": "extract",
+          "to": ".",
+          "include": [
+            "BepInEx/config/Tobey.*"
+          ],
+          "keep_existing": true
+        }
+      ],
+      "conflicts": [
+        "subnautica-bhaptics"
+      ]
     }
   ],
-  "generated": "2026-12-03T10:02:31Z"
+  "generated": "2026-12-03T10:36:42Z"
 }
