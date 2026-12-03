@@ -298,7 +298,8 @@ def main() -> None:
     if changed:
         idx["serial"] = int(time.time())
         idx["generated"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-        INDEX.write_text(json.dumps(idx, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        INDEX.write_text(json.dumps(idx, indent=2, ensure_ascii=False) + "\n", encoding="utf-8",
+                         newline="\n")  # LF on Windows too - the signature covers the exact bytes
         print(f"\nWrote {INDEX} (serial {idx['serial']}). Review it, then run: python scripts/sign_index.py sign")
     else:
         print("\nNothing changed.")

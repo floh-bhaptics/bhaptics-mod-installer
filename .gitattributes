@@ -1,4 +1,10 @@
 ###############################################################################
+# The signed mod list must reach GitHub byte for byte - never convert its line endings.
+###############################################################################
+manifests/index.json -text
+manifests/index.json.sig -text
+
+###############################################################################
 # Set default behavior to automatically normalize line endings.
 ###############################################################################
 * text=auto

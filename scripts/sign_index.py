@@ -57,8 +57,13 @@ def keygen(path: Path) -> None:
 def sign(path: Path) -> None:
     priv = load_key(path)
     data = INDEX.read_bytes()
+    if b"\r\n" in data:
+        # GitHub serves the file with LF line endings (git normalizes them), so sign exactly that.
+        data = data.replace(b"\r\n", b"\n")
+        INDEX.write_bytes(data)
+        print(f"Converted {INDEX.name} to LF line endings")
     sig = base64.b64encode(priv.sign(data)).decode()
-    INDEX.with_suffix(".json.sig").write_text(sig + "\n")
+    INDEX.with_suffix(".json.sig").write_bytes((sig + "\n").encode())
     print(f"Signed {INDEX.name} ({len(data)} bytes) with key {public_b64(priv)}")
     verify()
 
