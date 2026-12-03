@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1796294316,
+  "serial": 1796294394,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -5263,5 +5263,5 @@
       ]
     }
   ],
-  "generated": "2026-12-03T10:38:36Z"
+  "generated": "2026-12-03T10:39:54Z"
 }
