@@ -83,4 +83,7 @@ def detect_games(index: Index, manual_paths: list[str] | None = None) -> list[De
                 or (pe_info.pe_machine(exe) if exe else None) or "x64"
             dg = DetectedGame(g, c.path, c.store, c.store_id, exe, ui.il2cpp if ui else None, arch)
             results.setdefault(dg.key, dg)
+    import logging
+    logging.getLogger("bhaptics_installer").info(
+        "Detected %d game(s): %s", len(results), ", ".join(f"{d.game.id} [{d.store}]" for d in results.values()))
     return sorted(results.values(), key=lambda d: (d.game.name.lower(), d.store))

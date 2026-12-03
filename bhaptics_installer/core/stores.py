@@ -10,7 +10,12 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
+import logging
+import re
+
 import vdf
+
+log = logging.getLogger("bhaptics_installer")
 
 if sys.platform == "win32":
     import winreg
@@ -68,9 +73,27 @@ def _steam_libraries(root: Path) -> list[Path]:
             p = v.get("path") if isinstance(v, dict) else v  # new vs. very old format
             if p and Path(p).is_dir() and Path(p) not in libs:
                 libs.append(Path(p))
-    except (OSError, SyntaxError, ValueError, AttributeError):
-        pass
+    except (OSError, SyntaxError, ValueError, AttributeError) as ex:
+        log.warning("Steam: could not read %s: %s", lf, ex)
     return libs
+
+
+def _read_acf(acf: Path) -> dict:
+    """AppState of an appmanifest. Falls back to a plain regex if the VDF parser chokes."""
+    text = acf.read_text(encoding="utf-8-sig", errors="replace")
+    try:
+        app = vdf.loads(text).get("AppState")
+        if isinstance(app, dict) and app.get("appid"):
+            return app
+        log.warning("Steam: %s has no AppState/appid", acf.name)
+    except (SyntaxError, ValueError, KeyError, TypeError) as ex:
+        log.warning("Steam: could not parse %s (%s), falling back to a simple scan", acf.name, ex)
+    app = {}
+    for key in ("appid", "name", "installdir"):
+        m = re.search(r'^\s*"' + key + r'"\s+"([^"]*)"', text, re.M | re.I)
+        if m:
+            app[key] = m.group(1)
+    return app
 
 
 def scan_steam() -> list[InstallCandidate]:
@@ -78,19 +101,28 @@ def scan_steam() -> list[InstallCandidate]:
     if not root:
         return []
     found = []
-    for lib in _steam_libraries(root):
+    libs = _steam_libraries(root)
+    log.info("Steam root %s, libraries: %s", root, ", ".join(map(str, libs)))
+    for lib in libs:
         steamapps = lib / "steamapps"
+        n = 0
         for acf in steamapps.glob("appmanifest_*.acf"):
+            n += 1
             try:
-                app = vdf.loads(acf.read_text(encoding="utf-8", errors="replace")).get("AppState", {})
-            except (OSError, SyntaxError, ValueError):
+                app = _read_acf(acf)
+            except OSError as ex:
+                log.warning("Steam: could not read %s: %s", acf, ex)
                 continue
             appid, name, installdir = app.get("appid"), app.get("name"), app.get("installdir")
             if not (appid and installdir):
+                log.warning("Steam: %s without appid/installdir", acf)
                 continue
             game_dir = steamapps / "common" / installdir
             if game_dir.is_dir():
                 found.append(InstallCandidate(game_dir, "steam", str(appid), name))
+            else:
+                log.info("Steam: %s (%s) - folder %s not found", name, appid, game_dir)
+        log.info("Steam: %d app manifests in %s", n, steamapps)
     return found
 
 
