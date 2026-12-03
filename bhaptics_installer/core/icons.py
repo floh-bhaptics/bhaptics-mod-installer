@@ -42,8 +42,12 @@ def thumbnail(game: DetectedGame) -> Thumbnail | None:
     icon = exe_icon_png(game.exe) if game.exe else None
     if steam_id:
         local = stores.steam_library_image(steam_id)
+        import logging
+        log = logging.getLogger("bhaptics_installer")
         if local:
+            log.info("Thumbnail %s (%s): %s", game.game.id, steam_id, local)
             return Thumbnail("wide", local.read_bytes(), icon)
+        log.info("Thumbnail %s (%s): Steam CDN", game.game.id, steam_id)
         return Thumbnail("wide", stores.steam_cdn_header_url(steam_id), icon)
     if icon:
         return Thumbnail("square", icon)

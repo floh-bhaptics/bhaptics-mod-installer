@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1796294394,
+  "serial": 1796292151,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -364,7 +364,7 @@
       "name": "Cyberpunk 2077",
       "engine": "other",
       "stores": {
-        "steam": 1091240
+        "steam": 1091500
       },
       "folder_names": [
         "Cyberpunk 2077"
@@ -5184,8 +5184,7 @@
               "size": 2077320
             }
           },
-          "needs_vcredist": "x64",
-          "dll_version": "1.0.1"
+          "needs_vcredist": "x64"
         }
       },
       "detect": {
@@ -5233,8 +5232,7 @@
               "size": 3490160
             }
           },
-          "needs_vcredist": "x64",
-          "dll_version": "1.0.0"
+          "needs_vcredist": "x64"
         }
       },
       "detect": {
@@ -5263,5 +5261,5 @@
       ]
     }
   ],
-  "generated": "2026-12-03T10:39:54Z"
+  "generated": "2026-12-03T10:02:31Z"
 }

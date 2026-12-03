@@ -309,7 +309,10 @@ class InstallerApp:
                 ft.IconButton(ft.Icons.PLAY_ARROW_ROUNDED, tooltip="Launch game",
                               disabled=launch_target is None,
                               on_click=lambda _, t=launch_target: open_path(t)),
-            ],
+            ] + ([ft.IconButton(ft.Icons.LINK_OFF, tooltip="Remove this folder from the list "
+                                "(nothing is deleted on disk)", disabled=self.busy,
+                                on_click=lambda _, p=str(g.path): self.page.run_task(self.on_remove_folder, p))]
+                 if g.store == "manual" else []),
             spacing=16, vertical_alignment=ft.CrossAxisAlignment.CENTER,
         )
         mod_rows = [self.mod_row(e, m) for m in e.mods]
@@ -571,6 +574,15 @@ class InstallerApp:
         await self.refresh()
         if not any(str(e.game.path) == path for e in self.entries):
             self.toast("No supported game was recognised in that folder.", error=True)
+
+
+    async def on_remove_folder(self, path: str) -> None:
+        manual = self.config.setdefault("manual_games", [])
+        norm = lambda x: str(Path(x)).rstrip("\\/").lower()  # noqa: E731
+        self.config["manual_games"] = [p for p in manual if norm(p) != norm(path)]
+        paths.save_config(self.config)
+        log.info("Removed manual game folder %s", path)
+        await self.refresh()
 
 
 async def main(page: ft.Page) -> None:
