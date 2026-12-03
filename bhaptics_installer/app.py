@@ -50,6 +50,15 @@ class GameEntry:
 
 # --------------------------------------------------------------------------- helpers
 
+def _simplify(text: str) -> str:
+    """'Skydance's BEHEMOTH' -> 'skydances behemoth', so 'skydances' and 'behemoth' both match."""
+    import re
+    import unicodedata
+    t = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
+    t = re.sub(r"['’`]", "", t)
+    return re.sub(r"[^a-z0-9]+", " ", t)
+
+
 def open_path(target: str) -> None:
     if target.lower().endswith((".bat", ".cmd")):  # launcher scripts need their own folder as cwd
         installer.run_detached(Path(target))
@@ -97,6 +106,7 @@ class InstallerApp:
         self.index: Index | None = None
         self.entries: list[GameEntry] = []
         self.busy = False
+        self.loading = False
         self.config = paths.load_config()
 
         self.subtitle = ft.Text("", size=12, color=MUTED)
@@ -139,7 +149,18 @@ class InstallerApp:
             ],
             vertical_alignment=ft.CrossAxisAlignment.CENTER,
         )
-        p.add(ft.Column([header, ft.Divider(height=20), self.list_view, self.progress_box], expand=True))
+        self.search = ft.TextField(
+            hint_text="Search installed games and mods…", prefix_icon=ft.Icons.SEARCH, dense=True,
+            border_radius=10, content_padding=ft.Padding.symmetric(horizontal=12, vertical=10),
+            on_change=self.on_search, on_submit=self.on_search, expand=True,
+        )
+        self.clear_btn = ft.IconButton(ft.Icons.CLOSE, tooltip="Clear search", visible=False,
+                                       on_click=self.on_clear_search)
+        self.count_text = ft.Text("", size=12, color=MUTED)
+        search_row = ft.Row([self.search, self.clear_btn, self.count_text],
+                            vertical_alignment=ft.CrossAxisAlignment.CENTER, spacing=8)
+        p.add(ft.Column([header, ft.Divider(height=20), search_row, self.list_view, self.progress_box],
+                        expand=True, spacing=12))
 
     # ---------------------------------------------------------------- data
     def _load(self) -> tuple[Index, list[GameEntry]]:
@@ -160,10 +181,14 @@ class InstallerApp:
         return index, entries
 
     async def refresh(self) -> None:
+        self.loading = True
         self.list_view.controls = [ft.Row([ft.ProgressRing(width=22, height=22, stroke_width=3),
                                            ft.Text("Looking for games…", color=MUTED)], spacing=12)]
         self.page.update()
-        self.index, self.entries = await asyncio.to_thread(self._load)
+        try:
+            self.index, self.entries = await asyncio.to_thread(self._load)
+        finally:
+            self.loading = False
         origin = {"remote": "Mod list is up to date", "cache": "Offline - using the last downloaded mod list",
                   "bundled": "Using the built-in mod list", "local": "Using local manifests (dev mode)"}
         n_mods = len(self.index.mods)
@@ -174,12 +199,69 @@ class InstallerApp:
         self.render()
 
     # ---------------------------------------------------------------- rendering
+    @staticmethod
+    def _matches(query: str, *texts: str) -> bool:
+        """Every word of the query must appear somewhere (case-insensitive, ignores punctuation)."""
+        hay = " ".join(_simplify(t) for t in texts if t)
+        return all(word in hay for word in _simplify(query).split())
+
+    def _entry_matches(self, e: GameEntry, query: str) -> bool:
+        if not query.strip():
+            return True
+        g = e.game
+        texts = [g.game.name, g.game.id, STORE_LABEL.get(g.store, g.store)]
+        for m in e.mods:
+            texts += [m.mod.name, m.mod.author, STATE_STYLE.get(m.status.state, ("",))[0]]
+            if m.status.loader:
+                texts.append(m.status.loader.name)
+        return self._matches(query, *texts)
+
     def render(self) -> None:
+        query = self.search.value or ""
+        shown = [e for e in self.entries if self._entry_matches(e, query)]
+        self.clear_btn.visible = bool(query)
+        if query and self.entries:
+            self.count_text.value = f"{len(shown)} of {len(self.entries)} games"
+        else:
+            self.count_text.value = f"{len(self.entries)} games found" if self.entries else ""
         if not self.entries:
             self.list_view.controls = [self.empty_state()]
+        elif not shown:
+            self.list_view.controls = [self.no_match_state(query)]
         else:
-            self.list_view.controls = [self.game_card(e) for e in self.entries]
+            self.list_view.controls = [self.game_card(e) for e in shown]
         self.page.update()
+
+    def no_match_state(self, query: str) -> ft.Control:
+        supported = [g for g in (self.index.games.values() if self.index else [])
+                     if self._matches(query, g.name, g.id)]
+        if supported:  # a mod exists, but the game wasn't found on this PC
+            names = ", ".join(g.name for g in supported[:5])
+            text = (f"There is a mod for {names}, but the game wasn't found on this PC. "
+                    "If it's installed somewhere else, add its folder.")
+            action: ft.Control = ft.FilledButton(content="Add game folder", icon=ft.Icons.CREATE_NEW_FOLDER_OUTLINED,
+                                                 on_click=self.on_add_folder)
+        else:
+            text = f"No mod in the list matches \"{query}\"."
+            action = ft.TextButton(content="Show all supported games", icon=ft.Icons.LIST_ALT,
+                                   on_click=self.on_show_supported)
+        return ft.Container(
+            content=ft.Column([ft.Icon(ft.Icons.SEARCH_OFF, size=40, color=MUTED),
+                               ft.Text(text, color=MUTED, text_align=ft.TextAlign.CENTER), action],
+                              horizontal_alignment=ft.CrossAxisAlignment.CENTER, spacing=10),
+            padding=30, alignment=ft.Alignment.CENTER,
+        )
+
+    def on_search(self, _=None) -> None:
+        if not self.loading:  # while scanning, the query is applied as soon as the list is ready
+            self.render()
+
+    def on_clear_search(self, _=None) -> None:
+        self.search.value = ""
+        if not self.loading:
+            self.render()
+        else:
+            self.search.update()
 
     def empty_state(self) -> ft.Control:
         names = ", ".join(g.name for g in self.index.games.values()) if self.index else ""
@@ -421,18 +503,41 @@ class InstallerApp:
         if not self.index:
             return
         found = {e.game.game.id for e in self.entries}
-        rows = []
-        for g in sorted(self.index.games.values(), key=lambda g: g.name.lower()):
-            n = len(self.index.mods_for(g.id))
-            rows.append(ft.Row([
-                ft.Icon(ft.Icons.CHECK_CIRCLE if g.id in found else ft.Icons.RADIO_BUTTON_UNCHECKED,
-                        size=16, color="#3FB950" if g.id in found else MUTED),
-                ft.Text(g.name, expand=True),
-                ft.Text(f"{n} mod" + ("s" if n != 1 else ""), size=12, color=MUTED),
-            ], spacing=8))
+        games = sorted(self.index.games.values(), key=lambda g: g.name.lower())
+        column = ft.Column(scroll=ft.ScrollMode.AUTO, spacing=6)
+        title = ft.Text("")
+
+        def fill(query: str = "") -> None:
+            rows = []
+            for g in games:
+                mods = self.index.mods_for(g.id)
+                if query and not self._matches(query, g.name, g.id, *[m.name for m in mods],
+                                               *[m.author for m in mods]):
+                    continue
+                n = len(mods)
+                rows.append(ft.Row([
+                    ft.Icon(ft.Icons.CHECK_CIRCLE if g.id in found else ft.Icons.RADIO_BUTTON_UNCHECKED,
+                            size=16, color="#3FB950" if g.id in found else MUTED),
+                    ft.Text(g.name, expand=True),
+                    ft.Text(f"{n} mod" + ("s" if n != 1 else ""), size=12, color=MUTED),
+                ], spacing=8))
+            column.controls = rows or [ft.Text("No supported game matches.", color=MUTED)]
+            title.value = (f"Supported games ({len(rows)} of {len(games)})" if query
+                           else f"Supported games ({len(games)})")
+
+        def on_change(ev) -> None:
+            fill(ev.control.value or "")
+            column.update()
+            title.update()
+
+        fill()
+        search = ft.TextField(hint_text="Search…", prefix_icon=ft.Icons.SEARCH, dense=True, autofocus=True,
+                              border_radius=10, on_change=on_change)
         self.page.show_dialog(ft.AlertDialog(
-            title=ft.Text(f"Supported games ({len(rows)})"),
-            content=ft.Container(ft.Column(rows, scroll=ft.ScrollMode.AUTO, spacing=6), width=460, height=420),
+            title=title,
+            content=ft.Container(ft.Column([search, ft.Container(column, expand=True)], spacing=10,
+                                           horizontal_alignment=ft.CrossAxisAlignment.STRETCH),
+                                 width=460, height=460),
             actions=[ft.TextButton(content="Close", on_click=lambda _: self.page.pop_dialog())],
         ))
 
