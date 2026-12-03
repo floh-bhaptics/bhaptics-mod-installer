@@ -56,12 +56,18 @@ def keygen(path: Path) -> None:
 
 def sign(path: Path) -> None:
     priv = load_key(path)
-    data = INDEX.read_bytes()
-    if b"\r\n" in data:
-        # GitHub serves the file with LF line endings (git normalizes them), so sign exactly that.
-        data = data.replace(b"\r\n", b"\n")
-        INDEX.write_bytes(data)
-        print(f"Converted {INDEX.name} to LF line endings")
+    import json
+    import time
+    idx = json.loads(INDEX.read_text(encoding="utf-8"))
+    # Installers reject a list whose serial is lower than the one they already have (replay
+    # protection), so every signed list gets a fresh, strictly increasing serial.
+    old = int(idx.get("serial", 0))
+    idx["serial"] = max(int(time.time()), old + 1)
+    idx["generated"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    # LF line endings: GitHub serves the file like that, and the signature covers the exact bytes.
+    data = (json.dumps(idx, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+    INDEX.write_bytes(data)
+    print(f"Serial {old} -> {idx['serial']}")
     sig = base64.b64encode(priv.sign(data)).decode()
     INDEX.with_suffix(".json.sig").write_bytes((sig + "\n").encode())
     print(f"Signed {INDEX.name} ({len(data)} bytes) with key {public_b64(priv)}")

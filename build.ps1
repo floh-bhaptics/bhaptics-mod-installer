@@ -18,4 +18,8 @@ $version = (Select-String -Path bhaptics_installer\__init__.py -Pattern '"(.+)"'
     --add-data "manifests;manifests" `
     --yes
 
-Write-Host "Done: dist\bHapticsModInstaller.exe"
+$exe = "dist\bHapticsModInstaller.exe"
+$hash = (Get-FileHash $exe -Algorithm SHA256).Hash.ToLower()
+"$hash  bHapticsModInstaller.exe" | Out-File -Encoding ascii "$exe.sha256"
+Write-Host "Done: $exe"
+Write-Host "SHA-256: $hash  (also written to $exe.sha256 - upload it with the release)"
