@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1796291807,
+  "serial": 1796292151,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -201,18 +201,6 @@
       "unity": {
         "company": "Vertigo Games",
         "product": "ArizonaSunshine"
-      }
-    },
-    {
-      "id": "arizona-sunshine-2",
-      "name": "Arizona Sunshine 2",
-      "engine": "unity",
-      "stores": {
-        "steam": 1540210
-      },
-      "unity": {
-        "company": "Vertigo Games",
-        "product": "ArizonaSunshine2"
       }
     },
     {
@@ -1769,102 +1757,6 @@
           "to": "Mods"
         }
       ]
-    },
-    {
-      "id": "arizona-sunshine2-bhaptics",
-      "name": "bHaptics for Arizona Sunshine 2",
-      "game": "arizona-sunshine-2",
-      "author": "floh-bhaptics",
-      "description": "",
-      "homepage": "https://github.com/floh-bhaptics/ArizonaSunshine2_bhaptics",
-      "requires_schema": 2,
-      "requires": [
-        {
-          "loader": "melonloader",
-          "version": ">=0.6.1"
-        }
-      ],
-      "source": {
-        "type": "github_release",
-        "repo": "floh-bhaptics/ArizonaSunshine2_bhaptics",
-        "asset_pattern": "*.zip",
-        "pinned": {
-          "version": "1.2.0",
-          "tag": "v1.2.0",
-          "published": null,
-          "assets": {
-            "main": {
-              "name": "ArizonaSunshine2_bhaptics.zip",
-              "url": "https://github.com/floh-bhaptics/ArizonaSunshine2_bhaptics/releases/download/v1.2.0/ArizonaSunshine2_bhaptics.zip",
-              "sha256": "50ea00f3e706f928e18e869286b179f2ab724269777fc509997f535a78d1342f",
-              "size": 1395999
-            }
-          },
-          "dll_version": "1.2.0",
-          "needs_vcredist": "x64"
-        }
-      },
-      "detect": {
-        "dll": "Mods/ArizonaSunshine2_bhaptics.dll"
-      },
-      "steps": [
-        {
-          "action": "extract",
-          "to": "Mods"
-        }
-      ],
-      "warning": "This game now supports bHaptics natively. Only install this mod if you play an older version of the game, otherwise you may feel effects twice.",
-      "conflicts": [
-        "arizona-sunshine2-astienth-bhaptics"
-      ]
-    },
-    {
-      "id": "arizona-sunshine2-astienth-bhaptics",
-      "name": "bHaptics for Arizona Sunshine 2 (Astienth)",
-      "game": "arizona-sunshine-2",
-      "author": "Astienth",
-      "description": "",
-      "homepage": "https://github.com/Astienth/ArizonaSunshine2_bHaptics",
-      "requires_schema": 3,
-      "requires": [
-        {
-          "loader": "melonloader",
-          "version": ">=0.6.1"
-        }
-      ],
-      "source": {
-        "type": "github_release",
-        "repo": "Astienth/ArizonaSunshine2_bHaptics",
-        "asset_pattern": "*.zip",
-        "pinned": {
-          "version": "1.2",
-          "tag": "1.2",
-          "published": null,
-          "assets": {
-            "main": {
-              "name": "ArizonaSunshine2_bhaptics.zip",
-              "url": "https://github.com/Astienth/ArizonaSunshine2_bHaptics/releases/download/1.2/ArizonaSunshine2_bhaptics.zip",
-              "sha256": "aef2b85a3efec0560fc80f4cd66e1eabde8dae6b8bb6929b48ee12f0ad3f2fc0",
-              "size": 1349891
-            }
-          },
-          "dll_version": "1.1.1",
-          "needs_vcredist": "x64"
-        }
-      },
-      "detect": {
-        "dll": "Mods/ArizonaSunshine2_bhaptics.dll"
-      },
-      "steps": [
-        {
-          "action": "extract",
-          "to": "Mods"
-        }
-      ],
-      "conflicts": [
-        "arizona-sunshine2-bhaptics"
-      ],
-      "warning": "This game now supports bHaptics natively. Only install this mod if you play an older version of the game, otherwise you may feel effects twice."
     },
     {
       "id": "arken-age-bhaptics",
@@ -4846,5 +4738,5 @@
       "note": "Launch the game as usual (Steam or exe) with SteamVR running."
     }
   ],
-  "generated": "2026-12-03T09:56:47Z"
+  "generated": "2026-12-03T10:02:31Z"
 }
