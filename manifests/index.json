@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1796296120,
+  "serial": 1796383832,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -555,6 +555,18 @@
       "unity": {
         "company": "Schell Games",
         "product": "I Expect You To Die 2"
+      }
+    },
+    {
+      "id": "into-black",
+      "name": "Into Black",
+      "engine": "unity",
+      "stores": {
+        "steam": 3606610
+      },
+      "unity": {
+        "company": "The Binary Mill",
+        "product": "Into Black"
       }
     },
     {
@@ -5259,7 +5271,52 @@
       "conflicts": [
         "subnautica-bhaptics"
       ]
+    },
+    {
+      "id": "into-black-bhaptics",
+      "name": "bHaptics for Into Black",
+      "game": "into-black",
+      "author": "floh-bhaptics",
+      "description": "Recoil, reloading, directional damage, mining laser and pickaxe, loot, jumping, dashing, jetpack, anomalies and more.",
+      "homepage": "https://github.com/floh-bhaptics/IntoBlack_bhaptics",
+      "requires_schema": 1,
+      "requires": [
+        {
+          "loader": "melonloader",
+          "version": ">=0.7.0"
+        }
+      ],
+      "source": {
+        "type": "github_release",
+        "repo": "floh-bhaptics/IntoBlack_bhaptics",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "IntoBlack_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/IntoBlack_bhaptics/releases/download/v1.0.0/IntoBlack_bhaptics.zip",
+              "sha256": "7dadbe7a9bc7eda4114791e5a1bf401e6c66a486e435f64b260d6815bc828bea",
+              "size": 1388708
+            }
+          },
+          "dll_version": "1.0.0",
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "dll": "Mods/IntoBlack_bhaptics.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "Mods"
+        }
+      ],
+      "note": "The first start after installing MelonLoader takes a while. A heartbeat on startup shows that the mod is working."
     }
   ],
-  "generated": "2026-12-03T11:08:40Z"
+  "generated": "2026-12-04T11:30:32Z"
 }
