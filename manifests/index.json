@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1796383832,
+  "serial": 1796390707,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -5291,18 +5291,18 @@
         "repo": "floh-bhaptics/IntoBlack_bhaptics",
         "asset_pattern": "*.zip",
         "pinned": {
-          "version": "1.0.0",
-          "tag": "v1.0.0",
+          "version": "1.0.1",
+          "tag": "v1.0.1",
           "published": null,
           "assets": {
             "main": {
               "name": "IntoBlack_bhaptics.zip",
-              "url": "https://github.com/floh-bhaptics/IntoBlack_bhaptics/releases/download/v1.0.0/IntoBlack_bhaptics.zip",
-              "sha256": "7dadbe7a9bc7eda4114791e5a1bf401e6c66a486e435f64b260d6815bc828bea",
-              "size": 1388708
+              "url": "https://github.com/floh-bhaptics/IntoBlack_bhaptics/releases/download/v1.0.1/IntoBlack_bhaptics.zip",
+              "sha256": "fbb19d23aefa2726640f3ece3031f11afa43855cc14ba0814c0813c3ed898795",
+              "size": 1388965
             }
           },
-          "dll_version": "1.0.0",
+          "dll_version": "1.0.1",
           "needs_vcredist": "x64"
         }
       },
@@ -5318,5 +5318,5 @@
       "note": "The first start after installing MelonLoader takes a while. A heartbeat on startup shows that the mod is working."
     }
   ],
-  "generated": "2026-12-04T11:30:32Z"
+  "generated": "2026-12-04T13:25:07Z"
 }
