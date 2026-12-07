@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1796674410,
+  "serial": 1796676300,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -133,6 +133,38 @@
               "url": "https://github.com/LavaGang/MelonLoader/releases/download/v0.6.0/MelonLoader.x86.zip",
               "sha256": "065b8c905f01deab8d1694736ef7cc071578a7177a679f99faa89d3f047a0cfe",
               "size": 22491709
+            }
+          }
+        }
+      }
+    },
+    "melonloader-0.5": {
+      "type": "melonloader",
+      "name": "MelonLoader 0.5",
+      "source": {
+        "type": "github_release",
+        "repo": "LavaGang/MelonLoader",
+        "tag": "v0.5.7",
+        "arch_assets": {
+          "x64": "MelonLoader.x64.zip",
+          "x86": "MelonLoader.x86.zip"
+        },
+        "pinned": {
+          "version": "0.5.7",
+          "tag": "v0.5.7",
+          "published": null,
+          "assets": {
+            "x64": {
+              "name": "MelonLoader.x64.zip",
+              "url": "https://github.com/LavaGang/MelonLoader/releases/download/v0.5.7/MelonLoader.x64.zip",
+              "sha256": "147d79e2d61ffd4d1da2811162478d3e22764bc2c5c93fa2c7f0e47dc792b4d0",
+              "size": 18271424
+            },
+            "x86": {
+              "name": "MelonLoader.x86.zip",
+              "url": "https://github.com/LavaGang/MelonLoader/releases/download/v0.5.7/MelonLoader.x86.zip",
+              "sha256": "dc099364d388831b23e1b0beeedc0dc148f730452207efb9fb7d20c015d8f01e",
+              "size": 17939373
             }
           }
         }
@@ -550,6 +582,18 @@
       }
     },
     {
+      "id": "garden-of-the-sea",
+      "name": "Garden of the Sea",
+      "engine": "unity",
+      "stores": {
+        "steam": 1086850
+      },
+      "unity": {
+        "company": "Neat Corporation",
+        "product": "Garden of the Sea"
+      }
+    },
+    {
       "id": "gazzlers",
       "name": "GAZZLERS",
       "engine": "unity",
@@ -567,6 +611,18 @@
       "exe_names": [
         "Gorilla Tag.exe"
       ]
+    },
+    {
+      "id": "gorn",
+      "name": "GORN",
+      "engine": "unity",
+      "stores": {
+        "steam": 578620
+      },
+      "unity": {
+        "company": "Free Lives",
+        "product": "GORN"
+      }
     },
     {
       "id": "gun-club-vr",
@@ -639,6 +695,18 @@
       "engine": "unity",
       "stores": {
         "steam": 4001890
+      }
+    },
+    {
+      "id": "i-expect-you-to-die",
+      "name": "I Expect You To Die",
+      "engine": "unity",
+      "stores": {
+        "steam": 587430
+      },
+      "unity": {
+        "company": "Schell Games",
+        "product": "IEYTD"
       }
     },
     {
@@ -1055,6 +1123,18 @@
       "engine": "unity",
       "stores": {
         "steam": 848450
+      }
+    },
+    {
+      "id": "superhot-vr",
+      "name": "SUPERHOT VR",
+      "engine": "unity",
+      "stores": {
+        "steam": 617830
+      },
+      "unity": {
+        "company": "SUPERHOT_Team",
+        "product": "SUPERHOT_VR"
       }
     },
     {
@@ -3117,55 +3197,6 @@
             "bHaptics/*"
           ]
         }
-      ]
-    },
-    {
-      "id": "i-expect-you-to-die-bhaptics",
-      "name": "bHaptics for I Expect You To Die 2",
-      "game": "i-expect-you-to-die-2",
-      "author": "floh-bhaptics",
-      "description": "",
-      "homepage": "https://github.com/floh-bhaptics/IExpectYouToDie_bhaptics",
-      "requires_schema": 2,
-      "requires": [
-        {
-          "loader": "melonloader",
-          "version": ">=0.6.1"
-        }
-      ],
-      "source": {
-        "type": "github_release",
-        "repo": "floh-bhaptics/IExpectYouToDie_bhaptics",
-        "asset_pattern": "*.zip",
-        "pinned": {
-          "version": "2.0.0",
-          "tag": "v2.0.0",
-          "published": null,
-          "assets": {
-            "main": {
-              "name": "IExpectYouToDie2_bhaptics_2.0.0.zip",
-              "url": "https://github.com/floh-bhaptics/IExpectYouToDie_bhaptics/releases/download/v2.0.0/IExpectYouToDie2_bhaptics_2.0.0.zip",
-              "sha256": "dd1b37cb1ce373766313e652a26ee82ff9c19148f7b3e3f9c1a4ee02f0c58581",
-              "size": 27605
-            }
-          },
-          "dll_version": "2.0.0"
-        }
-      },
-      "detect": {
-        "dll": [
-          "Mods/IExpectYouToDie_bhaptics.dll",
-          "Mods/IEYTD2_bhaptics.dll"
-        ]
-      },
-      "steps": [
-        {
-          "action": "extract",
-          "to": "Mods"
-        }
-      ],
-      "replaces": [
-        "Mods/IEYTD2_bhaptics.dll"
       ]
     },
     {
@@ -6867,9 +6898,233 @@
         }
       ],
       "warning": "Comes with its own BepInEx 6 (IL2CPP) and .NET runtime. If you already use a mod loader in Muse Dash (e.g. MelonLoader), check that they work together."
+    },
+    {
+      "id": "garden-of-the-sea-bhaptics",
+      "name": "bHaptics for Garden of the Sea",
+      "game": "garden-of-the-sea",
+      "author": "floh-bhaptics",
+      "description": "",
+      "homepage": "https://github.com/floh-bhaptics/GardenOfTheSea_bhaptics",
+      "requires_schema": 1,
+      "requires": [
+        {
+          "loader": "melonloader",
+          "version": ">=0.6.1"
+        }
+      ],
+      "source": {
+        "type": "github_release",
+        "repo": "floh-bhaptics/GardenOfTheSea_bhaptics",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "2.0.0",
+          "tag": "v2.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "GardenOfTheSea_bhaptics_2.0.0.zip",
+              "url": "https://github.com/floh-bhaptics/GardenOfTheSea_bhaptics/releases/download/v2.0.0/GardenOfTheSea_bhaptics_2.0.0.zip",
+              "sha256": "f188c1777f841ac672469e62826b7a047e81ee15d8c889a0b87e24c6cd60ed3b",
+              "size": 24040
+            }
+          },
+          "dll_version": "2.0.0"
+        }
+      },
+      "detect": {
+        "dll": "Mods/GardenOfTheSea_bhaptics.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "Mods"
+        }
+      ]
+    },
+    {
+      "id": "superhot-vr-bhaptics",
+      "name": "bHaptics for SUPERHOT VR",
+      "game": "superhot-vr",
+      "author": "SanghunK",
+      "description": "",
+      "homepage": "https://github.com/SanghunK/bHapticsMods/tree/main/SUPERHOT_VR",
+      "requires_schema": 3,
+      "requires": [
+        {
+          "loader": "melonloader-0.5",
+          "version": ">=0.5.4,<0.6"
+        }
+      ],
+      "source": {
+        "type": "url",
+        "url": "https://raw.githubusercontent.com/SanghunK/bHapticsMods/a207100711d36a2dfb02f2593861fdb757a3e80b/SUPERHOT_VR/SUPERHOT%20VR%20bHaptics%20Mod.zip",
+        "version": "1.0.0",
+        "file": "SUPERHOT_VR_bHaptics_Mod.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "dll_version": "1.0.0",
+          "assets": {
+            "main": {
+              "name": "SUPERHOT_VR_bHaptics_Mod.zip",
+              "url": "https://raw.githubusercontent.com/SanghunK/bHapticsMods/a207100711d36a2dfb02f2593861fdb757a3e80b/SUPERHOT_VR/SUPERHOT%20VR%20bHaptics%20Mod.zip",
+              "sha256": "52261e56ec4e4202fbf338d6fadaa4224ba629732c40fddcdc6269602f5b7134",
+              "size": 21096
+            }
+          }
+        }
+      },
+      "detect": {
+        "dll": "Mods/SuperhotVR_bhaptics.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "Mods"
+        }
+      ],
+      "note": "Written for MelonLoader 0.5 - the installer sets up MelonLoader 0.5.7 for this game."
+    },
+    {
+      "id": "gorn-bhaptics",
+      "name": "bHaptics for GORN",
+      "game": "gorn",
+      "author": "HerpDerpinstine, floh-bhaptics",
+      "description": "",
+      "homepage": "https://github.com/HerpDerpinstine/bHapticsGORN",
+      "requires_schema": 3,
+      "requires": [
+        {
+          "loader": "melonloader-0.5",
+          "version": ">=0.5.3,<0.6"
+        }
+      ],
+      "source": {
+        "type": "github_release",
+        "repo": "HerpDerpinstine/bHapticsGORN",
+        "asset_pattern": "bHapticsGORN.dll",
+        "pinned": {
+          "version": "1.1.0",
+          "tag": "v1.1.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "bHapticsGORN.dll",
+              "url": "https://github.com/HerpDerpinstine/bHapticsGORN/releases/download/v1.1.0/bHapticsGORN.dll",
+              "sha256": "d3fa35ae93384bda6c709d2f2ec0d7bcd2b7fbb0de265a93ce6b08050cb55474",
+              "size": 111104
+            }
+          },
+          "dll_version": "1.1.0"
+        }
+      },
+      "detect": {
+        "dll": "Mods/bHapticsGORN.dll"
+      },
+      "steps": [
+        {
+          "action": "copy",
+          "to": "Mods"
+        }
+      ],
+      "note": "Written for MelonLoader 0.5 - the installer sets up MelonLoader 0.5.7 for this game."
+    },
+    {
+      "id": "i-expect-you-to-die-bhaptics",
+      "name": "bHaptics for I Expect You To Die 2",
+      "game": "i-expect-you-to-die-2",
+      "author": "floh-bhaptics",
+      "description": "",
+      "homepage": "https://github.com/floh-bhaptics/IExpectYouToDie_bhaptics",
+      "requires_schema": 2,
+      "requires": [
+        {
+          "loader": "melonloader",
+          "version": ">=0.6.1"
+        }
+      ],
+      "source": {
+        "type": "github_release",
+        "repo": "floh-bhaptics/IExpectYouToDie_bhaptics",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "2.0.0",
+          "tag": "v2.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "IExpectYouToDie2_bhaptics_2.0.0.zip",
+              "url": "https://github.com/floh-bhaptics/IExpectYouToDie_bhaptics/releases/download/v2.0.0/IExpectYouToDie2_bhaptics_2.0.0.zip",
+              "sha256": "dd1b37cb1ce373766313e652a26ee82ff9c19148f7b3e3f9c1a4ee02f0c58581",
+              "size": 27605
+            }
+          },
+          "dll_version": "2.0.0"
+        }
+      },
+      "detect": {
+        "dll": [
+          "Mods/IExpectYouToDie_bhaptics.dll",
+          "Mods/IEYTD2_bhaptics.dll"
+        ]
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "Mods"
+        }
+      ],
+      "replaces": [
+        "Mods/IEYTD2_bhaptics.dll"
+      ]
+    },
+    {
+      "id": "i-expect-you-to-die-1-bhaptics",
+      "name": "bHaptics for I Expect You To Die",
+      "game": "i-expect-you-to-die",
+      "author": "TrevTV",
+      "description": "",
+      "homepage": "https://github.com/TrevTV/IEYTD-bHapticsIntegration",
+      "requires_schema": 3,
+      "requires": [
+        {
+          "loader": "melonloader-0.5",
+          "version": ">=0.5.3,<0.6"
+        }
+      ],
+      "source": {
+        "type": "github_release",
+        "repo": "TrevTV/IEYTD-bHapticsIntegration",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "1.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "1.0.0.zip",
+              "url": "https://github.com/TrevTV/IEYTD-bHapticsIntegration/releases/download/1.0.0/1.0.0.zip",
+              "sha256": "b758463741d01317e6a40452b567a375d684a65ac1d68ce4bde0b496a717b729",
+              "size": 290483
+            }
+          },
+          "dll_version": "1.0.0",
+          "needs_vcredist": "x86"
+        }
+      },
+      "detect": {
+        "dll": "Mods/IEYTD-bHaptics.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "."
+        }
+      ],
+      "note": "Written for MelonLoader 0.5 - the installer sets up MelonLoader 0.5.7 for this game."
     }
   ],
-  "generated": "2026-12-07T20:13:30Z",
+  "generated": "2026-12-07T20:45:00Z",
   "installer": {
     "version": "0.6.0",
     "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v0.6.0/bHapticsModInstaller.exe",
