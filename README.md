@@ -38,4 +38,5 @@ whenever a new mod or a new mod version is released.
 Questions or problems? Ping Florian on the [bHaptics Discord](https://discord.gg/ThgMunk5) or
 [open an issue](https://github.com/floh-bhaptics/bhaptics-mod-installer/issues).
 
-Building the installer or adding mods to it: see [README_build.md](README_build.md).
+Adding or updating mods, signing the mod list, building the installer: see
+[README_modders.md](README_modders.md).
