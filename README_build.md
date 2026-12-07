@@ -102,11 +102,17 @@ to the GitHub API.
   // Added automatically: .NET 6 runtime check (MelonLoader on IL2CPP games), VC++ redist check (needs_vcredist).
   "warning": "shown in a confirmation dialog before the first install",
   "note": "always shown under the mod",
+  "play_mode": "flat",   // optional: "vr" | "flat" | "flat+vr" - shown as a chip ("Flatscreen" etc.), searchable
   "source": { "type": "github_release", "repo": "owner/repo",
+              // "tag_prefix": "rdr2-v"  for a repo with the releases of several mods (yuiver4/bhaptics-mod-releases):
+              //                         update_index.py follows the newest release with that tag prefix
               "asset": "File.zip" | "asset_pattern": "*.zip" | "assets": ["a.dll", "b.dll"],
               "pinned": { "version": "2.0.0", "tag": "v2.0.0", "dll_version": "2.0.0",
                           "needs_vcredist": "x64",   // set by update_index.py if a native DLL imports msvcp140/vcruntime140
                           "assets": { "main": { "name": "...", "url": "...", "sha256": "...", "size": 123 } } } },
+  // steps: {"action": "extract", ..., "keep_existing": true} for config files the user may edit. A skipped
+  //   file only belongs to the mod if an earlier install of that mod created it - so a user's own UE4SS
+  //   mods.txt survives an uninstall. Pair it with an "ensure_line" step for the mod's mods.txt entry.
   // other sources (pinned the same way by update_index.py):
   //   { "type": "url", "url": "...", "version": "1.0.1", "file": "Name.zip" }      e.g. a Notion attachment:
   //       https://bhaptics.notion.site/signed/<urlencoded "attachment:<file id>:<name>">?table=block&id=<block id>&spaceId=<space id>&download=true

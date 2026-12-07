@@ -15,6 +15,7 @@ Which release asset belongs to a mod is described in its "source":
     "asset": "Exact.zip" | "asset_pattern": "*.zip" | "assets": ["a.dll", "b.dll"]
     loaders only: "arch_assets": {"x64": "MelonLoader.x64.zip", "x86": "MelonLoader.x86.zip"}
     "tag": "v0.6.0" pins a source to that release instead of following the latest one
+    "tag_prefix": "rdr2-v" follows the newest release whose tag starts with that (several mods in one repo)
 Other source types:
     "type": "url"               fixed URL (e.g. a Notion attachment): hashed once (--force re-hashes)
     "type": "bhaptics_release"  "name": app name on bHaptics' download service (the "Download the
@@ -58,6 +59,31 @@ def release_by_tag(repo: str, tag: str) -> dict:
     r = S.get(f"https://api.github.com/repos/{repo}/releases/tags/{tag}", timeout=20)
     r.raise_for_status()
     return r.json()
+
+
+_RELEASE_LISTS: dict[str, list[dict]] = {}
+
+
+def latest_release_with_prefix(repo: str, prefix: str) -> dict:
+    """Newest published release whose tag starts with prefix - for repos that hold the releases of
+    several mods (e.g. "rdr2-v1.0.3", "valheim-v1.1.0" in one repo)."""
+    if repo not in _RELEASE_LISTS:
+        rels, page = [], 1
+        while True:
+            r = S.get(f"https://api.github.com/repos/{repo}/releases",
+                      params={"per_page": 100, "page": page}, timeout=20)
+            r.raise_for_status()
+            batch = r.json()
+            rels += batch
+            if len(batch) < 100:
+                break
+            page += 1
+        _RELEASE_LISTS[repo] = rels
+    cands = [r for r in _RELEASE_LISTS[repo] if r.get("tag_name", "").startswith(prefix)
+             and not r.get("draft") and not r.get("prerelease")]
+    if not cands:
+        raise RuntimeError(f"{repo}: no release with a tag starting with {prefix!r}")
+    return max(cands, key=lambda r: r.get("published_at") or "")
 
 
 def pick_assets(src: dict, release: dict) -> dict[str, dict]:
@@ -224,9 +250,16 @@ def pin(entry_name: str, src: dict, dll_names: list[str], force: bool) -> bool:
         return True
 
     # "tag": pin to that exact release (e.g. an older MelonLoader a mod needs), else the latest one
-    rel = release_by_tag(src["repo"], src["tag"]) if src.get("tag") else latest_release(src["repo"])
+    # "tag_prefix": the repo holds releases of several mods; follow the newest one with that prefix
+    if src.get("tag"):
+        rel = release_by_tag(src["repo"], src["tag"])
+    elif src.get("tag_prefix"):
+        rel = latest_release_with_prefix(src["repo"], src["tag_prefix"])
+    else:
+        rel = latest_release(src["repo"])
     tag = rel.get("tag_name", "")
-    version = norm_version(tag)
+    version = norm_version(tag[len(src.get("tag_prefix", "")):] if src.get("tag_prefix") and
+                           tag.startswith(src["tag_prefix"]) else tag)
     old = src.get("pinned") or {}
     picked = pick_assets(src, rel)
     if old.get("tag") == tag and not force:

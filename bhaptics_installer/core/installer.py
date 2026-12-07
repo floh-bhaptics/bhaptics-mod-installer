@@ -304,6 +304,7 @@ def install_mod(game: DetectedGame, mod: ModDef, index: Index, progress: Progres
         backups.add(rel)
         log.info("%s: backed up %s before overwriting it", mod.id, rel)
 
+    owned_before = set(receipt.load(gd)["mods"].get(mod.id, {}).get("files", {}))
     kept: list[Path] = []        # user-editable files: part of the mod, but not hash-checked
     created: set[Path] = set()   # folders this install created (removed again on uninstall if empty)
     lines: list[dict] = []
@@ -322,7 +323,9 @@ def install_mod(game: DetectedGame, mod: ModDef, index: Index, progress: Progres
                                keep_existing=step.get("keep_existing", False), kept=skipped,
                                created_dirs=created, before_write=backup)
             if step.get("keep_existing"):   # config files: part of the mod, but user edits are fine
-                kept += out + skipped
+                # a skipped file only belongs to this mod if an earlier install of it created the file -
+                # otherwise it is the user's (e.g. their UE4SS mods.txt) and must survive an uninstall
+                kept += out + [f for f in skipped if _rel(gd, f) in owned_before]
             else:
                 written += out
         elif action == "copy":

@@ -111,6 +111,9 @@ def resolve_source(src: dict) -> dict[str, ReleaseAsset]:
     t = src.get("type")
     if t == "url":
         return {"main": ReleaseAsset(src.get("version"), src["url"], src.get("sha256"))}
+    if t == "github_release" and src.get("tag_prefix"):
+        # a repo with the releases of several mods: "latest" would be some other mod
+        raise RuntimeError(f"{src.get('repo')}: this entry must be pinned (run update_index.py)")
     if t == "bhaptics_release":
         return {"main": ReleaseAsset(None, bhaptics_release_url(src["name"]), None)}
     if t != "github_release":

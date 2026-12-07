@@ -71,6 +71,10 @@ def open_path(target: str) -> None:
         subprocess.Popen(["xdg-open", target])
 
 
+# how a mod is played - flatscreen mods are marked so VR players are not surprised
+PLAY_MODE_COLORS = {"vr": "#A371F7", "flat": "#58A6FF", "flat+vr": "#DB61A2"}
+
+
 def pill(text: str, color: str) -> ft.Control:
     return ft.Container(
         content=ft.Text(text, size=11, weight=ft.FontWeight.W_600, color=color),
@@ -212,6 +216,8 @@ class InstallerApp:
         texts = [g.game.name, g.game.id, STORE_LABEL.get(g.store, g.store)]
         for m in e.mods:
             texts += [m.mod.name, m.mod.author, STATE_STYLE.get(m.status.state, ("",))[0]]
+            if m.mod.play_mode:
+                texts.append(manifests.PLAY_MODES[m.mod.play_mode])
             if m.status.loader:
                 texts.append(m.status.loader.name)
         return self._matches(query, *texts)
@@ -385,7 +391,9 @@ class InstallerApp:
                 ft.Icon(ft.Icons.VIBRATION, color=ACCENT, size=20),
                 ft.Column(
                     [
-                        ft.Row([ft.Text(m.name, weight=ft.FontWeight.W_600), pill(label, color)], spacing=10),
+                        ft.Row([ft.Text(m.name, weight=ft.FontWeight.W_600), pill(label, color),
+                                *([pill(manifests.PLAY_MODES[m.play_mode], PLAY_MODE_COLORS[m.play_mode])]
+                                  if m.play_mode else [])], spacing=10, wrap=True),
                         ft.Text(f"by {m.author}" + (f"  ·  {m.description}" if m.description else ""),
                                 size=12, color=MUTED, max_lines=2, overflow=ft.TextOverflow.ELLIPSIS),
                         ft.Text("  ·  ".join(versions), size=12, color=MUTED, visible=bool(versions)),
@@ -528,14 +536,17 @@ class InstallerApp:
             rows = []
             for g in games:
                 mods = self.index.mods_for(g.id)
+                modes = sorted({manifests.PLAY_MODES[m.play_mode] for m in mods if m.play_mode})
                 if query and not self._matches(query, g.name, g.id, *[m.name for m in mods],
-                                               *[m.author for m in mods]):
+                                               *[m.author for m in mods], *modes):
                     continue
                 n = len(mods)
+                flat_only = bool(mods) and all(m.play_mode == "flat" for m in mods)
                 rows.append(ft.Row([
                     ft.Icon(ft.Icons.CHECK_CIRCLE if g.id in found else ft.Icons.RADIO_BUTTON_UNCHECKED,
                             size=16, color="#3FB950" if g.id in found else MUTED),
                     ft.Text(g.name, expand=True),
+                    *([pill("Flatscreen", PLAY_MODE_COLORS["flat"])] if flat_only else []),
                     ft.Text(f"{n} mod" + ("s" if n != 1 else ""), size=12, color=MUTED),
                 ], spacing=8))
             column.controls = rows or [ft.Text("No supported game matches.", color=MUTED)]

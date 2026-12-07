@@ -62,6 +62,9 @@ class GameDef:
         )
 
 
+PLAY_MODES = {"vr": "VR", "flat": "Flatscreen", "flat+vr": "Flatscreen + VR"}
+
+
 @dataclass
 class ModDef:
     id: str
@@ -76,6 +79,12 @@ class ModDef:
     @property
     def supported(self) -> bool:
         return self.requires_schema <= SCHEMA_VERSION
+
+    @property
+    def play_mode(self) -> str | None:
+        """"vr", "flat" or "flat+vr" (optional - most older entries are VR mods and leave it out)."""
+        v = self.raw.get("play_mode")
+        return v if v in PLAY_MODES else None
 
     @classmethod
     def from_dict(cls, d: dict) -> "ModDef":

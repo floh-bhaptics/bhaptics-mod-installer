@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1796390707,
+  "serial": 1796670389,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -272,6 +272,30 @@
       }
     },
     {
+      "id": "bioshock-2-remastered",
+      "name": "BioShock 2 Remastered",
+      "engine": "other",
+      "stores": {
+        "steam": 409720
+      }
+    },
+    {
+      "id": "bioshock-infinite",
+      "name": "BioShock Infinite",
+      "engine": "unreal",
+      "stores": {
+        "steam": 8870
+      }
+    },
+    {
+      "id": "bioshock-remastered",
+      "name": "BioShock Remastered",
+      "engine": "other",
+      "stores": {
+        "steam": 409710
+      }
+    },
+    {
       "id": "bonelab",
       "name": "BONELAB",
       "engine": "unity",
@@ -328,6 +352,14 @@
       }
     },
     {
+      "id": "clair-obscur-expedition-33",
+      "name": "Clair Obscur: Expedition 33",
+      "engine": "unreal",
+      "stores": {
+        "steam": 1903340
+      }
+    },
+    {
       "id": "compound",
       "name": "COMPOUND",
       "engine": "unity",
@@ -369,6 +401,46 @@
       "folder_names": [
         "Cyberpunk 2077"
       ]
+    },
+    {
+      "id": "dark-souls-2-sotfs",
+      "name": "DARK SOULS II: Scholar of the First Sin",
+      "engine": "other",
+      "stores": {
+        "steam": 335300
+      }
+    },
+    {
+      "id": "dark-souls-3",
+      "name": "DARK SOULS III",
+      "engine": "other",
+      "stores": {
+        "steam": 374320
+      }
+    },
+    {
+      "id": "dead-space-2023",
+      "name": "Dead Space (2023)",
+      "engine": "other",
+      "stores": {
+        "steam": 1693980
+      }
+    },
+    {
+      "id": "devil-may-cry-5",
+      "name": "Devil May Cry 5",
+      "engine": "other",
+      "stores": {
+        "steam": 601150
+      }
+    },
+    {
+      "id": "dishonored",
+      "name": "Dishonored",
+      "engine": "unreal",
+      "stores": {
+        "steam": 205100
+      }
     },
     {
       "id": "driftwood",
@@ -419,6 +491,14 @@
       "unity": {
         "company": "WenklyStudio",
         "product": "Elven Assassin"
+      }
+    },
+    {
+      "id": "enshrouded",
+      "name": "Enshrouded",
+      "engine": "other",
+      "stores": {
+        "steam": 1203620
       }
     },
     {
@@ -516,6 +596,14 @@
       ]
     },
     {
+      "id": "hades-2",
+      "name": "Hades II",
+      "engine": "other",
+      "stores": {
+        "steam": 1145350
+      }
+    },
+    {
       "id": "high-on-life",
       "name": "High On Life",
       "engine": "unreal",
@@ -544,6 +632,14 @@
       "exe_names": [
         "h3vr.exe"
       ]
+    },
+    {
+      "id": "how-to-fish",
+      "name": "How to Fish",
+      "engine": "unity",
+      "stores": {
+        "steam": 4001890
+      }
     },
     {
       "id": "i-expect-you-to-die-2",
@@ -610,6 +706,14 @@
       }
     },
     {
+      "id": "lies-of-p",
+      "name": "Lies of P",
+      "engine": "unreal",
+      "stores": {
+        "steam": 1627720
+      }
+    },
+    {
       "id": "madison-vr",
       "name": "MADiSON VR",
       "engine": "unity",
@@ -622,11 +726,35 @@
       }
     },
     {
+      "id": "meccha-chameleon",
+      "name": "MECCHA CHAMELEON",
+      "engine": "unreal",
+      "stores": {
+        "steam": 4704690
+      }
+    },
+    {
       "id": "medal-of-honor-above-and-beyond",
       "name": "Medal of Honor: Above and Beyond",
       "engine": "unreal",
       "stores": {
         "steam": 1402320
+      }
+    },
+    {
+      "id": "mimesis",
+      "name": "MIMESIS",
+      "engine": "unity",
+      "stores": {
+        "steam": 2827200
+      }
+    },
+    {
+      "id": "muse-dash",
+      "name": "Muse Dash",
+      "engine": "unity",
+      "stores": {
+        "steam": 774171
       }
     },
     {
@@ -676,6 +804,14 @@
       }
     },
     {
+      "id": "peak",
+      "name": "PEAK",
+      "engine": "unity",
+      "stores": {
+        "steam": 3527290
+      }
+    },
+    {
       "id": "pistol-whip",
       "name": "Pistol Whip",
       "engine": "unity",
@@ -685,6 +821,14 @@
       "unity": {
         "company": "Cloudhead Games, Ltd.",
         "product": "Pistol Whip"
+      }
+    },
+    {
+      "id": "project-zomboid",
+      "name": "Project Zomboid",
+      "engine": "other",
+      "stores": {
+        "steam": 108600
       }
     },
     {
@@ -804,11 +948,27 @@
       }
     },
     {
+      "id": "satisfactory",
+      "name": "Satisfactory",
+      "engine": "unreal",
+      "stores": {
+        "steam": 526870
+      }
+    },
+    {
       "id": "sayonara-wild-hearts",
       "name": "Sayonara Wild Hearts",
       "engine": "unity",
       "stores": {
         "steam": 1122720
+      }
+    },
+    {
+      "id": "sekiro",
+      "name": "Sekiro: Shadows Die Twice",
+      "engine": "other",
+      "stores": {
+        "steam": 814380
       }
     },
     {
@@ -922,6 +1082,22 @@
       }
     },
     {
+      "id": "the-last-of-us-part-1",
+      "name": "The Last of Us Part I",
+      "engine": "other",
+      "stores": {
+        "steam": 1888930
+      }
+    },
+    {
+      "id": "the-last-of-us-part-2",
+      "name": "The Last of Us Part II Remastered",
+      "engine": "other",
+      "stores": {
+        "steam": 2531310
+      }
+    },
+    {
       "id": "the-light-brigade",
       "name": "The Light Brigade",
       "engine": "unity",
@@ -952,6 +1128,17 @@
       "stores": {
         "steam": 1947500
       }
+    },
+    {
+      "id": "the-witcher-3",
+      "name": "The Witcher 3: Wild Hunt",
+      "engine": "other",
+      "stores": {
+        "steam": 292030
+      },
+      "folder_names": [
+        "The Witcher 3"
+      ]
     },
     {
       "id": "thief-vr-legacy-of-shadow",
@@ -3998,7 +4185,7 @@
     },
     {
       "id": "the-forest-bhaptics",
-      "name": "bHaptics for The Forest",
+      "name": "bHaptics for The Forest (VR)",
       "game": "the-forest",
       "author": "floh-bhaptics",
       "description": "",
@@ -4037,6 +4224,10 @@
           "action": "extract",
           "to": "Mods"
         }
+      ],
+      "play_mode": "vr",
+      "conflicts": [
+        "the-forest-bhaptics-flat"
       ]
     },
     {
@@ -4820,8 +5011,30 @@
       "name": "bHaptics for Cyberpunk 2077 (game version 2.5)",
       "game": "cyberpunk-2077",
       "author": "yuiver",
-      "homepage": "https://bhaptics.notion.site/Cyberpunk-2077-2926d5724b8b8016a9d5f102d0695d2a",
+      "description": "For the current game version 2.5.",
+      "homepage": "https://github.com/yuiver4/bhaptics-mod-releases/releases/tag/cyberpunk-2077-v1.0.1",
       "requires_schema": 3,
+      "play_mode": "flat",
+      "source": {
+        "type": "github_release",
+        "repo": "yuiver4/bhaptics-mod-releases",
+        "tag_prefix": "cyberpunk-2077-v",
+        "asset_pattern": "*-2.5-AllInOne.zip",
+        "pinned": {
+          "version": "1.0.1",
+          "tag": "cyberpunk-2077-v1.0.1",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "Cyberpunk2077-bHaptics-v1.0.1-2.5-AllInOne.zip",
+              "url": "https://github.com/yuiver4/bhaptics-mod-releases/releases/download/cyberpunk-2077-v1.0.1/Cyberpunk2077-bHaptics-v1.0.1-2.5-AllInOne.zip",
+              "sha256": "948b9edcca9ca5d4860deaa8bec8b2857bad748cd87f22262b5e561ec170782b",
+              "size": 2984920
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
       "detect": {
         "file": "red4ext/plugins/bHapticsMod/BhapticsWrapper.dll"
       },
@@ -4849,24 +5062,6 @@
       ],
       "note": "Start the game once without mods before installing. Comes with RED4ext and redscript (all-in-one package).",
       "warning": "Contains RED4ext and redscript. If you already use other Cyberpunk mods, their copies of these files are replaced (the installer keeps a backup and restores it on uninstall).",
-      "description": "For the current game version 2.5.",
-      "source": {
-        "type": "url",
-        "url": "https://bhaptics.notion.site/signed/attachment%3A7d803a90-0dce-43d6-8a7a-6c25569350ac%3ACyberpunk2077-bHaptics-v1.0.1-2.5-AllInOne.zip?table=block&id=4066d572-4b8b-80dd-bc60-c82fc845af86&spaceId=845b38b7-3e55-4fed-951b-c3b809faa25c&download=true",
-        "version": "1.0.1",
-        "file": "Cyberpunk2077-bHaptics-v1.0.1-2.5-AllInOne.zip",
-        "pinned": {
-          "version": "1.0.1",
-          "assets": {
-            "main": {
-              "name": "Cyberpunk2077-bHaptics-v1.0.1-2.5-AllInOne.zip",
-              "url": "https://bhaptics.notion.site/signed/attachment%3A7d803a90-0dce-43d6-8a7a-6c25569350ac%3ACyberpunk2077-bHaptics-v1.0.1-2.5-AllInOne.zip?table=block&id=4066d572-4b8b-80dd-bc60-c82fc845af86&spaceId=845b38b7-3e55-4fed-951b-c3b809faa25c&download=true",
-              "sha256": "948b9edcca9ca5d4860deaa8bec8b2857bad748cd87f22262b5e561ec170782b",
-              "size": 2984920
-            }
-          }
-        }
-      },
       "conflicts": [
         "cyberpunk-2077-bhaptics-231"
       ]
@@ -4876,8 +5071,30 @@
       "name": "bHaptics for Cyberpunk 2077 (game version 2.31)",
       "game": "cyberpunk-2077",
       "author": "yuiver",
-      "homepage": "https://bhaptics.notion.site/Cyberpunk-2077-2926d5724b8b8016a9d5f102d0695d2a",
+      "description": "Only if you play the older game version 2.31 (e.g. via a Steam beta branch).",
+      "homepage": "https://github.com/yuiver4/bhaptics-mod-releases/releases/tag/cyberpunk-2077-v1.0.1",
       "requires_schema": 3,
+      "play_mode": "flat",
+      "source": {
+        "type": "github_release",
+        "repo": "yuiver4/bhaptics-mod-releases",
+        "tag_prefix": "cyberpunk-2077-v",
+        "asset_pattern": "*-2.31-AllInOne.zip",
+        "pinned": {
+          "version": "1.0.1",
+          "tag": "cyberpunk-2077-v1.0.1",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "Cyberpunk2077-bHaptics-v1.0.1-2.31-AllInOne.zip",
+              "url": "https://github.com/yuiver4/bhaptics-mod-releases/releases/download/cyberpunk-2077-v1.0.1/Cyberpunk2077-bHaptics-v1.0.1-2.31-AllInOne.zip",
+              "sha256": "ecb7ba19a1638677d31c42bd3319ba4a1177a295c063824670f2dfa46778fc8c",
+              "size": 3004433
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
       "detect": {
         "file": "red4ext/plugins/bHapticsMod/BhapticsWrapper.dll"
       },
@@ -4905,24 +5122,6 @@
       ],
       "note": "Start the game once without mods before installing. Comes with RED4ext and redscript (all-in-one package).",
       "warning": "Contains RED4ext and redscript. If you already use other Cyberpunk mods, their copies of these files are replaced (the installer keeps a backup and restores it on uninstall).",
-      "description": "Only if you play the older game version 2.31 (e.g. via a Steam beta branch).",
-      "source": {
-        "type": "url",
-        "url": "https://bhaptics.notion.site/signed/attachment%3A1b01f190-b400-495e-a2f6-139858ee64fb%3ACyberpunk2077-bHaptics-v1.0.1-2.31-AllInOne.zip?table=block&id=4066d572-4b8b-805a-8d77-c5dc3de0bc8d&spaceId=845b38b7-3e55-4fed-951b-c3b809faa25c&download=true",
-        "version": "1.0.1",
-        "file": "Cyberpunk2077-bHaptics-v1.0.1-2.31-AllInOne.zip",
-        "pinned": {
-          "version": "1.0.1",
-          "assets": {
-            "main": {
-              "name": "Cyberpunk2077-bHaptics-v1.0.1-2.31-AllInOne.zip",
-              "url": "https://bhaptics.notion.site/signed/attachment%3A1b01f190-b400-495e-a2f6-139858ee64fb%3ACyberpunk2077-bHaptics-v1.0.1-2.31-AllInOne.zip?table=block&id=4066d572-4b8b-805a-8d77-c5dc3de0bc8d&spaceId=845b38b7-3e55-4fed-951b-c3b809faa25c&download=true",
-              "sha256": "ecb7ba19a1638677d31c42bd3319ba4a1177a295c063824670f2dfa46778fc8c",
-              "size": 3004433
-            }
-          }
-        }
-      },
       "conflicts": [
         "cyberpunk-2077-bhaptics"
       ]
@@ -4933,19 +5132,22 @@
       "game": "red-dead-redemption-2",
       "author": "yuiver",
       "description": "Story Mode only. Press F8 in game for the settings (also dialogue resonance from the game audio).",
-      "homepage": "https://bhaptics.notion.site/Red-Dead-Redemption-2-3f76d5724b8b80439c56f0f14f7f3291",
+      "homepage": "https://github.com/yuiver4/bhaptics-mod-releases/releases/tag/rdr2-v1.0.3",
       "requires_schema": 3,
+      "play_mode": "flat",
       "source": {
-        "type": "bhaptics_release",
-        "name": "bHaptics Red Dead Redemption 2",
+        "type": "github_release",
+        "repo": "yuiver4/bhaptics-mod-releases",
+        "tag_prefix": "rdr2-v",
+        "asset_pattern": "*.zip",
         "pinned": {
           "version": "1.0.3",
-          "tag": "e5d565c6-2cdd-447c-bed9-20f3717cea1e/2/RDR2Haptics-1.0.3.zip",
+          "tag": "rdr2-v1.0.3",
           "published": null,
           "assets": {
             "main": {
               "name": "RDR2Haptics-1.0.3.zip",
-              "url": "https://sdk-apis.bhaptics.com/api/v1/release-files/download-latest-by-application-name?name=bHaptics%20Red%20Dead%20Redemption%202",
+              "url": "https://github.com/yuiver4/bhaptics-mod-releases/releases/download/rdr2-v1.0.3/RDR2Haptics-1.0.3.zip",
               "sha256": "5d7add2f6369b8e1617303d0ef9eaee067b7cf8aeb222e54308b8b13b4a22447",
               "size": 7455719
             }
@@ -5003,19 +5205,22 @@
       "game": "silent-hill-f",
       "author": "yuiver",
       "description": "Press F8 in game for overall, device and per-event intensity.",
-      "homepage": "https://bhaptics.notion.site/SILENT-HILL-f-3ff6d5724b8b800c82b0d290f64b4157",
+      "homepage": "https://github.com/yuiver4/bhaptics-mod-releases/releases/tag/silent-hill-f-v1.0.0",
       "requires_schema": 3,
+      "play_mode": "flat",
       "source": {
-        "type": "bhaptics_release",
-        "name": "bHaptics SILENT HILL f",
+        "type": "github_release",
+        "repo": "yuiver4/bhaptics-mod-releases",
+        "tag_prefix": "silent-hill-f-v",
+        "asset_pattern": "*.zip",
         "pinned": {
           "version": "1.0.0",
-          "tag": "e6252aff-3c51-4383-a839-aacc7d778e4f/1/SilentHillFHaptics-1.0.0.zip",
+          "tag": "silent-hill-f-v1.0.0",
           "published": null,
           "assets": {
             "main": {
               "name": "SilentHillFHaptics-1.0.0.zip",
-              "url": "https://sdk-apis.bhaptics.com/api/v1/release-files/download-latest-by-application-name?name=bHaptics%20SILENT%20HILL%20f",
+              "url": "https://github.com/yuiver4/bhaptics-mod-releases/releases/download/silent-hill-f-v1.0.0/SilentHillFHaptics-1.0.0.zip",
               "sha256": "b8632e62f39c03f124da14302dad4b715dd639081f51513c3c50ac3803d63faa",
               "size": 2688566
             }
@@ -5057,21 +5262,24 @@
       "game": "dying-light",
       "author": "yuiver",
       "description": "Flat screen and Sadboi's Dying Light VR. Press F8 in game to toggle haptics and adjust the intensity.",
-      "homepage": "https://bhaptics.notion.site/Dying-Light-41a6d5724b8b8037aef9f03492f7d096",
+      "homepage": "https://github.com/yuiver4/bhaptics-mod-releases/releases/tag/dying-light-v1.3.4",
       "requires_schema": 3,
+      "play_mode": "flat+vr",
       "source": {
-        "type": "bhaptics_release",
-        "name": "bHaptics Dying Light",
+        "type": "github_release",
+        "repo": "yuiver4/bhaptics-mod-releases",
+        "tag_prefix": "dying-light-v",
+        "asset_pattern": "*.zip",
         "pinned": {
-          "version": "1.3.1",
-          "tag": "e0e15a89-991e-4fc9-81d5-c535847cd31c/3/DyingLightHaptics-1.3.1.zip",
+          "version": "1.3.4",
+          "tag": "dying-light-v1.3.4",
           "published": null,
           "assets": {
             "main": {
-              "name": "DyingLightHaptics-1.3.1.zip",
-              "url": "https://sdk-apis.bhaptics.com/api/v1/release-files/download-latest-by-application-name?name=bHaptics%20Dying%20Light",
-              "sha256": "9714396c2bf3441fa173b0c6e605fad9670a81e7b2212ee685551c49d8ffca21",
-              "size": 3094953
+              "name": "DyingLightHaptics-1.3.4.zip",
+              "url": "https://github.com/yuiver4/bhaptics-mod-releases/releases/download/dying-light-v1.3.4/DyingLightHaptics-1.3.4.zip",
+              "sha256": "a9558b553836dc5226d0a2f3b94a9cfed4e27b686778d81f5ca7bb98e032d82b",
+              "size": 3096565
             }
           },
           "needs_vcredist": "x64"
@@ -5111,19 +5319,22 @@
       "game": "hogwarts-legacy",
       "author": "yuiver",
       "description": "Flat screen, also works together with UEVR. UE4SS is included.",
-      "homepage": "https://bhaptics.notion.site/Hogwarts-Legacy-3f26d5724b8b80a5a229c684bd1ff6a5",
+      "homepage": "https://github.com/yuiver4/bhaptics-mod-releases/releases/tag/hogwarts-legacy-v1.1.1",
       "requires_schema": 3,
+      "play_mode": "flat+vr",
       "source": {
-        "type": "bhaptics_release",
-        "name": "bHaptics_HogwartsLegacy",
+        "type": "github_release",
+        "repo": "yuiver4/bhaptics-mod-releases",
+        "tag_prefix": "hogwarts-legacy-v",
+        "asset_pattern": "*.zip",
         "pinned": {
           "version": "1.1.1",
-          "tag": "733f3bd3-dd21-4d3b-9405-97cc504af46f/7/HogwartsLegacyHaptics-1.1.1.zip",
+          "tag": "hogwarts-legacy-v1.1.1",
           "published": null,
           "assets": {
             "main": {
               "name": "HogwartsLegacyHaptics-1.1.1.zip",
-              "url": "https://sdk-apis.bhaptics.com/api/v1/release-files/download-latest-by-application-name?name=bHaptics_HogwartsLegacy",
+              "url": "https://github.com/yuiver4/bhaptics-mod-releases/releases/download/hogwarts-legacy-v1.1.1/HogwartsLegacyHaptics-1.1.1.zip",
               "sha256": "b5a8918e687fd97c6939e51daac2245d7f44d01d86c773a2a71189f2f2c82596",
               "size": 10883974
             }
@@ -5153,16 +5364,16 @@
           "keep_existing": true
         }
       ],
-      "actions": [
-        {
-          "label": "Settings",
-          "file": "Phoenix/Binaries/Win64/ue4ss/Mods/HogwartsLegacyHaptics/HogwartsLegacyHaptics.Settings.exe"
-        }
-      ],
       "prerequisites": [
         {
           "name": "UEVR (optional, for VR)",
           "url": "https://github.com/praydog/UEVR/releases"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Settings",
+          "file": "Phoenix/Binaries/Win64/ue4ss/Mods/HogwartsLegacyHaptics/HogwartsLegacyHaptics.Settings.exe"
         }
       ],
       "warning": "Comes with its own UE4SS (dwmapi.dll + ue4ss folder in Phoenix\\Binaries\\Win64). If you already use UE4SS with other mods, its DLL and settings are replaced (the installer keeps a backup and restores it on uninstall); your mods.txt is kept."
@@ -5173,32 +5384,36 @@
       "game": "valheim",
       "author": "yuiver",
       "description": "",
-      "homepage": "https://bhaptics.notion.site/Valheim-2496d5724b8b80efbb1ad69d7e787ca8",
+      "homepage": "https://github.com/yuiver4/bhaptics-mod-releases/releases/tag/valheim-v1.1.0",
       "requires_schema": 3,
+      "play_mode": "flat",
+      "source": {
+        "type": "github_release",
+        "repo": "yuiver4/bhaptics-mod-releases",
+        "tag_prefix": "valheim-v",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.1.0",
+          "tag": "valheim-v1.1.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "Valheim_bHaptics_Mod_v1.1.0.zip",
+              "url": "https://github.com/yuiver4/bhaptics-mod-releases/releases/download/valheim-v1.1.0/Valheim_bHaptics_Mod_v1.1.0.zip",
+              "sha256": "e140d611e6d5337d748b93eddd8213d019b378d34c2a9a5b5551682da82946a9",
+              "size": 2077320
+            }
+          },
+          "needs_vcredist": "x64",
+          "dll_version": "1.0.1"
+        }
+      },
       "requires": [
         {
           "loader": "bepinex5",
           "version": ">=5.4"
         }
       ],
-      "source": {
-        "type": "bhaptics_release",
-        "name": "bHaptics_Valheim",
-        "pinned": {
-          "version": "1.1.0",
-          "tag": "55a2da92-0e62-423b-a5d0-3dd30a81626b/4/Valheim_bHaptics_Mod_v1.1.0.zip",
-          "published": null,
-          "assets": {
-            "main": {
-              "name": "Valheim_bHaptics_Mod_v1.1.0.zip",
-              "url": "https://sdk-apis.bhaptics.com/api/v1/release-files/download-latest-by-application-name?name=bHaptics_Valheim",
-              "sha256": "e140d611e6d5337d748b93eddd8213d019b378d34c2a9a5b5551682da82946a9",
-              "size": 2077320
-            }
-          },
-          "needs_vcredist": "x64"
-        }
-      },
       "detect": {
         "dll": "BepInEx/plugins/BhapticsValheim.dll"
       },
@@ -5270,7 +5485,8 @@
       ],
       "conflicts": [
         "subnautica-bhaptics"
-      ]
+      ],
+      "play_mode": "flat"
     },
     {
       "id": "into-black-bhaptics",
@@ -5316,7 +5532,1342 @@
         }
       ],
       "note": "The first start after installing MelonLoader takes a while. A heartbeat on startup shows that the mod is working."
+    },
+    {
+      "id": "bioshock-remastered-bhaptics",
+      "name": "bHaptics for BioShock Remastered",
+      "game": "bioshock-remastered",
+      "author": "yuiver",
+      "description": "",
+      "homepage": "https://github.com/yuiver4/bhaptics-mod-releases/releases/tag/bioshock-remastered-v1.0.1",
+      "requires_schema": 3,
+      "play_mode": "flat",
+      "source": {
+        "type": "github_release",
+        "repo": "yuiver4/bhaptics-mod-releases",
+        "tag_prefix": "bioshock-remastered-v",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.1",
+          "tag": "bioshock-remastered-v1.0.1",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "BioShockRemastered-Haptics-1.0.1.zip",
+              "url": "https://github.com/yuiver4/bhaptics-mod-releases/releases/download/bioshock-remastered-v1.0.1/BioShockRemastered-Haptics-1.0.1.zip",
+              "sha256": "968651e7cd8bc8fe4348b125d8c904dbe01a11878766d7dcea470e7bc401425c",
+              "size": 2035154
+            }
+          },
+          "needs_vcredist": "x86"
+        }
+      },
+      "detect": {
+        "file": "Build/Final/BioShockHaptics/BioShockHaptics.Settings.exe"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": ".",
+          "exclude": [
+            "Build/Final/BioShockHaptics/haptics.ini"
+          ]
+        },
+        {
+          "action": "extract",
+          "to": ".",
+          "include": [
+            "Build/Final/BioShockHaptics/haptics.ini"
+          ],
+          "keep_existing": true
+        }
+      ],
+      "actions": [
+        {
+          "label": "Settings",
+          "file": "Build/Final/BioShockHaptics/BioShockHaptics.Settings.exe"
+        }
+      ],
+      "warning": "Comes with its hook as dinput8.dll. If another mod already uses a dinput8.dll there, it is replaced (the installer keeps a backup and restores it on uninstall)."
+    },
+    {
+      "id": "bioshock-2-remastered-bhaptics",
+      "name": "bHaptics for BioShock 2 Remastered",
+      "game": "bioshock-2-remastered",
+      "author": "yuiver",
+      "description": "",
+      "homepage": "https://github.com/yuiver4/bhaptics-mod-releases/releases/tag/bioshock-2-remastered-v1.0.1",
+      "requires_schema": 3,
+      "play_mode": "flat",
+      "source": {
+        "type": "github_release",
+        "repo": "yuiver4/bhaptics-mod-releases",
+        "tag_prefix": "bioshock-2-remastered-v",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.1",
+          "tag": "bioshock-2-remastered-v1.0.1",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "BioShock2Remastered-Haptics-1.0.1.zip",
+              "url": "https://github.com/yuiver4/bhaptics-mod-releases/releases/download/bioshock-2-remastered-v1.0.1/BioShock2Remastered-Haptics-1.0.1.zip",
+              "sha256": "72d16c76364295dbc5cfa5829d1cac8c1501672c945b4a8e0af32fc34a06663d",
+              "size": 2035101
+            }
+          },
+          "needs_vcredist": "x86"
+        }
+      },
+      "detect": {
+        "file": "Build/Final/BioShockHaptics/BioShockHaptics.Settings.exe"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": ".",
+          "exclude": [
+            "Build/Final/BioShockHaptics/haptics.ini"
+          ]
+        },
+        {
+          "action": "extract",
+          "to": ".",
+          "include": [
+            "Build/Final/BioShockHaptics/haptics.ini"
+          ],
+          "keep_existing": true
+        }
+      ],
+      "actions": [
+        {
+          "label": "Settings",
+          "file": "Build/Final/BioShockHaptics/BioShockHaptics.Settings.exe"
+        }
+      ],
+      "warning": "Comes with its hook as dinput8.dll. If another mod already uses a dinput8.dll there, it is replaced (the installer keeps a backup and restores it on uninstall)."
+    },
+    {
+      "id": "bioshock-infinite-bhaptics",
+      "name": "bHaptics for BioShock Infinite",
+      "game": "bioshock-infinite",
+      "author": "yuiver",
+      "description": "",
+      "homepage": "https://github.com/yuiver4/bhaptics-mod-releases/releases/tag/bioshock-infinite-v1.0.1",
+      "requires_schema": 3,
+      "play_mode": "flat",
+      "source": {
+        "type": "github_release",
+        "repo": "yuiver4/bhaptics-mod-releases",
+        "tag_prefix": "bioshock-infinite-v",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.1",
+          "tag": "bioshock-infinite-v1.0.1",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "BioShockInfinite-Haptics-1.0.1.zip",
+              "url": "https://github.com/yuiver4/bhaptics-mod-releases/releases/download/bioshock-infinite-v1.0.1/BioShockInfinite-Haptics-1.0.1.zip",
+              "sha256": "a19eaa8afb103d76711932bdcc6561a89b44e96ec01d71e496055659a46c480c",
+              "size": 2035097
+            }
+          },
+          "needs_vcredist": "x86"
+        }
+      },
+      "detect": {
+        "file": "Binaries/Win32/BioShockHaptics/BioShockHaptics.Settings.exe"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": ".",
+          "exclude": [
+            "Binaries/Win32/BioShockHaptics/haptics.ini"
+          ]
+        },
+        {
+          "action": "extract",
+          "to": ".",
+          "include": [
+            "Binaries/Win32/BioShockHaptics/haptics.ini"
+          ],
+          "keep_existing": true
+        }
+      ],
+      "actions": [
+        {
+          "label": "Settings",
+          "file": "Binaries/Win32/BioShockHaptics/BioShockHaptics.Settings.exe"
+        }
+      ],
+      "warning": "Comes with its hook as dinput8.dll. If another mod already uses a dinput8.dll there, it is replaced (the installer keeps a backup and restores it on uninstall)."
+    },
+    {
+      "id": "dark-souls-2-sotfs-bhaptics",
+      "name": "bHaptics for DARK SOULS II: Scholar of the First Sin",
+      "game": "dark-souls-2-sotfs",
+      "author": "yuiver",
+      "description": "",
+      "homepage": "https://github.com/yuiver4/bhaptics-mod-releases/releases/tag/dark-souls-2-sotfs-v0.19.0",
+      "requires_schema": 3,
+      "play_mode": "flat",
+      "source": {
+        "type": "github_release",
+        "repo": "yuiver4/bhaptics-mod-releases",
+        "tag_prefix": "dark-souls-2-sotfs-v",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "0.19.0",
+          "tag": "dark-souls-2-sotfs-v0.19.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "DS2S-bHaptics-0.19.0.zip",
+              "url": "https://github.com/yuiver4/bhaptics-mod-releases/releases/download/dark-souls-2-sotfs-v0.19.0/DS2S-bHaptics-0.19.0.zip",
+              "sha256": "aa72f3e3ac31b82aef0505bc65ae7ad07552a1f1e103974937f8fcd5af48a7a9",
+              "size": 2216533
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "Game/DS2SHaptics/bhaptics_library.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": ".",
+          "exclude": [
+            "Game/DS2SHaptics/haptics.ini"
+          ]
+        },
+        {
+          "action": "extract",
+          "to": ".",
+          "include": [
+            "Game/DS2SHaptics/haptics.ini"
+          ],
+          "keep_existing": true
+        }
+      ],
+      "warning": "Comes with its hook as Game\\dinput8.dll. If another mod already uses a Game\\dinput8.dll there, it is replaced (the installer keeps a backup and restores it on uninstall).",
+      "note": "Preview version (0.19)."
+    },
+    {
+      "id": "dark-souls-3-bhaptics",
+      "name": "bHaptics for DARK SOULS III",
+      "game": "dark-souls-3",
+      "author": "yuiver",
+      "description": "",
+      "homepage": "https://github.com/yuiver4/bhaptics-mod-releases/releases/tag/dark-souls-3-v0.3.5",
+      "requires_schema": 3,
+      "play_mode": "flat",
+      "source": {
+        "type": "github_release",
+        "repo": "yuiver4/bhaptics-mod-releases",
+        "tag_prefix": "dark-souls-3-v",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "0.3.5",
+          "tag": "dark-souls-3-v0.3.5",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "DS3Haptics-0.3.5.zip",
+              "url": "https://github.com/yuiver4/bhaptics-mod-releases/releases/download/dark-souls-3-v0.3.5/DS3Haptics-0.3.5.zip",
+              "sha256": "adf2670664a187a138ac0ceb330d8794110f5dfadfe476cd7c93af227e13b697",
+              "size": 2189940
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "Game/DS3Haptics/bhaptics_library.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": ".",
+          "exclude": [
+            "Game/DS3Haptics/haptics.ini"
+          ]
+        },
+        {
+          "action": "extract",
+          "to": ".",
+          "include": [
+            "Game/DS3Haptics/haptics.ini"
+          ],
+          "keep_existing": true
+        }
+      ],
+      "warning": "Comes with its hook as Game\\dinput8.dll. If another mod already uses a Game\\dinput8.dll there, it is replaced (the installer keeps a backup and restores it on uninstall).",
+      "note": "Preview version (0.3). Play in offline mode when using mods."
+    },
+    {
+      "id": "sekiro-bhaptics",
+      "name": "bHaptics for Sekiro: Shadows Die Twice",
+      "game": "sekiro",
+      "author": "yuiver",
+      "description": "",
+      "homepage": "https://github.com/yuiver4/bhaptics-mod-releases/releases/tag/sekiro-v1.6.0",
+      "requires_schema": 3,
+      "play_mode": "flat",
+      "source": {
+        "type": "github_release",
+        "repo": "yuiver4/bhaptics-mod-releases",
+        "tag_prefix": "sekiro-v",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.6.0",
+          "tag": "sekiro-v1.6.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "SekiroHaptics-1.6.0.zip",
+              "url": "https://github.com/yuiver4/bhaptics-mod-releases/releases/download/sekiro-v1.6.0/SekiroHaptics-1.6.0.zip",
+              "sha256": "8fa88dce3767ee7f349e3300a181097efa99f97871195fa494f3051461e11e20",
+              "size": 1630433
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "SekiroHaptics/SekiroHapticsSDK.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": ".",
+          "exclude": [
+            "SekiroHaptics/haptics.ini"
+          ]
+        },
+        {
+          "action": "extract",
+          "to": ".",
+          "include": [
+            "SekiroHaptics/haptics.ini"
+          ],
+          "keep_existing": true
+        }
+      ],
+      "warning": "Comes with its hook as dinput8.dll. If another mod already uses a dinput8.dll there, it is replaced (the installer keeps a backup and restores it on uninstall)."
+    },
+    {
+      "id": "dead-space-2023-bhaptics",
+      "name": "bHaptics for Dead Space (2023)",
+      "game": "dead-space-2023",
+      "author": "yuiver",
+      "description": "",
+      "homepage": "https://github.com/yuiver4/bhaptics-mod-releases/releases/tag/dead-space-2023-v1.0.0",
+      "requires_schema": 3,
+      "play_mode": "flat",
+      "source": {
+        "type": "github_release",
+        "repo": "yuiver4/bhaptics-mod-releases",
+        "tag_prefix": "dead-space-2023-v",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "dead-space-2023-v1.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "DeadSpaceHaptics-1.0.0.zip",
+              "url": "https://github.com/yuiver4/bhaptics-mod-releases/releases/download/dead-space-2023-v1.0.0/DeadSpaceHaptics-1.0.0.zip",
+              "sha256": "84e82540f4dccb4e163e2fc574b424c8497ee6f5b1c2d08ee61f93d0dbdfd98d",
+              "size": 2494237
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "scripts/DeadSpaceHaptics.asi"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": ".",
+          "exclude": [
+            "scripts/DeadSpaceHaptics/haptics.ini"
+          ]
+        },
+        {
+          "action": "extract",
+          "to": ".",
+          "include": [
+            "scripts/DeadSpaceHaptics/haptics.ini"
+          ],
+          "keep_existing": true
+        }
+      ],
+      "warning": "Comes with an ASI loader as dinput8.dll. If another mod already uses a dinput8.dll there, it is replaced (the installer keeps a backup and restores it on uninstall)."
+    },
+    {
+      "id": "dishonored-bhaptics",
+      "name": "bHaptics for Dishonored",
+      "game": "dishonored",
+      "author": "yuiver",
+      "description": "",
+      "homepage": "https://github.com/yuiver4/bhaptics-mod-releases/releases/tag/dishonored-v1.1.0",
+      "requires_schema": 3,
+      "play_mode": "flat",
+      "source": {
+        "type": "github_release",
+        "repo": "yuiver4/bhaptics-mod-releases",
+        "tag_prefix": "dishonored-v",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.1.0",
+          "tag": "dishonored-v1.1.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "Dishonored-bHaptics-1.1.0.zip",
+              "url": "https://github.com/yuiver4/bhaptics-mod-releases/releases/download/dishonored-v1.1.0/Dishonored-bHaptics-1.1.0.zip",
+              "sha256": "fc5e961ee8b6aacc8ef2c4e50068be70641b40f4892e6e030455f9396f7589a3",
+              "size": 1995164
+            }
+          },
+          "needs_vcredist": "x86"
+        }
+      },
+      "detect": {
+        "file": "Binaries/Win32/DishonoredHaptics/DishonoredHapticsSettings.exe"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": ".",
+          "exclude": [
+            "Binaries/Win32/DishonoredHaptics/haptics.ini"
+          ]
+        },
+        {
+          "action": "extract",
+          "to": ".",
+          "include": [
+            "Binaries/Win32/DishonoredHaptics/haptics.ini"
+          ],
+          "keep_existing": true
+        }
+      ],
+      "actions": [
+        {
+          "label": "Settings",
+          "file": "Binaries/Win32/DishonoredHaptics/DishonoredHapticsSettings.exe"
+        }
+      ],
+      "warning": "Comes with its hook as Binaries\\Win32\\dinput8.dll. If another mod already uses a Binaries\\Win32\\dinput8.dll there, it is replaced (the installer keeps a backup and restores it on uninstall)."
+    },
+    {
+      "id": "devil-may-cry-5-bhaptics",
+      "name": "bHaptics for Devil May Cry 5",
+      "game": "devil-may-cry-5",
+      "author": "yuiver",
+      "description": "",
+      "homepage": "https://github.com/yuiver4/bhaptics-mod-releases/releases/tag/dmc5-v0.5.0",
+      "requires_schema": 3,
+      "play_mode": "flat",
+      "source": {
+        "type": "github_release",
+        "repo": "yuiver4/bhaptics-mod-releases",
+        "tag_prefix": "dmc5-v",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "0.5.0",
+          "tag": "dmc5-v0.5.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "DMC5Haptics-0.5.0.zip",
+              "url": "https://github.com/yuiver4/bhaptics-mod-releases/releases/download/dmc5-v0.5.0/DMC5Haptics-0.5.0.zip",
+              "sha256": "86dd0561df13466c5dc4bf8d87da4fc819799007bd07727c20c3b8f34809cf4c",
+              "size": 15553112
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "reframework/plugins/DMC5Haptics.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": ".",
+          "exclude": [
+            "reframework/data/DMC5Haptics/haptics.ini"
+          ]
+        },
+        {
+          "action": "extract",
+          "to": ".",
+          "include": [
+            "reframework/data/DMC5Haptics/haptics.ini"
+          ],
+          "keep_existing": true
+        }
+      ],
+      "warning": "Comes with REFramework (dinput8.dll). If you already use REFramework, its DLL is replaced (the installer keeps a backup and restores it on uninstall).",
+      "note": "Preview version (0.5)."
+    },
+    {
+      "id": "enshrouded-bhaptics",
+      "name": "bHaptics for Enshrouded",
+      "game": "enshrouded",
+      "author": "yuiver",
+      "description": "",
+      "homepage": "https://github.com/yuiver4/bhaptics-mod-releases/releases/tag/enshrouded-v1.0.0",
+      "requires_schema": 3,
+      "play_mode": "flat",
+      "source": {
+        "type": "github_release",
+        "repo": "yuiver4/bhaptics-mod-releases",
+        "tag_prefix": "enshrouded-v",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "enshrouded-v1.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "EnshroudedHaptics-1.0.0.zip",
+              "url": "https://github.com/yuiver4/bhaptics-mod-releases/releases/download/enshrouded-v1.0.0/EnshroudedHaptics-1.0.0.zip",
+              "sha256": "9c6b535521234e64073ccfc9328595c027b6866a747242c628650521613b2cb7",
+              "size": 2272475
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "EnshroudedHaptics/EnshroudedHaptics.Settings.exe"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": ".",
+          "exclude": [
+            "EnshroudedHaptics/haptics.ini"
+          ]
+        },
+        {
+          "action": "extract",
+          "to": ".",
+          "include": [
+            "EnshroudedHaptics/haptics.ini"
+          ],
+          "keep_existing": true
+        }
+      ],
+      "actions": [
+        {
+          "label": "Settings",
+          "file": "EnshroudedHaptics/EnshroudedHaptics.Settings.exe"
+        }
+      ],
+      "warning": "Comes with its hook as dinput8.dll. If another mod already uses a dinput8.dll there, it is replaced (the installer keeps a backup and restores it on uninstall)."
+    },
+    {
+      "id": "the-last-of-us-part-1-bhaptics",
+      "name": "bHaptics for The Last of Us Part I",
+      "game": "the-last-of-us-part-1",
+      "author": "yuiver",
+      "description": "",
+      "homepage": "https://github.com/yuiver4/bhaptics-mod-releases/releases/tag/the-last-of-us-part-1-v1.0.0",
+      "requires_schema": 3,
+      "play_mode": "flat",
+      "source": {
+        "type": "github_release",
+        "repo": "yuiver4/bhaptics-mod-releases",
+        "tag_prefix": "the-last-of-us-part-1-v",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "the-last-of-us-part-1-v1.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "TLOUIHaptics-1.0.0.zip",
+              "url": "https://github.com/yuiver4/bhaptics-mod-releases/releases/download/the-last-of-us-part-1-v1.0.0/TLOUIHaptics-1.0.0.zip",
+              "sha256": "3772846e3f65806f9a32a1a2ed2e79738437118d89f690143281c85f8bb35a71",
+              "size": 2826157
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "scripts/TLOUIHaptics/TLOUIObserver.asi"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": ".",
+          "exclude": [
+            "scripts/TLOUIHaptics/haptics.ini"
+          ]
+        },
+        {
+          "action": "extract",
+          "to": ".",
+          "include": [
+            "scripts/TLOUIHaptics/haptics.ini"
+          ],
+          "keep_existing": true
+        }
+      ],
+      "warning": "Comes with an ASI loader as version.dll. If another mod already uses a version.dll there, it is replaced (the installer keeps a backup and restores it on uninstall)."
+    },
+    {
+      "id": "the-last-of-us-part-2-bhaptics",
+      "name": "bHaptics for The Last of Us Part II Remastered",
+      "game": "the-last-of-us-part-2",
+      "author": "yuiver",
+      "description": "",
+      "homepage": "https://github.com/yuiver4/bhaptics-mod-releases/releases/tag/the-last-of-us-part-2-v1.0.0",
+      "requires_schema": 3,
+      "play_mode": "flat",
+      "source": {
+        "type": "github_release",
+        "repo": "yuiver4/bhaptics-mod-releases",
+        "tag_prefix": "the-last-of-us-part-2-v",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "the-last-of-us-part-2-v1.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "TLOU2Haptics-1.0.0.zip",
+              "url": "https://github.com/yuiver4/bhaptics-mod-releases/releases/download/the-last-of-us-part-2-v1.0.0/TLOU2Haptics-1.0.0.zip",
+              "sha256": "a7cb8e9e4fb3768a7aa0d46481d3dcc1003997eab4578edba0ec919bbe38675e",
+              "size": 2678027
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "TLOU2Haptics.asi"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": ".",
+          "exclude": [
+            "TLOU2Haptics/haptics.ini"
+          ]
+        },
+        {
+          "action": "extract",
+          "to": ".",
+          "include": [
+            "TLOU2Haptics/haptics.ini"
+          ],
+          "keep_existing": true
+        }
+      ],
+      "actions": [
+        {
+          "label": "Settings",
+          "file": "TLOU2Haptics/TLOU2HapticsSettings.exe"
+        }
+      ],
+      "warning": "Comes with an ASI loader as winmm.dll. If another mod already uses a winmm.dll there, it is replaced (the installer keeps a backup and restores it on uninstall)."
+    },
+    {
+      "id": "the-witcher-3-bhaptics",
+      "name": "bHaptics for The Witcher 3: Wild Hunt",
+      "game": "the-witcher-3",
+      "author": "yuiver",
+      "description": "",
+      "homepage": "https://github.com/yuiver4/bhaptics-mod-releases/releases/tag/witcher-3-v5.01.2",
+      "requires_schema": 3,
+      "play_mode": "flat",
+      "source": {
+        "type": "github_release",
+        "repo": "yuiver4/bhaptics-mod-releases",
+        "tag_prefix": "witcher-3-v",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "5.01.2",
+          "tag": "witcher-3-v5.01.2",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "Witcher3Haptics-v5.01.2.zip",
+              "url": "https://github.com/yuiver4/bhaptics-mod-releases/releases/download/witcher-3-v5.01.2/Witcher3Haptics-v5.01.2.zip",
+              "sha256": "2189ea7be07e97246135fd6df35f698026aac51c95642535a0f85b4dc2f70e63",
+              "size": 2650439
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "bin/x64_dx12/Witcher3Haptics.asi"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": ".",
+          "exclude": [
+            "bin/x64_dx12/Witcher3Haptics/haptics.local.ini"
+          ]
+        },
+        {
+          "action": "extract",
+          "to": ".",
+          "include": [
+            "bin/x64_dx12/Witcher3Haptics/haptics.local.ini"
+          ],
+          "keep_existing": true
+        }
+      ],
+      "actions": [
+        {
+          "label": "Settings",
+          "file": "bin/x64_dx12/Witcher3Haptics.Settings.exe"
+        }
+      ],
+      "note": "For game version 5.01 (next-gen) with DirectX 12 - choose the DirectX 12 version when starting the game.",
+      "warning": "Comes with an ASI loader as bin\\x64_dx12\\dinput8.dll. If another mod already uses a bin\\x64_dx12\\dinput8.dll there, it is replaced (the installer keeps a backup and restores it on uninstall)."
+    },
+    {
+      "id": "lies-of-p-bhaptics",
+      "name": "bHaptics for Lies of P",
+      "game": "lies-of-p",
+      "author": "yuiver",
+      "description": "",
+      "homepage": "https://github.com/yuiver4/bhaptics-mod-releases/releases/tag/lies-of-p-v1.0.1",
+      "requires_schema": 3,
+      "play_mode": "flat",
+      "source": {
+        "type": "github_release",
+        "repo": "yuiver4/bhaptics-mod-releases",
+        "tag_prefix": "lies-of-p-v",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.1",
+          "tag": "lies-of-p-v1.0.1",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "LiesOfP-Haptics-1.0.1.zip",
+              "url": "https://github.com/yuiver4/bhaptics-mod-releases/releases/download/lies-of-p-v1.0.1/LiesOfP-Haptics-1.0.1.zip",
+              "sha256": "b5a2fedcb869bc87d9f0593173b332337aed0a9041710c4ad2624516a35ab700",
+              "size": 10383762
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "LiesofP/Binaries/Win64/ue4ss/Mods/LiesOfPHaptics/dlls/LiesOfPHaptics.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": ".",
+          "exclude": [
+            "LiesofP/Binaries/Win64/ue4ss/Mods/mods.txt",
+            "LiesofP/Binaries/Win64/ue4ss/Mods/mods.json",
+            "LiesofP/Binaries/Win64/ue4ss/Mods/LiesOfPHaptics/haptics.ini",
+            "*.log"
+          ]
+        },
+        {
+          "action": "extract",
+          "to": ".",
+          "include": [
+            "LiesofP/Binaries/Win64/ue4ss/Mods/mods.txt",
+            "LiesofP/Binaries/Win64/ue4ss/Mods/mods.json",
+            "LiesofP/Binaries/Win64/ue4ss/Mods/LiesOfPHaptics/haptics.ini",
+            "*.log"
+          ],
+          "keep_existing": true
+        },
+        {
+          "action": "ensure_line",
+          "file": "LiesofP/Binaries/Win64/ue4ss/Mods/mods.txt",
+          "line": "LiesOfPHaptics : 1",
+          "match": "^\\s*LiesOfPHaptics\\s*:",
+          "insert_before": "^\\s*;.*[Bb]uilt-in keybinds|^\\s*Keybinds\\s*:"
+        }
+      ],
+      "warning": "Comes with its own UE4SS (dwmapi.dll + ue4ss folder in LiesofP\\Binaries\\Win64). If you already use UE4SS with other mods, its DLL and settings are replaced (the installer keeps a backup and restores it on uninstall); your mods.txt is kept."
+    },
+    {
+      "id": "satisfactory-bhaptics",
+      "name": "bHaptics for Satisfactory",
+      "game": "satisfactory",
+      "author": "yuiver",
+      "description": "",
+      "homepage": "https://github.com/yuiver4/bhaptics-mod-releases/releases/tag/satisfactory-v1.0.1",
+      "requires_schema": 3,
+      "play_mode": "flat",
+      "source": {
+        "type": "github_release",
+        "repo": "yuiver4/bhaptics-mod-releases",
+        "tag_prefix": "satisfactory-v",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.1",
+          "tag": "satisfactory-v1.0.1",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "SatisfactoryHaptics-1.0.1.zip",
+              "url": "https://github.com/yuiver4/bhaptics-mod-releases/releases/download/satisfactory-v1.0.1/SatisfactoryHaptics-1.0.1.zip",
+              "sha256": "d3ce178eabf489e98cccf592a37608d0474511a067bb38150229f77eed87f320",
+              "size": 10223586
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "Engine/Binaries/Win64/ue4ss/Mods/SatisfactoryHapticsCpp/dlls/main.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": ".",
+          "exclude": [
+            "Engine/Binaries/Win64/ue4ss/Mods/mods.txt",
+            "Engine/Binaries/Win64/ue4ss/Mods/mods.json",
+            "Engine/Binaries/Win64/ue4ss/Mods/SatisfactoryHapticsCpp/dlls/haptics.ini",
+            "*.log"
+          ]
+        },
+        {
+          "action": "extract",
+          "to": ".",
+          "include": [
+            "Engine/Binaries/Win64/ue4ss/Mods/mods.txt",
+            "Engine/Binaries/Win64/ue4ss/Mods/mods.json",
+            "Engine/Binaries/Win64/ue4ss/Mods/SatisfactoryHapticsCpp/dlls/haptics.ini",
+            "*.log"
+          ],
+          "keep_existing": true
+        },
+        {
+          "action": "ensure_line",
+          "file": "Engine/Binaries/Win64/ue4ss/Mods/mods.txt",
+          "line": "SatisfactoryHapticsCpp : 1",
+          "match": "^\\s*SatisfactoryHapticsCpp\\s*:",
+          "insert_before": "^\\s*;.*[Bb]uilt-in keybinds|^\\s*Keybinds\\s*:"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Engine/Binaries/Win64/ue4ss/Mods/mods.txt",
+          "line": "SatisfactoryHapticsLua : 1",
+          "match": "^\\s*SatisfactoryHapticsLua\\s*:",
+          "insert_before": "^\\s*;.*[Bb]uilt-in keybinds|^\\s*Keybinds\\s*:"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Settings",
+          "file": "Engine/Binaries/Win64/ue4ss/Mods/SatisfactoryHapticsCpp/dlls/SatisfactoryHaptics.Settings.exe"
+        }
+      ],
+      "warning": "Comes with its own UE4SS (dwmapi.dll + ue4ss folder in Engine\\Binaries\\Win64). If you already use UE4SS with other mods, its DLL and settings are replaced (the installer keeps a backup and restores it on uninstall); your mods.txt is kept."
+    },
+    {
+      "id": "meccha-chameleon-bhaptics",
+      "name": "bHaptics for MECCHA CHAMELEON",
+      "game": "meccha-chameleon",
+      "author": "yuiver",
+      "description": "",
+      "homepage": "https://github.com/yuiver4/bhaptics-mod-releases/releases/tag/meccha-chameleon-v1.0.4",
+      "requires_schema": 3,
+      "play_mode": "flat",
+      "source": {
+        "type": "github_release",
+        "repo": "yuiver4/bhaptics-mod-releases",
+        "tag_prefix": "meccha-chameleon-v",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.4",
+          "tag": "meccha-chameleon-v1.0.4",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "MECCHA_CHAMELEON_bHaptics_v1.0.4.zip",
+              "url": "https://github.com/yuiver4/bhaptics-mod-releases/releases/download/meccha-chameleon-v1.0.4/MECCHA_CHAMELEON_bHaptics_v1.0.4.zip",
+              "sha256": "5b8d2756c346fa5c5b359ad79b2a17176154c67c53b0eb670845a4f02a09dd05",
+              "size": 8670786
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "Chameleon/Binaries/Win64/ue4ss/Mods/meccha_bhaptics/bridge/meccha_bhaptics_module.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "Chameleon/Binaries/Win64",
+          "exclude": [
+            "ue4ss/Mods/mods.txt",
+            "ue4ss/Mods/mods.json",
+            "*.log"
+          ]
+        },
+        {
+          "action": "extract",
+          "to": "Chameleon/Binaries/Win64",
+          "include": [
+            "ue4ss/Mods/mods.txt",
+            "ue4ss/Mods/mods.json",
+            "*.log"
+          ],
+          "keep_existing": true
+        },
+        {
+          "action": "ensure_line",
+          "file": "Chameleon/Binaries/Win64/ue4ss/Mods/mods.txt",
+          "line": "meccha_bhaptics : 1",
+          "match": "^\\s*meccha_bhaptics\\s*:",
+          "insert_before": "^\\s*;.*[Bb]uilt-in keybinds|^\\s*Keybinds\\s*:"
+        }
+      ],
+      "warning": "Comes with its own UE4SS (dwmapi.dll + ue4ss folder in Chameleon\\Binaries\\Win64). If you already use UE4SS with other mods, its DLL and settings are replaced (the installer keeps a backup and restores it on uninstall); your mods.txt is kept."
+    },
+    {
+      "id": "clair-obscur-expedition-33-bhaptics",
+      "name": "bHaptics for Clair Obscur: Expedition 33",
+      "game": "clair-obscur-expedition-33",
+      "author": "yuiver",
+      "description": "",
+      "homepage": "https://github.com/yuiver4/bhaptics-mod-releases/releases/tag/expedition-33-v0.1.0",
+      "requires_schema": 3,
+      "play_mode": "flat",
+      "source": {
+        "type": "github_release",
+        "repo": "yuiver4/bhaptics-mod-releases",
+        "tag_prefix": "expedition-33-v",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "0.1.0",
+          "tag": "expedition-33-v0.1.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "bHaptics_Expedition33_v0.1.0.zip",
+              "url": "https://github.com/yuiver4/bhaptics-mod-releases/releases/download/expedition-33-v0.1.0/bHaptics_Expedition33_v0.1.0.zip",
+              "sha256": "0efea47272928a2ee1823e9bab06985e8a97087b92f64f3ba5f00a7278d074dc",
+              "size": 8687929
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "Sandfall/Binaries/Win64/ue4ss/Mods/BHapticsE33/bridge/bhaptics_e33_module.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "Sandfall/Binaries/Win64",
+          "exclude": [
+            "ue4ss/Mods/mods.txt",
+            "ue4ss/Mods/mods.json",
+            "*.log"
+          ],
+          "strip_root": true
+        },
+        {
+          "action": "extract",
+          "to": "Sandfall/Binaries/Win64",
+          "include": [
+            "ue4ss/Mods/mods.txt",
+            "ue4ss/Mods/mods.json",
+            "*.log"
+          ],
+          "keep_existing": true,
+          "strip_root": true
+        },
+        {
+          "action": "ensure_line",
+          "file": "Sandfall/Binaries/Win64/ue4ss/Mods/mods.txt",
+          "line": "BHapticsE33 : 1",
+          "match": "^\\s*BHapticsE33\\s*:",
+          "insert_before": "^\\s*;.*[Bb]uilt-in keybinds|^\\s*Keybinds\\s*:"
+        }
+      ],
+      "warning": "Comes with its own UE4SS (dwmapi.dll + ue4ss folder in Sandfall\\Binaries\\Win64). If you already use UE4SS with other mods, its DLL and settings are replaced (the installer keeps a backup and restores it on uninstall); your mods.txt is kept.",
+      "note": "Preview version (0.1)."
+    },
+    {
+      "id": "hades-2-bhaptics",
+      "name": "bHaptics for Hades II",
+      "game": "hades-2",
+      "author": "yuiver",
+      "description": "",
+      "homepage": "https://github.com/yuiver4/bhaptics-mod-releases/releases/tag/hades-2-v0.1.4",
+      "requires_schema": 3,
+      "play_mode": "flat",
+      "source": {
+        "type": "github_release",
+        "repo": "yuiver4/bhaptics-mod-releases",
+        "tag_prefix": "hades-2-v",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "0.1.4",
+          "tag": "hades-2-v0.1.4",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "HadesIIHaptics-0.1.4.zip",
+              "url": "https://github.com/yuiver4/bhaptics-mod-releases/releases/download/hades-2-v0.1.4/HadesIIHaptics-0.1.4.zip",
+              "sha256": "d792c4a364252a5f31d048e601ba16a93019cb9f638fcf61316a28da8db59827",
+              "size": 5443828
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "Ship/ReturnOfModding/plugins/Local-HadesIIHapticsCandidate/main.lua"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "."
+        }
+      ],
+      "warning": "Comes with the Hell2Modding loader (Ship\\d3d12.dll). If you already use Hell2Modding / ReturnOfModding, its DLL is replaced (the installer keeps a backup and restores it on uninstall).",
+      "note": "Preview version (0.1). Press F8 in game for the haptics settings."
+    },
+    {
+      "id": "project-zomboid-bhaptics",
+      "name": "bHaptics for Project Zomboid",
+      "game": "project-zomboid",
+      "author": "yuiver",
+      "description": "",
+      "homepage": "https://github.com/yuiver4/bhaptics-mod-releases/releases/tag/project-zomboid-v1.1.0",
+      "requires_schema": 3,
+      "play_mode": "flat",
+      "source": {
+        "type": "github_release",
+        "repo": "yuiver4/bhaptics-mod-releases",
+        "tag_prefix": "project-zomboid-v",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.1.0",
+          "tag": "project-zomboid-v1.1.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "ProjectZomboid-bHaptics-1.1.0.zip",
+              "url": "https://github.com/yuiver4/bhaptics-mod-releases/releases/download/project-zomboid-v1.1.0/ProjectZomboid-bHaptics-1.1.0.zip",
+              "sha256": "80f73a31a5f7ff65ab5f9d0ab9f3cf3be68cc3b4cd1d1ba88609df236f156e79",
+              "size": 2938519
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "PZHapticsLoader.jar"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": ".",
+          "exclude": [
+            "mods/PZHaptics/common/PZHapticsRuntime/haptics.ini"
+          ]
+        },
+        {
+          "action": "extract",
+          "to": ".",
+          "include": [
+            "mods/PZHaptics/common/PZHapticsRuntime/haptics.ini"
+          ],
+          "keep_existing": true
+        }
+      ],
+      "note": "After installing, enable \"Project Zomboid bHaptics\" under Mods in the game's main menu. Press F8 in game for the settings. Build 41 and 42, client only.",
+      "warning": "Comes with its loader as version.dll. If another mod already uses a version.dll there, it is replaced (the installer keeps a backup and restores it on uninstall)."
+    },
+    {
+      "id": "peak-bhaptics",
+      "name": "bHaptics for PEAK",
+      "game": "peak",
+      "author": "yuiver",
+      "description": "",
+      "homepage": "https://github.com/yuiver4/bhaptics-mod-releases/releases/tag/peak-v1.0.1",
+      "requires_schema": 3,
+      "play_mode": "flat",
+      "source": {
+        "type": "github_release",
+        "repo": "yuiver4/bhaptics-mod-releases",
+        "tag_prefix": "peak-v",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.1",
+          "tag": "peak-v1.0.1",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "PEAKHaptics-1.0.1.zip",
+              "url": "https://github.com/yuiver4/bhaptics-mod-releases/releases/download/peak-v1.0.1/PEAKHaptics-1.0.1.zip",
+              "sha256": "3cac0e29861d6bb77d7f09ca63a8436073a6edd2bf42472effa2656a54a9445b",
+              "size": 2047021
+            }
+          },
+          "needs_vcredist": "x64",
+          "dll_version": "1.0.1"
+        }
+      },
+      "requires": [
+        {
+          "loader": "bepinex5",
+          "version": ">=5.4"
+        }
+      ],
+      "detect": {
+        "dll": "BepInEx/plugins/PEAKHaptics/PEAKHaptics.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": ".",
+          "include": [
+            "BepInEx/plugins/PEAKHaptics/*"
+          ]
+        }
+      ],
+      "note": "Installs only the mod - BepInEx 5 comes from the installer."
+    },
+    {
+      "id": "mimesis-bhaptics",
+      "name": "bHaptics for MIMESIS",
+      "game": "mimesis",
+      "author": "yuiver",
+      "description": "",
+      "homepage": "https://github.com/yuiver4/bhaptics-mod-releases/releases/tag/mimesis-v1.0.0",
+      "requires_schema": 3,
+      "play_mode": "flat",
+      "source": {
+        "type": "github_release",
+        "repo": "yuiver4/bhaptics-mod-releases",
+        "tag_prefix": "mimesis-v",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "mimesis-v1.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "MimesisHaptics-1.0.0-BepInEx.zip",
+              "url": "https://github.com/yuiver4/bhaptics-mod-releases/releases/download/mimesis-v1.0.0/MimesisHaptics-1.0.0-BepInEx.zip",
+              "sha256": "9884376ad822f18f5ebb83cc31c9f5650ece4dffdbb2690bc2befc145c557866",
+              "size": 2733417
+            }
+          },
+          "needs_vcredist": "x64",
+          "dll_version": "1.0.0"
+        }
+      },
+      "requires": [
+        {
+          "loader": "bepinex5",
+          "version": ">=5.4"
+        }
+      ],
+      "detect": {
+        "dll": "BepInEx/plugins/MimesisHaptics/MimesisHaptics.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": ".",
+          "include": [
+            "BepInEx/plugins/MimesisHaptics/*"
+          ]
+        },
+        {
+          "action": "extract",
+          "to": ".",
+          "include": [
+            "BepInEx/config/MimesisHaptics/*"
+          ],
+          "keep_existing": true
+        }
+      ],
+      "note": "Installs only the mod - BepInEx 5 comes from the installer."
+    },
+    {
+      "id": "how-to-fish-bhaptics",
+      "name": "bHaptics for How to Fish",
+      "game": "how-to-fish",
+      "author": "yuiver",
+      "description": "",
+      "homepage": "https://github.com/yuiver4/bhaptics-mod-releases/releases/tag/how-to-fish-v1.0.0",
+      "requires_schema": 3,
+      "play_mode": "flat",
+      "source": {
+        "type": "github_release",
+        "repo": "yuiver4/bhaptics-mod-releases",
+        "tag_prefix": "how-to-fish-v",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "how-to-fish-v1.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "HowToFishHaptics-1.0.0.zip",
+              "url": "https://github.com/yuiver4/bhaptics-mod-releases/releases/download/how-to-fish-v1.0.0/HowToFishHaptics-1.0.0.zip",
+              "sha256": "b4f9a9f55882044284f3453b24502b7333d3585aabc7af6b878975df0d38a045",
+              "size": 2630685
+            }
+          },
+          "needs_vcredist": "x64",
+          "dll_version": "1.0.0"
+        }
+      },
+      "requires": [
+        {
+          "loader": "bepinex5",
+          "version": ">=5.4"
+        }
+      ],
+      "detect": {
+        "dll": "BepInEx/plugins/HowToFishHaptics/HowToFishHaptics.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": ".",
+          "strip_root": true,
+          "include": [
+            "BepInEx/plugins/HowToFishHaptics/*"
+          ],
+          "exclude": [
+            "BepInEx/plugins/HowToFishHaptics/haptics.ini"
+          ]
+        },
+        {
+          "action": "extract",
+          "to": ".",
+          "strip_root": true,
+          "include": [
+            "BepInEx/plugins/HowToFishHaptics/haptics.ini"
+          ],
+          "keep_existing": true
+        }
+      ],
+      "note": "Installs only the mod - BepInEx 5 comes from the installer."
+    },
+    {
+      "id": "the-forest-bhaptics-flat",
+      "name": "bHaptics for The Forest (flatscreen)",
+      "game": "the-forest",
+      "author": "yuiver",
+      "description": "",
+      "homepage": "https://github.com/yuiver4/bhaptics-mod-releases/releases/tag/the-forest-v1.0.0",
+      "requires_schema": 3,
+      "play_mode": "flat",
+      "source": {
+        "type": "github_release",
+        "repo": "yuiver4/bhaptics-mod-releases",
+        "tag_prefix": "the-forest-v",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "the-forest-v1.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "Bhaptics_TheForest_Mod.zip",
+              "url": "https://github.com/yuiver4/bhaptics-mod-releases/releases/download/the-forest-v1.0.0/Bhaptics_TheForest_Mod.zip",
+              "sha256": "5b3c37acd4f0a17733219984d690c013c4abc0e0485fb93f7b1c99878f6213f6",
+              "size": 2024451
+            }
+          },
+          "needs_vcredist": "x64",
+          "dll_version": "1.0.3"
+        }
+      },
+      "requires": [
+        {
+          "loader": "bepinex5",
+          "version": ">=5.4"
+        }
+      ],
+      "detect": {
+        "dll": "BepInEx/plugins/BhapticsForest.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": ".",
+          "include": [
+            "BepInEx/plugins/BhapticsForest.dll",
+            "bhaptics_library.dll"
+          ]
+        }
+      ],
+      "conflicts": [
+        "the-forest-bhaptics"
+      ],
+      "note": "For playing The Forest on a monitor. For VR, use floh-bhaptics' mod instead. Installs only the mod - BepInEx 5 comes from the installer."
+    },
+    {
+      "id": "muse-dash-bhaptics",
+      "name": "bHaptics for Muse Dash",
+      "game": "muse-dash",
+      "author": "yuiver",
+      "description": "",
+      "homepage": "https://github.com/yuiver4/bhaptics-mod-releases/releases/tag/muse-dash-v1.0.0",
+      "requires_schema": 3,
+      "play_mode": "flat",
+      "source": {
+        "type": "github_release",
+        "repo": "yuiver4/bhaptics-mod-releases",
+        "tag_prefix": "muse-dash-v",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "muse-dash-v1.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "MuseDash_bHaptics_Mod_v1.0.0.zip",
+              "url": "https://github.com/yuiver4/bhaptics-mod-releases/releases/download/muse-dash-v1.0.0/MuseDash_bHaptics_Mod_v1.0.0.zip",
+              "sha256": "592c2dbd010c6c4ca2e5b52997ae6eb1af44bc4a98705667e819144e555e9cf8",
+              "size": 35514937
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "BepInEx/plugins/BhapticsMuseDash.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "."
+        }
+      ],
+      "warning": "Comes with its own BepInEx 6 (IL2CPP) and .NET runtime. If you already use a mod loader in Muse Dash (e.g. MelonLoader), check that they work together."
     }
   ],
-  "generated": "2026-12-04T13:25:07Z"
+  "generated": "2026-12-07T19:06:29Z"
 }
