@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1796670389,
+  "serial": 1796674410,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -6869,5 +6869,12 @@
       "warning": "Comes with its own BepInEx 6 (IL2CPP) and .NET runtime. If you already use a mod loader in Muse Dash (e.g. MelonLoader), check that they work together."
     }
   ],
-  "generated": "2026-12-07T19:06:29Z"
+  "generated": "2026-12-07T20:13:30Z",
+  "installer": {
+    "version": "0.6.0",
+    "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v0.6.0/bHapticsModInstaller.exe",
+    "sha256": "ae36872eca4fe1b7004cd8c9e156413a854f1dbd4b5c57cb3c1f21b16fafb703",
+    "size": 72290470,
+    "notes": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/tag/v0.6.0"
+  }
 }
