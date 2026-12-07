@@ -13,7 +13,7 @@ import flet as ft
 
 from . import __version__
 from .core import games as games_mod
-from .core import icons, installer, manifests, paths, prereqs
+from .core import icons, installer, manifests, paths, prereqs, selfupdate
 from .core.games import DetectedGame
 from .core.installer import ModStatus
 from .core.manifests import Index, ModDef
@@ -117,6 +117,8 @@ class InstallerApp:
         self.list_view = ft.ListView(expand=True, spacing=14, padding=ft.Padding.only(bottom=12))
         self.progress = ft.ProgressBar(value=0, color=ACCENT, bar_height=6, border_radius=3)
         self.progress_text = ft.Text("", size=12, color=MUTED)
+        self.update_banner = ft.Container(visible=False)
+        self.update_dismissed = False
         self.progress_box = ft.Container(
             content=ft.Column([self.progress_text, self.progress], spacing=6),
             padding=ft.Padding.symmetric(horizontal=4, vertical=8), visible=False,
@@ -163,7 +165,8 @@ class InstallerApp:
         self.count_text = ft.Text("", size=12, color=MUTED)
         search_row = ft.Row([self.search, self.clear_btn, self.count_text],
                             vertical_alignment=ft.CrossAxisAlignment.CENTER, spacing=8)
-        p.add(ft.Column([header, ft.Divider(height=20), search_row, self.list_view, self.progress_box],
+        p.add(ft.Column([header, ft.Divider(height=20), self.update_banner, search_row, self.list_view,
+                         self.progress_box],
                         expand=True, spacing=12))
 
     # ---------------------------------------------------------------- data
@@ -202,6 +205,60 @@ class InstallerApp:
             self.toast(f"{self.index.problem} The downloaded mod list was ignored.", error=True)
         self.render()
 
+    # ---------------------------------------------------------------- self-update
+    def show_update_banner(self) -> None:
+        info = selfupdate.available(self.index) if self.index else None
+        if not info or self.update_dismissed:
+            self.update_banner.visible = False
+            return
+        version = str(info["version"])
+        notes = info.get("notes") or "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases"
+        if selfupdate.can_replace_self():
+            main_btn = ft.FilledButton(content="Update now", icon=ft.Icons.SYSTEM_UPDATE_ALT,
+                                       disabled=self.busy, on_click=lambda _: self.page.run_task(self.do_self_update, info))
+        else:  # running from source, or the exe's folder is not writable
+            main_btn = ft.FilledButton(content="Download", icon=ft.Icons.OPEN_IN_NEW,
+                                       on_click=lambda _: open_path(notes))
+
+        def dismiss(_):
+            self.update_dismissed = True
+            self.update_banner.visible = False
+            self.update_banner.update()
+
+        self.update_banner.content = ft.Row([
+            ft.Icon(ft.Icons.NEW_RELEASES_OUTLINED, color=ACCENT),
+            ft.Text(f"Version {version} of the installer is available (you have {__version__}).", expand=True),
+            ft.TextButton(content="Release notes", on_click=lambda _: open_path(notes)),
+            main_btn,
+            ft.IconButton(ft.Icons.CLOSE, tooltip="Not now", on_click=dismiss),
+        ], vertical_alignment=ft.CrossAxisAlignment.CENTER, spacing=8)
+        self.update_banner.bgcolor = ft.Colors.with_opacity(0.10, ACCENT)
+        self.update_banner.border_radius = ft.BorderRadius.all(10)
+        self.update_banner.padding = ft.Padding.symmetric(horizontal=12, vertical=6)
+        self.update_banner.visible = True
+
+    async def do_self_update(self, info: dict) -> None:
+        if self.busy:
+            return
+        self._set_busy(True)
+        try:
+            await self._set_progress(0, f"Downloading installer {info['version']}…")
+            exe = await asyncio.to_thread(
+                selfupdate.apply, info, lambda f: self._progress_cb(f, f"Downloading installer {info['version']}…"))
+            await self._set_progress(1, "Restarting…")
+            selfupdate.restart(exe)
+        except Exception as ex:  # noqa: BLE001 - the old exe is still in place, just report it
+            log.exception("Self-update failed")
+            self._set_busy(False)
+            self.toast(f"The update failed: {ex} You can download it from the release page instead.", error=True)
+            return
+        await asyncio.sleep(0.5)
+        try:
+            await self.page.window.close()
+        except Exception:  # noqa: BLE001
+            pass
+        os._exit(0)
+
     # ---------------------------------------------------------------- rendering
     @staticmethod
     def _matches(query: str, *texts: str) -> bool:
@@ -223,6 +280,7 @@ class InstallerApp:
         return self._matches(query, *texts)
 
     def render(self) -> None:
+        self.show_update_banner()  # keeps "Update now" disabled while something else runs
         query = self.search.value or ""
         shown = [e for e in self.entries if self._entry_matches(e, query)]
         self.clear_btn.visible = bool(query)
@@ -599,6 +657,7 @@ class InstallerApp:
 async def main(page: ft.Page) -> None:
     paths.setup_logging()
     log.info("bHaptics Mod Installer %s started", __version__)
+    await asyncio.to_thread(selfupdate.cleanup_old)
     app = InstallerApp(page)
     app.build()
     await app.refresh()

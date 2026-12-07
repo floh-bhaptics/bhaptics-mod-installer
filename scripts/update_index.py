@@ -301,17 +301,64 @@ def pin(entry_name: str, src: dict, dll_names: list[str], force: bool) -> bool:
     return True
 
 
+INSTALLER_REPO = "floh-bhaptics/bhaptics-mod-installer"
+INSTALLER_ASSET = "bHapticsModInstaller.exe"
+
+
+def announce_installer(idx: dict, version: str, exe: Path) -> bool:
+    """Write idx["installer"] for the self-update. The exe must be the one uploaded to the release."""
+    import re
+    if not version:
+        version = re.search(r'"(.+)"', (ROOT / "bhaptics_installer" / "__init__.py").read_text()).group(1)
+    version = version.lstrip("vV")
+    if not exe.exists():
+        sys.exit(f"{exe} not found - run build.ps1 first (or pass --exe)")
+    sha = hashlib.sha256(exe.read_bytes()).hexdigest()
+    tag = f"v{version}"
+    url = f"https://github.com/{INSTALLER_REPO}/releases/download/{tag}/{INSTALLER_ASSET}"
+    info = {"version": version, "url": url, "sha256": sha, "size": exe.stat().st_size,
+            "notes": f"https://github.com/{INSTALLER_REPO}/releases/tag/{tag}"}
+    # the uploaded file must be exactly this exe, or every self-update would fail the hash check
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            remote = download(url, Path(td) / INSTALLER_ASSET)
+        if remote != sha:
+            sys.exit(f"The {INSTALLER_ASSET} in release {tag} is not {exe} (hash differs) - "
+                     f"upload the exe you just built, then run this again.")
+        print(f"  installer: release {tag} has the same exe as {exe}")
+    except requests.HTTPError as ex:
+        print(f"  ! installer: {url} is not downloadable yet ({ex.response.status_code}). Publish the "
+              f"release before you push the signed index, or installers will fail to update.")
+    if idx.get("installer") == info:
+        print(f"  installer: already announced as {version}")
+        return False
+    old = (idx.get("installer") or {}).get("version", "-")
+    idx["installer"] = info
+    print(f"  installer: {old} -> {version} ({sha[:12]}…)")
+    return True
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", nargs="*", help="mod ids to update")
     ap.add_argument("--loaders", action="store_true", help="also update loaders")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--installer", nargs="?", const="", metavar="VERSION",
+                    help="announce a new installer release (default version: bhaptics_installer/__init__.py) "
+                         "- installers from 0.6.0 on offer to update themselves. Mods are only re-pinned "
+                         "together with --only.")
+    ap.add_argument("--exe", default=str(ROOT / "dist" / "bHapticsModInstaller.exe"),
+                    help="the built exe for --installer (default: dist/bHapticsModInstaller.exe)")
     args = ap.parse_args()
 
     idx = json.loads(INDEX.read_text(encoding="utf-8"))
     changed = False
     errors = 0
+    if args.installer is not None:
+        changed |= announce_installer(idx, args.installer, Path(args.exe))
     for m in idx["mods"]:
+        if args.installer is not None and not args.only:
+            break
         if args.only and m["id"] not in args.only:
             continue
         det = m.get("detect", {}).get("dll", [])

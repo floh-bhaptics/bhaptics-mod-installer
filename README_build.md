@@ -48,6 +48,24 @@ scripts/sign_index.py       Ed25519 key generation, signing and verification of 
 
 Loaders are only moved to new versions on purpose: `python scripts/update_index.py --loaders`.
 
+## Publishing an installer release (workflow)
+
+1. Bump `__version__` in `bhaptics_installer/__init__.py`, commit.
+2. `.\build.ps1` → `dist\bHapticsModInstaller.exe` (+ `.sha256`).
+3. On GitHub, create release `v<version>` as a **draft** and attach exactly that
+   `bHapticsModInstaller.exe` (the asset name must stay `bHapticsModInstaller.exe`). Publish it.
+4. `python scripts/update_index.py --installer` – reads the version from `__init__.py`, hashes the exe in
+   `dist\`, checks that the release on GitHub has the very same file, and writes the `installer` block:
+   `{"version", "url", "sha256", "size", "notes"}`. (Mods are not touched unless you add `--only`.)
+5. `python scripts/sign_index.py sign`, commit and push `index.json` + `.sig`.
+
+Installers from 0.6.0 on read that block from the **signed** list and show a banner with "Update now".
+The update downloads the exe next to the running one (`.new`), checks the SHA-256, renames the running
+exe to `.old` (Windows allows renaming a running exe, not overwriting it), puts the new one in its place,
+starts it and closes. The new exe deletes the `.old` on its next start. If anything fails, the running exe
+stays where it was. When the exe's folder is not writable (e.g. Program Files) or the app runs from source,
+the banner offers "Download" (release page) instead. Older installers ignore the block.
+
 ## Signing setup (once)
 
 1. `python scripts/sign_index.py keygen` – creates an encrypted private key in

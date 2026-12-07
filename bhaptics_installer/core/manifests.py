@@ -109,6 +109,7 @@ class Index:
     signed: bool = False        # verified against INDEX_PUBLIC_KEYS (bundled counts as trusted)
     problem: str | None = None  # e.g. a rejected remote index, shown in the UI
     serial: int = 0
+    installer: dict | None = None  # newest installer release: {"version", "url", "sha256", "size", "notes"}
 
     def mods_for(self, game_id: str) -> list[ModDef]:
         return [m for m in self.mods if m.game == game_id]
@@ -118,7 +119,8 @@ def _parse(data: dict, origin: str, signed: bool = False, problem: str | None = 
     games = {g["id"]: GameDef.from_dict(g) for g in data.get("games", [])}
     mods = [ModDef.from_dict(m) for m in data.get("mods", []) if m.get("game") in games]
     return Index(games=games, mods=mods, origin=origin, loaders=data.get("loaders", {}),
-                 signed=signed, problem=problem, serial=_serial(data))
+                 signed=signed, problem=problem, serial=_serial(data),
+                 installer=data.get("installer") if isinstance(data.get("installer"), dict) else None)
 
 
 class SignatureError(Exception):
