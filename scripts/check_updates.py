@@ -209,8 +209,10 @@ def main() -> None:
         entries += [(f"loader: {lid}", "loader", l.get("source", {})) for lid, l in idx.get("loaders", {}).items()]
 
     groups: dict[str, list[str]] = {"update": [], "replaced": [], "prerelease": [], "error": [], "ok": [], "skip": []}
-    print(f"Checking {len(entries)} entries…", flush=True)
-    for mid, who, src in entries:
+    print(f"Checking {len(entries)} entries…\n", flush=True)
+    width = len(str(len(entries)))
+    for n, (mid, who, src) in enumerate(entries, 1):
+        print(f"[{n:>{width}}/{len(entries)}] {mid:<45} ", end="", flush=True)
         try:
             res = check(src)
         except (requests.RequestException, RuntimeError, KeyError) as ex:
@@ -218,8 +220,15 @@ def main() -> None:
             if isinstance(ex, requests.HTTPError) and ex.response is not None and ex.response.status_code == 403:
                 msg = ("GitHub refused (rate limit? set GITHUB_TOKEN)" if USE_API
                        else "github.com refused the request (too many in a short time? try again later)")
+            print(f"ERROR: {msg}")
             groups["error"].append(f"  {mid}  [{who}]  {msg}")
             continue
+        new_tag = (res.get("newest") or {}).get("tag_name")
+        print({"update": f"NEW: {res.get('pinned_tag')} -> {new_tag}",
+               "replaced": f"FILE REPLACED under {new_tag}",
+               "ok": f"up to date ({res.get('pinned_tag')})",
+               "skip": f"not checked ({res.get('why')})"}[res["state"]]
+              + (f"  (+ pre-release {res['prerelease'].get('tag_name')})" if res.get("prerelease") else ""))
         groups[res["state"]].append(line(mid, who, res))
         if res.get("prerelease"):
             p = res["prerelease"]
@@ -233,6 +242,7 @@ def main() -> None:
               "ok": "Up to date",
               "skip": "Not checked"}
     shown = ["update", "replaced", "prerelease", "error"] + (["ok", "skip"] if args.all else [])
+    print("\n" + "=" * 70 + "\nSUMMARY")
     for key in shown:
         if groups[key]:
             print(f"\n{titles[key]} ({len(groups[key])}):")
