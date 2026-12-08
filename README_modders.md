@@ -52,6 +52,18 @@ you're done.
 
 ## 2. Update a mod to a new version
 
+**Which mods have new releases?** Check all repos in one go. This only reads, nothing is changed:
+
+```bat
+python scripts\check_updates.py
+```
+
+It lists every mod whose repository has a newer release than the one in the index (also yuiver's
+repo and bHaptics' download service), releases whose file was replaced under the same tag, and
+newer pre-releases as a hint. Options: `--all` (also show what's up to date), `--author yuiver`
+(one author only), `--loaders` (MelonLoader, BepInEx, UE4SS too). Set the GitHub token first, see
+[setup](#1-one-time-setup).
+
 Typical case: you published a new release of a mod on GitHub.
 
 1. Publish the release on GitHub, with the ZIP attached and a **new tag**. With immutable releases,
@@ -253,6 +265,7 @@ installers try to download an exe that isn't public yet.
 
 | What | Command |
 |---|---|
+| Which mods have newer releases than the index (read-only) | `python scripts\check_updates.py` |
 | Re-check all pinned downloads (redo hashes and DLL versions) | `python scripts\update_index.py --force` |
 | Re-check a single mod | `python scripts\update_index.py --only <mod id> --force` |
 | Move loaders (MelonLoader, BepInEx, UE4SS) to their newest release | `python scripts\update_index.py --loaders` |
