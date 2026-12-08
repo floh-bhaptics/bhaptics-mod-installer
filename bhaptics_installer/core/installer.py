@@ -150,6 +150,10 @@ def mod_status(game: DetectedGame, mod: ModDef, latest: str | None, index: Index
             if changed:
                 return status("modified", installed, "receipt")
             latest_dll = norm_version((mod.raw.get("source", {}).get("pinned") or {}).get("dll_version"))
+            replaced = {r.lower() for r in mod.raw.get("replaces", [])}
+            if any(f.lower() in replaced for f in files):
+                # installed from a predecessor (e.g. another author's mod for the same game)
+                return status("update", installed, "receipt")
             if is_newer(latest, installed) or is_newer(latest_dll, entry.get("dll_version")):
                 # the second case: a release whose files were fixed without a new tag
                 return status("update", installed, "receipt")

@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1796724301,
+  "serial": 1796724910,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -7082,49 +7082,56 @@
       "id": "i-expect-you-to-die-1-bhaptics",
       "name": "bHaptics for I Expect You To Die",
       "game": "i-expect-you-to-die",
-      "author": "TrevTV",
+      "author": "floh-bhaptics",
       "description": "",
-      "homepage": "https://github.com/TrevTV/IEYTD-bHapticsIntegration",
-      "requires_schema": 3,
+      "homepage": "https://github.com/floh-bhaptics/IExpectYouToDie1_bhaptics",
+      "requires_schema": 1,
       "requires": [
         {
-          "loader": "melonloader-0.5",
-          "version": ">=0.5.3,<0.6"
+          "loader": "melonloader",
+          "version": ">=0.7.0"
         }
       ],
       "source": {
         "type": "github_release",
-        "repo": "TrevTV/IEYTD-bHapticsIntegration",
+        "repo": "floh-bhaptics/IExpectYouToDie1_bhaptics",
         "asset_pattern": "*.zip",
         "pinned": {
           "version": "1.0.0",
-          "tag": "1.0.0",
+          "tag": "v1.0.0",
           "published": null,
           "assets": {
             "main": {
-              "name": "1.0.0.zip",
-              "url": "https://github.com/TrevTV/IEYTD-bHapticsIntegration/releases/download/1.0.0/1.0.0.zip",
-              "sha256": "b758463741d01317e6a40452b567a375d684a65ac1d68ce4bde0b496a717b729",
-              "size": 290483
+              "name": "IExpectYouToDie_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/IExpectYouToDie1_bhaptics/releases/download/v1.0.0/IExpectYouToDie_bhaptics.zip",
+              "sha256": "ce70d3f75cd78a07a4450ee00b34656d35b7bf998c28872887559642fe1add2e",
+              "size": 1966924
             }
           },
           "dll_version": "1.0.0",
-          "needs_vcredist": "x86"
+          "needs_vcredist": "x64"
         }
       },
       "detect": {
-        "dll": "Mods/IEYTD-bHaptics.dll"
+        "dll": [
+          "Mods/IExpectYouToDie_bhaptics.dll",
+          "Mods/IEYTD-bHaptics.dll"
+        ]
       },
+      "replaces": [
+        "Mods/IEYTD-bHaptics.dll",
+        "Plugins/bHapticsSDK.dll",
+        "haptic_library.dll"
+      ],
       "steps": [
         {
           "action": "extract",
-          "to": "."
+          "to": "Mods"
         }
-      ],
-      "note": "Written for MelonLoader 0.5 - the installer sets up MelonLoader 0.5.7 for this game."
+      ]
     }
   ],
-  "generated": "2026-12-08T10:05:01Z",
+  "generated": "2026-12-08T10:15:10Z",
   "installer": {
     "version": "0.6.1",
     "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v0.6.1/bHapticsModInstaller.exe",
