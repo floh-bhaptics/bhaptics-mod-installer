@@ -17,9 +17,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable
 
-from . import net, paths, pe_info, prereqs, receipt
+from . import melonloader, net, paths, pe_info, prereqs, receipt
 from .games import DetectedGame
-from .loaders import get_loader
+from .loaders import MelonLoaderLoader, get_loader
 from .manifests import Index, ModDef
 from .util import (clear_readonly, is_newer, make_dirs, norm_version, retry_on_lock, safe_extract,
                    satisfies_loader)
@@ -232,6 +232,7 @@ def planned_scripts(game: DetectedGame, mod: ModDef) -> list[str]:
 class InstallResult:
     version: str
     opened: list[str] = field(default_factory=list)  # scripts opened in a console window
+    warnings: list[str] = field(default_factory=list)  # shown to the user after the install
 
 
 def install_mod(game: DetectedGame, mod: ModDef, index: Index, progress: Progress) -> InstallResult:
@@ -244,6 +245,7 @@ def install_mod(game: DetectedGame, mod: ModDef, index: Index, progress: Progres
         raise RuntimeError("Missing requirement: " + ", ".join(p["name"] for p in missing))
 
     # 1. loader requirement
+    warnings: list[str] = []
     req = loader_requirement(mod)
     base = 0.0
     if req:
@@ -253,10 +255,14 @@ def install_mod(game: DetectedGame, mod: ModDef, index: Index, progress: Progres
         if current is None or not satisfies_loader(current, req.get("version")):
             log.info("%s: %s %s found, mod needs %s -> installing %s", mod.id, loader.name,
                      current or "not", req.get("version") or "any version", loader.name)
+            if not isinstance(loader, MelonLoaderLoader):
+                melonloader.release_winhttp(lbase)  # BepInEx would overwrite MelonLoader's winhttp.dll
             loader.install(lbase, game.arch, lambda f, msg: progress(f * 0.5, msg), gd)
             current = loader.installed_version(lbase, gd)
             if current is None or not satisfies_loader(current, req.get("version")):
                 raise RuntimeError(f"Installed {loader.name} {current}, but this mod needs {req.get('version')}.")
+        # MelonLoader as winhttp.dll (also fixes earlier installs); warns if BepInEx is there too
+        warnings += melonloader.check_proxy(lbase)
         base = 0.5
     scale = 1.0 - base
 
@@ -377,7 +383,7 @@ def install_mod(game: DetectedGame, mod: ModDef, index: Index, progress: Progres
     for script in to_open:
         run_detached(script)
     progress(1.0, f"{mod.name} installed")
-    return InstallResult(version or "unknown", [s.name for s in to_open])
+    return InstallResult(version or "unknown", [s.name for s in to_open], warnings)
 
 
 def uninstall_mod(game: DetectedGame, mod: ModDef) -> None:

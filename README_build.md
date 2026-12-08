@@ -25,7 +25,11 @@ bhaptics_installer/
   core/stores.py            Steam (libraryfolders.vdf + appmanifest_*.acf) and Meta (registry libraries)
   core/games.py             matching installs to game definitions (Steam app id, Unity app.info, folder/exe name)
   core/loaders.py           data-driven loaders from the index (BepInEx, UE4SS, ...)
-  core/melonloader.py       MelonLoader detection + install (same logic as LavaGang's installer)
+  core/melonloader.py       MelonLoader detection + install (same logic as LavaGang's installer).
+                            The proxy is renamed version.dll -> winhttp.dll (newer Windows versions
+                            don't load version.dll from some game folders). If winhttp.dll belongs to
+                            BepInEx, MelonLoader stays version.dll and the user gets a warning; before
+                            BepInEx is installed into a MelonLoader game, the proxy goes back to version.dll.
   core/installer.py         mod status + generic step engine
   core/prereqs.py           requirements we can check but not install (TF2VR, Python, RedHook)
   core/pe_info.py           versions from DLLs without loading them (MelonInfo/BepInPlugin via dnfile, FileVersion via pefile)

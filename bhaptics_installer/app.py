@@ -488,6 +488,15 @@ class InstallerApp:
             self.progress.value, self.progress_text.value = 0, "Starting…"
         self.render()
 
+    def show_warnings(self, title: str, warnings: list[str]) -> None:
+        dlg = ft.AlertDialog(
+            modal=True,
+            title=ft.Row([ft.Icon(ft.Icons.WARNING_AMBER_ROUNDED, color="#D29922"), ft.Text(title)], spacing=8),
+            content=ft.Column([ft.Text(w) for w in warnings], tight=True, width=480),
+            actions=[ft.TextButton(content="OK", on_click=lambda _: self.page.pop_dialog())],
+        )
+        self.page.show_dialog(dlg)
+
     def toast(self, text: str, error: bool = False) -> None:
         self.page.show_dialog(ft.SnackBar(
             ft.Text(text, color=ft.Colors.WHITE if error else None),
@@ -542,6 +551,8 @@ class InstallerApp:
             elif ge.game.il2cpp and me.status.loader and not me.status.loader.version:
                 msg += f" The first start with {me.status.loader.name} can take a few minutes."
             self.toast(msg)
+            if res.warnings:
+                self.show_warnings(f"{me.mod.name} installed - please note", res.warnings)
         except PermissionError as ex:
             log.exception("Install of %s into %s failed", me.mod.id, ge.game.path)
             self.toast(self.permission_message(ex, ge), error=True)
