@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1796724910,
+  "serial": 1796732812,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -6946,32 +6946,34 @@
       "id": "superhot-vr-bhaptics",
       "name": "bHaptics for SUPERHOT VR",
       "game": "superhot-vr",
-      "author": "SanghunK",
+      "author": "floh-bhaptics, SanghunK",
       "description": "",
-      "homepage": "https://github.com/SanghunK/bHapticsMods/tree/main/SUPERHOT_VR",
-      "requires_schema": 3,
+      "homepage": "https://github.com/floh-bhaptics/SuperhotVR_bhaptics",
+      "requires_schema": 1,
       "requires": [
         {
-          "loader": "melonloader-0.5",
-          "version": ">=0.5.4,<0.6"
+          "loader": "melonloader",
+          "version": ">=0.7.0"
         }
       ],
       "source": {
-        "type": "url",
-        "url": "https://raw.githubusercontent.com/SanghunK/bHapticsMods/a207100711d36a2dfb02f2593861fdb757a3e80b/SUPERHOT_VR/SUPERHOT%20VR%20bHaptics%20Mod.zip",
-        "version": "1.0.0",
-        "file": "SUPERHOT_VR_bHaptics_Mod.zip",
+        "type": "github_release",
+        "repo": "floh-bhaptics/SuperhotVR_bhaptics",
+        "asset_pattern": "*.zip",
         "pinned": {
           "version": "1.0.0",
-          "dll_version": "1.0.0",
+          "tag": "v1.0.0",
+          "published": null,
           "assets": {
             "main": {
-              "name": "SUPERHOT_VR_bHaptics_Mod.zip",
-              "url": "https://raw.githubusercontent.com/SanghunK/bHapticsMods/a207100711d36a2dfb02f2593861fdb757a3e80b/SUPERHOT_VR/SUPERHOT%20VR%20bHaptics%20Mod.zip",
-              "sha256": "52261e56ec4e4202fbf338d6fadaa4224ba629732c40fddcdc6269602f5b7134",
-              "size": 21096
+              "name": "SuperhotVR_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/SuperhotVR_bhaptics/releases/download/v1.0.0/SuperhotVR_bhaptics.zip",
+              "sha256": "ab0d9a5af4448d8543b51fcc666fc21b648b703576ca471b9ff02bb580bae812",
+              "size": 1961793
             }
-          }
+          },
+          "dll_version": "2.0.0",
+          "needs_vcredist": "x64"
         }
       },
       "detect": {
@@ -6982,8 +6984,7 @@
           "action": "extract",
           "to": "Mods"
         }
-      ],
-      "note": "Written for MelonLoader 0.5 - the installer sets up MelonLoader 0.5.7 for this game."
+      ]
     },
     {
       "id": "gorn-bhaptics",
@@ -6992,11 +6993,11 @@
       "author": "HerpDerpinstine, floh-bhaptics",
       "description": "",
       "homepage": "https://github.com/HerpDerpinstine/bHapticsGORN",
-      "requires_schema": 3,
+      "requires_schema": 1,
       "requires": [
         {
-          "loader": "melonloader-0.5",
-          "version": ">=0.5.3,<0.6"
+          "loader": "melonloader",
+          "version": ">=0.7.0"
         }
       ],
       "source": {
@@ -7026,8 +7027,7 @@
           "action": "copy",
           "to": "Mods"
         }
-      ],
-      "note": "Written for MelonLoader 0.5 - the installer sets up MelonLoader 0.5.7 for this game."
+      ]
     },
     {
       "id": "i-expect-you-to-die-bhaptics",
@@ -7131,7 +7131,7 @@
       ]
     }
   ],
-  "generated": "2026-12-08T10:15:10Z",
+  "generated": "2026-12-08T12:26:52Z",
   "installer": {
     "version": "0.6.1",
     "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v0.6.1/bHapticsModInstaller.exe",
