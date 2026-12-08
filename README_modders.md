@@ -61,8 +61,11 @@ python scripts\check_updates.py
 It lists every mod whose repository has a newer release than the one in the index (also yuiver's
 repo and bHaptics' download service), releases whose file was replaced under the same tag, and
 newer pre-releases as a hint. Options: `--all` (also show what's up to date), `--author yuiver`
-(one author only), `--loaders` (MelonLoader, BepInEx, UE4SS too). Set the GitHub token first, see
-[setup](#1-one-time-setup).
+(one author only), `--loaders` (MelonLoader, BepInEx, UE4SS too).
+
+No token needed: without one, the script reads GitHub's public release pages and finds new
+releases. With a [GitHub token](#1-one-time-setup) set, it uses the API instead and also
+reports replaced files and pre-releases.
 
 Typical case: you published a new release of a mod on GitHub.
 

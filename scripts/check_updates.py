@@ -2,7 +2,6 @@
 
 Read-only: nothing is changed. Use it now and then to notice releases a modder forgot to mention.
 
-    set GITHUB_TOKEN=github_pat_...        (recommended: ~1 API call per repo, 60/hour without)
     python scripts\\check_updates.py                 # mods with something new
     python scripts\\check_updates.py --all           # also list everything that is up to date
     python scripts\\check_updates.py --author yuiver # only one author's mods (part of the name is enough)
@@ -16,6 +15,13 @@ What counts as "new":
       immutable releases.
     - bHaptics' download service: it serves a different file than the pinned one.
 Fixed sources (a "tag" pinned on purpose, plain URLs like Notion attachments) are not checked.
+
+Without a GitHub token it reads github.com's public pages instead of the API (the API allows only
+60 requests per hour without a token - not enough for ~100 repos). That finds new releases too,
+but no replaced files and no pre-releases. With GITHUB_TOKEN set (any token, no permissions
+needed) it uses the API and finds everything:
+    set GITHUB_TOKEN=github_pat_...
+Force a mode with --api or --web.
 
 To take an update over: python scripts\\update_index.py --only <mod id>, test, sign, push.
 """
@@ -55,6 +61,57 @@ def releases(repo: str) -> list[dict]:
         _releases[repo] = sorted(out, key=lambda x: x.get("published_at") or x.get("created_at") or "",
                                  reverse=True)
     return _releases[repo]
+
+
+# ---------------------------------------------------------------- without a token: github.com pages
+WEB = requests.Session()
+WEB.headers["User-Agent"] = "bHapticsModInstaller-check_updates"
+_feeds: dict[str, list[tuple[str, str]]] = {}
+
+
+def web_latest_tag(repo: str) -> str | None:
+    """github.com/<repo>/releases/latest redirects to the newest published release (no pre-releases)."""
+    import time
+    time.sleep(0.3)  # be gentle with github.com - ~100 repos take about half a minute
+    r = WEB.head(f"https://github.com/{repo}/releases/latest", allow_redirects=True, timeout=20)
+    if r.status_code == 404:
+        raise RuntimeError("repository not found (renamed, deleted or private?)")
+    r.raise_for_status()
+    path = requests.utils.urlparse(r.url).path
+    return requests.utils.unquote(path.split("/releases/tag/", 1)[1]) if "/releases/tag/" in path else None
+
+
+def web_feed(repo: str) -> list[tuple[str, str]]:
+    """(tag, updated) of the 10 newest releases, from the repo's Atom feed."""
+    if repo not in _feeds:
+        import re
+        r = WEB.get(f"https://github.com/{repo}/releases.atom", timeout=20)
+        r.raise_for_status()
+        _feeds[repo] = [(requests.utils.unquote(tag), upd) for upd, tag in
+                        re.findall(r"<updated>([^<]+)</updated>\s*<link[^>]*/releases/tag/([^\"]+)\"", r.text)]
+    return _feeds[repo]
+
+
+def check_github_web(src: dict) -> dict:
+    pinned = src.get("pinned") or {}
+    if src.get("tag"):
+        return {"state": "skip", "why": f"fixed to tag {src['tag']}"}
+    cur = pinned.get("tag")
+    prefix = src.get("tag_prefix")
+    url = f"https://github.com/{src['repo']}/releases/tag/"
+    if not prefix:
+        tag = web_latest_tag(src["repo"])
+        if tag is None:
+            return {"state": "skip", "why": "no published release found"}
+    else:  # several mods in one repo: newest release with the prefix among the 10 in the feed
+        hits = sorted((e for e in web_feed(src["repo"]) if e[0].startswith(prefix)), key=lambda e: e[1], reverse=True)
+        if not hits:  # its last release is older than the repo's 10 newest - so nothing new
+            return {"state": "ok", "pinned_tag": cur}
+        tag = hits[0][0]
+    if tag == cur:
+        return {"state": "ok", "pinned_tag": cur}
+    return {"state": "update", "pinned_tag": cur,
+            "newest": {"tag_name": tag, "html_url": url + tag, "published_at": ""}}
 
 
 def asset_digest(release: dict, name: str | None) -> str | None:
@@ -100,10 +157,13 @@ def check_bhaptics(src: dict) -> dict:
             "newest": {"tag_name": tag, "html_url": "", "published_at": ""}}
 
 
+USE_API = True
+
+
 def check(src: dict) -> dict:
     t = src.get("type")
     if t == "github_release" and src.get("repo"):
-        return check_github(src)
+        return check_github(src) if USE_API else check_github_web(src)
     if t == "bhaptics_release":
         return check_bhaptics(src)
     return {"state": "skip", "why": "fixed URL" if t == "url" else f"source type {t!r}"}
@@ -130,7 +190,17 @@ def main() -> None:
     ap.add_argument("--all", action="store_true", help="also show up-to-date and unchecked entries")
     ap.add_argument("--author", help="only mods whose author contains this text")
     ap.add_argument("--loaders", action="store_true", help="also check the mod loaders")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--api", action="store_true", help="use the GitHub API even without a token")
+    mode.add_argument("--web", action="store_true", help="use github.com pages even with a token")
     args = ap.parse_args()
+
+    global USE_API
+    import os
+    USE_API = args.api or (bool(os.environ.get("GITHUB_TOKEN")) and not args.web)
+    if not USE_API:
+        print("No GITHUB_TOKEN set - checking github.com pages (new releases only; set a token to "
+              "also see replaced files and pre-releases).")
 
     idx = json.loads(INDEX.read_text(encoding="utf-8"))
     entries = [(m["id"], m.get("author", ""), m.get("source", {})) for m in idx["mods"]
@@ -146,7 +216,8 @@ def main() -> None:
         except (requests.RequestException, RuntimeError, KeyError) as ex:
             msg = str(ex)
             if isinstance(ex, requests.HTTPError) and ex.response is not None and ex.response.status_code == 403:
-                msg = "GitHub refused (rate limit? set GITHUB_TOKEN)"
+                msg = ("GitHub refused (rate limit? set GITHUB_TOKEN)" if USE_API
+                       else "github.com refused the request (too many in a short time? try again later)")
             groups["error"].append(f"  {mid}  [{who}]  {msg}")
             continue
         groups[res["state"]].append(line(mid, who, res))
