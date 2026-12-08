@@ -246,10 +246,21 @@ the list before you build.
    powershell -ExecutionPolicy Bypass -File build.ps1
    ```
 
-3. On GitHub: **Releases → Draft a new release**, tag `v0.6.1`. Attach
+3. **VirusTotal:** open <https://www.virustotal.com>, tab **File**, and drop
+   `dist\bHapticsModInstaller.exe` there. No account needed. Wait until the scan is done (a minute
+   or two). The report's address is `https://www.virustotal.com/gui/file/<SHA-256>`; `build.ps1`
+   already printed that link together with the hash.
+4. On GitHub: **Releases → Draft a new release**, tag `v0.6.1`. Attach
    `dist\bHapticsModInstaller.exe` and keep exactly that file name. Optionally also attach the
-   `.sha256` file. Publish.
-4. Announce it in the mod list, so installers from 0.6.0 on offer the update:
+   `.sha256` file. Into the release notes, paste the two lines `build.ps1` printed:
+
+   ```markdown
+   **SHA-256:** `<hash>`
+   **VirusTotal scan:** https://www.virustotal.com/gui/file/<hash>
+   ```
+
+   Publish.
+5. Announce it in the mod list, so installers from 0.6.0 on offer the update:
 
    ```bat
    python scripts\update_index.py --installer
@@ -257,9 +268,9 @@ the list before you build.
 
    The script reads the version from `__init__.py` and hashes your built exe. It also checks that the
    exe on GitHub is the same file, and stops if it isn't.
-5. [Sign and publish](#4-sign-and-publish-the-mod-list).
+6. [Sign and publish](#4-sign-and-publish-the-mod-list).
 
-Keep the order: publish the release first (step 3), then push the signed list (step 5). Otherwise
+Keep the order: publish the release first (step 4), then push the signed list (step 6). Otherwise
 installers try to download an exe that isn't public yet.
 
 ---

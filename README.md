@@ -24,14 +24,35 @@ whenever a new mod or a new mod version is released.
 
 ## Good to know
 
-- **Windows SmartScreen** may warn you because the installer isn't code-signed. Click
-  "More info" → "Run anyway".
+- **Windows shows a warning** ("Windows protected your PC") the first time you start it. See
+  [Is this safe?](#is-this-safe) below.
 - **Updating a mod:** the installer shows "Update available" — one click replaces the old files.
 - **Removing a mod:** ⋮ → Uninstall. The mod loader stays in place, so other mods keep working.
 - **Safety:** the mod list is signed, and every download is checked against a fixed checksum
   before anything is installed.
 - **Multiplayer games:** some games may ban accounts for using mods. The installer warns you
   before installing those.
+
+## Is this safe?
+
+When you start the installer for the first time, Windows may show a blue or red box saying
+**"Windows protected your PC"**. Windows does that for every program that hasn't been downloaded
+by many people yet. It doesn't mean that anything harmful was found. To start the installer,
+click **More info** → **Run anyway**.
+
+Before you do, you can check the file yourself:
+
+- **Virus scan:** every [release](https://github.com/floh-bhaptics/bhaptics-mod-installer/releases)
+  has a link to its [VirusTotal](https://www.virustotal.com) scan, where the file was checked by
+  about 70 antivirus programs. (One or two "generic" hits on PyInstaller-built programs are a
+  known false alarm.)
+- **Checksum:** the SHA-256 of the exe is listed with every release. In PowerShell,
+  `Get-FileHash .\bHapticsModInstaller.exe` shows the hash of your download - it must match.
+- **Open source:** the complete source code is in this repository, and the exe is built from it.
+- **What it does:** it only changes files in the game folders you install mods into, its own
+  settings and cache in `%LOCALAPPDATA%\bHapticsModInstaller`, and its own exe when it updates
+  itself. Mods are downloaded from their authors' release pages (mostly GitHub), and every
+  download is checked against a checksum in the signed mod list.
 
 ## Help and feedback
 

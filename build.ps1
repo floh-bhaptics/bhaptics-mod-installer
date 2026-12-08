@@ -23,3 +23,7 @@ $hash = (Get-FileHash $exe -Algorithm SHA256).Hash.ToLower()
 "$hash  bHapticsModInstaller.exe" | Out-File -Encoding ascii "$exe.sha256"
 Write-Host "Done: $exe"
 Write-Host "SHA-256: $hash  (also written to $exe.sha256 - upload it with the release)"
+Write-Host ""
+Write-Host "For the release notes (upload the exe at https://www.virustotal.com first, see README_modders.md):"
+Write-Host "  **SHA-256:** ``$hash``"
+Write-Host "  **VirusTotal scan:** https://www.virustotal.com/gui/file/$hash"
