@@ -397,19 +397,28 @@ class InstallerApp:
             versions.append(f"v{s.installed_version} installed{via}")
         if s.latest_version and s.state in ("not_installed", "update"):
             versions.append(f"v{s.latest_version} available")
-        if s.loader and not s.loader.ok and s.state != "unsupported":
+        if s.loader and not s.loader.ok and s.state in ("not_installed", "update", "modified"):
             versions.append(f"{s.loader.name} will be installed too" if not s.loader.version
                             else f"{s.loader.name} will be updated too")
 
         action = {"not_installed": ("Install", ft.Icons.DOWNLOAD),
                   "update": ("Update", ft.Icons.UPGRADE),
                   "modified": ("Repair", ft.Icons.BUILD_OUTLINED)}.get(s.state)
+        tip = None
         if s.state == "installed" and not s.loader_ok:
-            action = ("Repair", ft.Icons.BUILD_OUTLINED)
+            # the mod itself is fine - only its mod loader is missing or too old
+            verb = "Update" if s.loader.version else "Install"
+            action = (f"{verb} {s.loader.name}", ft.Icons.UPGRADE)
+        if s.state == "modified" or (s.state == "installed" and not s.loader_ok):
+            found, todo = s.repair_details()
+            if found:
+                tip = ("Found:\n" + "\n".join(f"• {f}" for f in found)
+                       + "\n\nThis will " + ", then ".join(todo) + ".")
         blocked = bool(s.missing_prereqs) and s.state != "installed"
         buttons: list[ft.Control] = []
         if action:
             buttons.append(ft.FilledButton(content=action[0], icon=action[1], disabled=self.busy or blocked,
+                                           tooltip=tip,
                                            on_click=lambda _, a=ge, b=me: self.run_install(a, b)))
         menu_items = []
         if s.state not in ("not_installed", "unsupported"):

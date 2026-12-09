@@ -82,10 +82,42 @@ class ModStatus:
     loader: LoaderState | None
     missing_prereqs: list[dict] = field(default_factory=list)   # block the install
     prereq_warnings: list[dict] = field(default_factory=list)   # missing, but don't block
+    missing_files: list[str] = field(default_factory=list)      # "modified": installed files now gone
+    changed_files: list[str] = field(default_factory=list)      # "modified": files with another hash
 
     @property
     def loader_ok(self) -> bool:
         return self.loader is None or self.loader.ok
+
+    def repair_details(self) -> tuple[list[str], list[str]]:
+        """(what is wrong, what a repair/reinstall will do) - for the button's tooltip."""
+        def names(files: list[str]) -> str:
+            shown = ", ".join(Path(f).name for f in files[:3])
+            return shown + (f" and {len(files) - 3} more" if len(files) > 3 else "")
+        found, actions = [], []
+        if self.missing_files:
+            n = len(self.missing_files)
+            found.append(f"{n} file{'s' if n > 1 else ''} of the mod {'are' if n > 1 else 'is'} missing: "
+                         f"{names(self.missing_files)}")
+        if self.changed_files:
+            n = len(self.changed_files)
+            found.append(f"{n} file{'s' if n > 1 else ''} changed since the install (e.g. by a game update "
+                         f"or another mod): {names(self.changed_files)}")
+        if self.missing_files or self.changed_files:
+            actions.append("put the mod's files back as they were installed")
+        if self.loader and not self.loader.ok:
+            spec = self.loader.spec or ""
+            parts = [x.strip() for x in spec.split(",") if x.strip()]
+            words = [f"{x[2:]} or newer" if x.startswith(">=") else f"older than {x[1:]}" if x.startswith("<")
+                     and not x.startswith("<=") else x for x in parts]
+            need = f" (this mod needs {' and '.join(words)})" if words else ""
+            if self.loader.version:
+                found.append(f"{self.loader.name} {self.loader.version} is installed{need}")
+                actions.append(f"update {self.loader.name}")
+            else:
+                found.append(f"{self.loader.name} is not installed{need}")
+                actions.append(f"install {self.loader.name}")
+        return found, actions
 
 
 def loader_requirement(mod: ModDef) -> dict | None:
@@ -132,8 +164,9 @@ def mod_status(game: DetectedGame, mod: ModDef, latest: str | None, index: Index
     missing = prereqs.missing(game.path, all_prereqs)
     warns = prereqs.warnings(game.path, all_prereqs)
 
-    def status(state, installed=None, via=None):
-        return ModStatus(state, installed, latest, via, ls, missing, warns)
+    def status(state, installed=None, via=None, missing_files=(), changed_files=()):
+        return ModStatus(state, installed, latest, via, ls, missing, warns,
+                         list(missing_files), list(changed_files))
 
     if not mod.supported:
         return status("unsupported")
@@ -145,10 +178,11 @@ def mod_status(game: DetectedGame, mod: ModDef, latest: str | None, index: Index
         if files and len(missing_files) == len(files):
             receipt.remove_mod(game.path, mod.id)          # deleted by hand / game reinstall
         else:
-            changed = missing_files or [f for f, h in files.items() if h and pe_info.sha256(game.path / f) != h]
+            changed = [f for f, h in files.items()
+                       if h and f not in missing_files and pe_info.sha256(game.path / f) != h]
             installed = entry.get("version")
-            if changed:
-                return status("modified", installed, "receipt")
+            if missing_files or changed:
+                return status("modified", installed, "receipt", missing_files, changed)
             latest_dll = norm_version((mod.raw.get("source", {}).get("pinned") or {}).get("dll_version"))
             replaced = {r.lower() for r in mod.raw.get("replaces", [])}
             if any(f.lower() in replaced for f in files):
