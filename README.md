@@ -70,4 +70,4 @@ come with their own licenses.
 
 ---
 
-© 2026 Florian Fahrenberger ([floh-bhaptics](https://github.com/floh-bhaptics))
+© 2026 Florian Wolfgang Fahrenberger ([floh-bhaptics](https://github.com/floh-bhaptics))
