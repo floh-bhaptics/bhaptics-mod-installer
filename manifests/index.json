@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1796732812,
+  "serial": 1796792234,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -7131,7 +7131,7 @@
       ]
     }
   ],
-  "generated": "2026-12-08T12:26:52Z",
+  "generated": "2026-12-09T04:57:14Z",
   "installer": {
     "version": "0.6.1",
     "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v0.6.1/bHapticsModInstaller.exe",
