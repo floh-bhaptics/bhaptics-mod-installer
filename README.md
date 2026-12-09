@@ -61,3 +61,13 @@ Questions or problems? Ping Florian on the [bHaptics Discord](https://discord.gg
 
 Adding or updating mods, signing the mod list, building the installer: see
 [README_modders.md](README_modders.md).
+
+## License
+
+The bHaptics Mod Installer is free and open-source software, licensed under the
+[GNU General Public License v3.0](LICENSE). The mods it installs belong to their authors and
+come with their own licenses.
+
+---
+
+© 2026 Florian Fahrenberger ([floh-bhaptics](https://github.com/floh-bhaptics))
