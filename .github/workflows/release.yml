@@ -25,6 +25,11 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
+      # Windows runners convert line endings to CRLF on checkout by default - keep the files exactly as
+      # committed (the signed mod list must stay byte for byte as it was signed)
+      - name: Keep line endings as committed
+        run: git config --global core.autocrlf false
+
       # actions pinned to commit hashes (v7 / v7 / v4), so a changed tag upstream can't change the build
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
 

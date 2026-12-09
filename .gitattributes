@@ -1,10 +1,4 @@
 ###############################################################################
-# The signed mod list must reach GitHub byte for byte - never convert its line endings.
-###############################################################################
-manifests/index.json -text
-manifests/index.json.sig -text
-
-###############################################################################
 # Set default behavior to automatically normalize line endings.
 ###############################################################################
 * text=auto
@@ -67,3 +61,11 @@ manifests/index.json.sig -text
 #*.PDF   diff=astextplain
 #*.rtf   diff=astextplain
 #*.RTF   diff=astextplain
+
+###############################################################################
+# The signed mod list must stay byte for byte as it was signed - never convert its
+# line endings (e.g. to CRLF on a Windows checkout). These lines must come AFTER
+# "* text=auto": in .gitattributes, later lines win.
+###############################################################################
+manifests/index.json -text
+manifests/index.json.sig -text
