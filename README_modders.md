@@ -223,55 +223,65 @@ python scripts\sign_index.py verify
 
 ## 5. Build the installer
 
+Releases are built by **GitHub Actions** (see [section 6](#6-release-a-new-installer-version)).
+For a local test build on your PC:
+
 ```powershell
 powershell -ExecutionPolicy Bypass -File build.ps1
 ```
 
 You can also run `.\build.ps1` from a PowerShell window. The script creates the `.venv` if needed,
-installs everything and builds `dist\bHapticsModInstaller.exe`. It also prints the SHA-256 and
-writes it to `dist\bHapticsModInstaller.exe.sha256`. The build takes a few minutes.
+installs everything and builds `dist\bHapticsModInstaller.exe`. The build takes a few minutes.
 
-The current mod list is built into the exe as a fallback for when the user is offline. So sign
-the list before you build.
+The current mod list is built into the exe as a fallback for when the user is offline, so the
+list should be signed before a build.
 
 ---
 
 ## 6. Release a new installer version
 
-1. Set the new version in `bhaptics_installer\__init__.py` (`__version__ = "0.6.1"`), then commit
-   and push.
-2. Build:
+The exe is built on GitHub, from the code in the repository. Your PC only signs the mod list,
+as before.
 
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File build.ps1
+1. Set the new version in `bhaptics_installer\__init__.py` (`__version__ = "0.6.2"`). Make sure the
+   mod list is signed (`python scripts\sign_index.py verify`). Commit and push.
+2. Tag the version. This starts the build:
+
+   ```bat
+   git tag v0.6.2
+   git push origin v0.6.2
    ```
 
-3. **VirusTotal:** open <https://www.virustotal.com>, tab **File**, and drop
-   `dist\bHapticsModInstaller.exe` there. No account needed. Wait until the scan is done (a minute
-   or two). The report's address is `https://www.virustotal.com/gui/file/<SHA-256>`; `build.ps1`
-   already printed that link together with the hash.
-4. On GitHub: **Releases → Draft a new release**, tag `v0.6.1`. Attach
-   `dist\bHapticsModInstaller.exe` and keep exactly that file name. Optionally also attach the
-   `.sha256` file. Into the release notes, paste the two lines `build.ps1` printed:
-
-   ```markdown
-   **SHA-256:** `<hash>`
-   **VirusTotal scan:** https://www.virustotal.com/gui/file/<hash>
-   ```
-
-   Publish.
+   The tag must match `__version__`, otherwise the build stops right away. Progress is visible under
+   **Actions** in the repo. After about 5-10 minutes there is a **draft** release with the exe, the
+   `.sha256` file and prepared release notes (hash, VirusTotal link, build log, verify command).
+3. **VirusTotal:** download the exe from the draft, open <https://www.virustotal.com>, tab **File**,
+   and drop it there. No account needed. The link in the release notes then works.
+4. Edit the draft: add what's new at the top of the notes. **Publish.**
 5. Announce it in the mod list, so installers from 0.6.0 on offer the update:
 
    ```bat
    python scripts\update_index.py --installer
    ```
 
-   The script reads the version from `__init__.py` and hashes your built exe. It also checks that the
-   exe on GitHub is the same file, and stops if it isn't.
+   The script reads the version from `__init__.py`, downloads the exe from the published release and
+   writes its hash into the mod list.
 6. [Sign and publish](#4-sign-and-publish-the-mod-list).
 
 Keep the order: publish the release first (step 4), then push the signed list (step 6). Otherwise
 installers try to download an exe that isn't public yet.
+
+**Something went wrong?** If the build fails, fix it, delete the tag and push it again:
+`git tag -d v0.6.2`, `git push origin :refs/tags/v0.6.2`, then tag again. A draft that was already
+created is updated by the new run. A **published** release can't be replaced (immutable
+releases) - use a new version number instead.
+
+**Checking a release:** anyone can verify that the exe was built by this repo's workflow, with the
+[GitHub CLI](https://cli.github.com):
+
+```bat
+gh attestation verify bHapticsModInstaller.exe --repo floh-bhaptics/bhaptics-mod-installer
+```
 
 ---
 

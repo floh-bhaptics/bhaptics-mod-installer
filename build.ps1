@@ -24,6 +24,4 @@ $hash = (Get-FileHash $exe -Algorithm SHA256).Hash.ToLower()
 Write-Host "Done: $exe"
 Write-Host "SHA-256: $hash  (also written to $exe.sha256 - upload it with the release)"
 Write-Host ""
-Write-Host "For the release notes (upload the exe at https://www.virustotal.com first, see README_modders.md):"
-Write-Host "  **SHA-256:** ``$hash``"
-Write-Host "  **VirusTotal scan:** https://www.virustotal.com/gui/file/$hash"
+Write-Host "Releases are built by GitHub Actions (push a tag v<version>) - see README_modders.md, section 6."

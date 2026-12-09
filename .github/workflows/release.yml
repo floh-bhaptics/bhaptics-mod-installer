@@ -1,0 +1,89 @@
+# Builds the installer on GitHub and creates a DRAFT release with it.
+#
+# Start it by pushing a version tag that matches bhaptics_installer/__init__.py:
+#     git tag v0.6.2
+#     git push origin v0.6.2
+# Then: check the draft, VirusTotal upload, publish, update_index.py --installer, sign the index.
+# (README_modders.md, section "Release a new installer version")
+#
+# The mod-list signing key is NOT used here - the index stays signed on the maintainer's PC.
+# The exe gets a build provenance attestation, so anyone can check that it was built from this repo:
+#     gh attestation verify bHapticsModInstaller.exe --repo floh-bhaptics/bhaptics-mod-installer
+
+name: Release build
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write       # create the draft release
+  id-token: write       # build provenance attestation
+  attestations: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      # actions pinned to commit hashes (v7 / v7 / v4), so a changed tag upstream can't change the build
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7
+        with:
+          python-version: "3.12"
+
+      - name: Check that the tag matches the version in the code
+        shell: pwsh
+        run: |
+          $version = (Select-String -Path bhaptics_installer\__init__.py -Pattern '"(.+)"').Matches[0].Groups[1].Value
+          if ("v$version" -ne "${{ github.ref_name }}") {
+            throw "Tag ${{ github.ref_name }} does not match __version__ = $version in bhaptics_installer/__init__.py"
+          }
+
+      - name: Check that the bundled mod list is signed
+        shell: pwsh
+        run: |
+          python -m pip install --quiet cryptography requests
+          python scripts/sign_index.py verify
+
+      - name: Build
+        shell: pwsh
+        run: ./build.ps1
+
+      # Later, with the code signing certificate: sign dist/bHapticsModInstaller.exe here, before the
+      # attestation. The signing secrets go into a protected "signing" environment that needs the
+      # maintainer's approval (environment: signing on the job).
+
+      - name: Build provenance attestation
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8  # v4
+        with:
+          subject-path: dist/bHapticsModInstaller.exe
+
+      - name: Create draft release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $hash = (Get-FileHash dist\bHapticsModInstaller.exe -Algorithm SHA256).Hash.ToLower()
+          $notes = @"
+          <!-- Add the changes for this version here. -->
+
+          **Download:** ``bHapticsModInstaller.exe`` below. Already using the installer? It offers the update itself.
+
+          **SHA-256:** ``$hash``
+          **VirusTotal scan:** https://www.virustotal.com/gui/file/$hash
+
+          Built by GitHub Actions from commit ${{ github.sha }} ([build log](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})).
+          Verify it with the [GitHub CLI](https://cli.github.com): ``gh attestation verify bHapticsModInstaller.exe --repo ${{ github.repository }}``
+          "@
+          $notes | Out-File -Encoding utf8 notes.md
+          gh release view $tag 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            # re-run of the workflow: replace the files of the (still draft) release
+            gh release upload $tag dist/bHapticsModInstaller.exe dist/bHapticsModInstaller.exe.sha256 --clobber
+          } else {
+            gh release create $tag dist/bHapticsModInstaller.exe dist/bHapticsModInstaller.exe.sha256 `
+              --draft --title "bHaptics Mod Installer $tag" --notes-file notes.md
+          }
+          Write-Host "Draft release $tag created. SHA-256: $hash"

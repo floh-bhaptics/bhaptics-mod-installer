@@ -13,7 +13,7 @@ python -m venv .venv
 .\.venv\Scripts\python main.py
 ```
 
-Build a single exe with `.\build.ps1`. Output: `dist\bHapticsModInstaller.exe`.
+Build a single exe with `.\build.ps1` (local test builds; releases are built by GitHub Actions, see below). Output: `dist\bHapticsModInstaller.exe`.
 
 ## How it works
 
@@ -54,14 +54,19 @@ Loaders are only moved to new versions on purpose: `python scripts/update_index.
 
 ## Publishing an installer release (workflow)
 
-1. Bump `__version__` in `bhaptics_installer/__init__.py`, commit.
-2. `.\build.ps1` → `dist\bHapticsModInstaller.exe` (+ `.sha256`).
-3. On GitHub, create release `v<version>` as a **draft** and attach exactly that
-   `bHapticsModInstaller.exe` (the asset name must stay `bHapticsModInstaller.exe`). Publish it.
-4. `python scripts/update_index.py --installer` – reads the version from `__init__.py`, hashes the exe in
-   `dist\`, checks that the release on GitHub has the very same file, and writes the `installer` block:
-   `{"version", "url", "sha256", "size", "notes"}`. (Mods are not touched unless you add `--only`.)
+1. Bump `__version__` in `bhaptics_installer/__init__.py`, commit, push.
+2. `git tag v<version>` + `git push origin v<version>` → `.github/workflows/release.yml` runs on a
+   Windows runner: checks tag == `__version__` and that the bundled index is signed, runs `build.ps1`,
+   creates a build provenance attestation for the exe and a **draft** release with the exe + `.sha256`
+   and prepared notes. (Re-running the workflow for the same tag updates the draft's files.)
+3. VirusTotal upload, edit the notes, publish the release.
+4. `python scripts/update_index.py --installer` – reads the version from `__init__.py`, downloads the exe
+   from the published release and writes the `installer` block: `{"version", "url", "sha256", "size",
+   "notes"}`. (`--exe <path>` additionally compares a local build. Mods are not touched unless you add `--only`.)
 5. `python scripts/sign_index.py sign`, commit and push `index.json` + `.sig`.
+
+Code signing of the exe (planned, Certum cloud certificate) would be a step in the workflow between
+build and attestation, in a protected `signing` environment that needs the maintainer's approval.
 
 Installers from 0.6.0 on read that block from the **signed** list and show a banner with "Update now".
 The update downloads the exe next to the running one (`.new`), checks the SHA-256, renames the running

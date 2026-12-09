@@ -305,30 +305,42 @@ INSTALLER_REPO = "floh-bhaptics/bhaptics-mod-installer"
 INSTALLER_ASSET = "bHapticsModInstaller.exe"
 
 
-def announce_installer(idx: dict, version: str, exe: Path) -> bool:
-    """Write idx["installer"] for the self-update. The exe must be the one uploaded to the release."""
+def announce_installer(idx: dict, version: str, exe: Path | None) -> bool:
+    """Write idx["installer"] for the self-update.
+
+    Without --exe, the exe is taken from the published GitHub release (built by GitHub Actions).
+    With --exe, a local build is hashed and must be identical to the one in the release."""
     import re
     if not version:
         version = re.search(r'"(.+)"', (ROOT / "bhaptics_installer" / "__init__.py").read_text()).group(1)
     version = version.lstrip("vV")
-    if not exe.exists():
-        sys.exit(f"{exe} not found - run build.ps1 first (or pass --exe)")
-    sha = hashlib.sha256(exe.read_bytes()).hexdigest()
     tag = f"v{version}"
     url = f"https://github.com/{INSTALLER_REPO}/releases/download/{tag}/{INSTALLER_ASSET}"
-    info = {"version": version, "url": url, "sha256": sha, "size": exe.stat().st_size,
-            "notes": f"https://github.com/{INSTALLER_REPO}/releases/tag/{tag}"}
-    # the uploaded file must be exactly this exe, or every self-update would fail the hash check
-    try:
-        with tempfile.TemporaryDirectory() as td:
+    with tempfile.TemporaryDirectory() as td:
+        try:
             remote = download(url, Path(td) / INSTALLER_ASSET)
-        if remote != sha:
-            sys.exit(f"The {INSTALLER_ASSET} in release {tag} is not {exe} (hash differs) - "
-                     f"upload the exe you just built, then run this again.")
-        print(f"  installer: release {tag} has the same exe as {exe}")
-    except requests.HTTPError as ex:
-        print(f"  ! installer: {url} is not downloadable yet ({ex.response.status_code}). Publish the "
-              f"release before you push the signed index, or installers will fail to update.")
+            size = (Path(td) / INSTALLER_ASSET).stat().st_size
+        except requests.HTTPError as ex:
+            if exe is None:
+                sys.exit(f"{url} is not downloadable ({ex.response.status_code}). Publish the release "
+                         f"{tag} first (drafts are not public), then run this again.")
+            print(f"  ! installer: {url} is not downloadable yet ({ex.response.status_code}). Publish the "
+                  f"release before you push the signed index, or installers will fail to update.")
+            remote, size = None, None
+    if exe is not None:
+        if not exe.exists():
+            sys.exit(f"{exe} not found")
+        sha, size = hashlib.sha256(exe.read_bytes()).hexdigest(), exe.stat().st_size
+        # the uploaded file must be exactly this exe, or every self-update would fail the hash check
+        if remote is not None and remote != sha:
+            sys.exit(f"The {INSTALLER_ASSET} in release {tag} is not {exe} (hash differs).")
+        if remote is not None:
+            print(f"  installer: release {tag} has the same exe as {exe}")
+    else:
+        sha = remote
+        print(f"  installer: took the exe from release {tag}")
+    info = {"version": version, "url": url, "sha256": sha, "size": size,
+            "notes": f"https://github.com/{INSTALLER_REPO}/releases/tag/{tag}"}
     if idx.get("installer") == info:
         print(f"  installer: already announced as {version}")
         return False
@@ -347,15 +359,16 @@ def main() -> None:
                     help="announce a new installer release (default version: bhaptics_installer/__init__.py) "
                          "- installers from 0.6.0 on offer to update themselves. Mods are only re-pinned "
                          "together with --only.")
-    ap.add_argument("--exe", default=str(ROOT / "dist" / "bHapticsModInstaller.exe"),
-                    help="the built exe for --installer (default: dist/bHapticsModInstaller.exe)")
+    ap.add_argument("--exe", default=None,
+                    help="for --installer: a locally built exe to compare with the release "
+                         "(default: just take the exe from the published release)")
     args = ap.parse_args()
 
     idx = json.loads(INDEX.read_text(encoding="utf-8"))
     changed = False
     errors = 0
     if args.installer is not None:
-        changed |= announce_installer(idx, args.installer, Path(args.exe))
+        changed |= announce_installer(idx, args.installer, Path(args.exe) if args.exe else None)
     for m in idx["mods"]:
         if args.installer is not None and not args.only:
             break
