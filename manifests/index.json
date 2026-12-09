@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1796797706,
+  "serial": 1796808523,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -165,6 +165,28 @@
               "url": "https://github.com/LavaGang/MelonLoader/releases/download/v0.5.7/MelonLoader.x86.zip",
               "sha256": "dc099364d388831b23e1b0beeedc0dc148f730452207efb9fb7d20c015d8f01e",
               "size": 17939373
+            }
+          }
+        }
+      }
+    },
+    "melonloader-0.7.4-ci.2687": {
+      "type": "melonloader",
+      "name": "MelonLoader 0.7.4 nightly (ci.2687)",
+      "source": {
+        "type": "url",
+        "url": "https://nightly.link/LavaGang/MelonLoader/actions/runs/48026390580/MelonLoader.Windows.x64.CI.Release.zip",
+        "version": "0.7.4-ci.2687",
+        "file": "MelonLoader.Windows.x64.CI.Release.zip",
+        "note": "MelonLoader nightly build from GitHub Actions run 48026390580 (commit 89df3b7), via nightly.link. The SHA-256 equals GitHub's digest of the artifact. Artifact expires 2027-03-08.",
+        "pinned": {
+          "version": "0.7.4-ci.2687",
+          "assets": {
+            "x64": {
+              "name": "MelonLoader.Windows.x64.CI.Release.zip",
+              "url": "https://nightly.link/LavaGang/MelonLoader/actions/runs/48026390580/MelonLoader.Windows.x64.CI.Release.zip",
+              "sha256": "e3905088f02fa762e8af70ff4d6bad0f7daee250660b76e00d2eb11cbacbb0c6",
+              "size": 25620297
             }
           }
         }
@@ -719,6 +741,18 @@
       "unity": {
         "company": "Schell Games",
         "product": "I Expect You To Die 2"
+      }
+    },
+    {
+      "id": "i-expect-you-to-die-3",
+      "name": "I Expect You To Die 3: Cog in the Machine",
+      "engine": "unity",
+      "stores": {
+        "steam": 2296380
+      },
+      "unity": {
+        "company": "Schell Games",
+        "product": "I Expect You To Die 3"
       }
     },
     {
@@ -6961,18 +6995,18 @@
         "repo": "floh-bhaptics/SuperhotVR_bhaptics",
         "asset_pattern": "*.zip",
         "pinned": {
-          "version": "1.0.0",
-          "tag": "v1.0.0",
+          "version": "1.1.0",
+          "tag": "v1.1.0",
           "published": null,
           "assets": {
             "main": {
               "name": "SuperhotVR_bhaptics.zip",
-              "url": "https://github.com/floh-bhaptics/SuperhotVR_bhaptics/releases/download/v1.0.0/SuperhotVR_bhaptics.zip",
-              "sha256": "ab0d9a5af4448d8543b51fcc666fc21b648b703576ca471b9ff02bb580bae812",
-              "size": 1961793
+              "url": "https://github.com/floh-bhaptics/SuperhotVR_bhaptics/releases/download/v1.1.0/SuperhotVR_bhaptics.zip",
+              "sha256": "2bd22fac8b0ed1711a5cda1e3ed6585511799215bb3696e49b02ed5fa3345a37",
+              "size": 1962115
             }
           },
-          "dll_version": "2.0.0",
+          "dll_version": "1.1.0",
           "needs_vcredist": "x64"
         }
       },
@@ -7129,9 +7163,55 @@
           "to": "Mods"
         }
       ]
+    },
+    {
+      "id": "i-expect-you-to-die-3-bhaptics",
+      "name": "bHaptics for I Expect You To Die 3",
+      "game": "i-expect-you-to-die-3",
+      "author": "floh-bhaptics",
+      "description": "Recoil, telekinesis, the game's controller vibrations on the arms, damage, explosions, eating and drinking, level-specific effects.",
+      "homepage": "https://github.com/floh-bhaptics/IExpectYouToDie3_bhaptics",
+      "requires_schema": 3,
+      "play_mode": "vr",
+      "requires": [
+        {
+          "loader": "melonloader-0.7.4-ci.2687",
+          "version": "==0.7.4.2687"
+        }
+      ],
+      "source": {
+        "type": "github_release",
+        "repo": "floh-bhaptics/IExpectYouToDie3_bhaptics",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "published": null,
+          "assets": {
+            "main": {
+              "name": "IExpectYouToDie3_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/IExpectYouToDie3_bhaptics/releases/download/v1.0.0/IExpectYouToDie3_bhaptics.zip",
+              "sha256": "f68dc0a45c886b8193bf1b2b674f30d59783f9eede11a9ce36276d40e506f2c8",
+              "size": 1967582
+            }
+          },
+          "dll_version": "1.0.0",
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "dll": "Mods/IExpectYouToDie3_bhaptics.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "Mods"
+        }
+      ],
+      "note": "The game runs on Unity 6, which only a MelonLoader nightly build supports so far - the installer sets up exactly that build (0.7.4-ci.2687)."
     }
   ],
-  "generated": "2026-12-09T06:28:26Z",
+  "generated": "2026-12-09T09:28:43Z",
   "installer": {
     "version": "0.6.2",
     "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v0.6.2/bHapticsModInstaller.exe",
