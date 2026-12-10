@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1796808523,
+  "serial": 1796888834,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -1524,45 +1524,70 @@
       "note": "Also works together with the UEVR VR injector."
     },
     {
-      "id": "moh-above-and-beyond-bhaptics",
-      "name": "bHaptics + ProTube for Medal of Honor: Above and Beyond",
+      "id": "moh-above-and-beyond-bhaptics-lua",
+      "name": "bHaptics for Medal of Honor: Above and Beyond",
       "game": "medal-of-honor-above-and-beyond",
-      "author": "Astienth",
-      "description": "",
-      "homepage": "https://github.com/Astienth/MedalOfHonorAAB_bHaptics_ProVolver",
-      "requires_schema": 3,
+      "author": "floh-bhaptics",
+      "description": "Based on Astienth's mod, without the separate server: just start the game. Directional damage; Death; Low health heartbeat; Healing; Recoil (one- and two-handed, scoped, mounted guns); Reloading; Explosions; Vehicles",
+      "homepage": "https://github.com/floh-bhaptics/MOHABHaptics",
+      "requires_schema": 2,
+      "requires": [
+        {
+          "loader": "ue4ss",
+          "version": "==3.0.1",
+          "path": "Mohab/Binaries/Win64"
+        }
+      ],
       "source": {
         "type": "github_release",
-        "repo": "Astienth/MedalOfHonorAAB_bHaptics_ProVolver",
+        "repo": "floh-bhaptics/MOHABHaptics",
         "asset_pattern": "*.zip",
         "pinned": {
-          "version": "1.0",
-          "tag": "1.0",
-          "published": null,
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "published": "2026-12-10T07:36:54Z",
           "assets": {
             "main": {
-              "name": "MOHAB_Bhaptics.zip",
-              "url": "https://github.com/Astienth/MedalOfHonorAAB_bHaptics_ProVolver/releases/download/1.0/MOHAB_Bhaptics.zip",
-              "sha256": "9d54607e13e03992c03591aa5fbe2cb6a67cba775c84395b6fd2221624e33e53",
-              "size": 9932537
+              "name": "MedalOfHonorAAB_bhaptics_LUA.zip",
+              "url": "https://github.com/floh-bhaptics/MOHABHaptics/releases/download/v1.0.0/MedalOfHonorAAB_bhaptics_LUA.zip",
+              "sha256": "1fb431ad4e6338b184f5f94016f77a1d882e1a000104db0503d9fb0d2e4c6dc7",
+              "size": 1431609
             }
           },
           "needs_vcredist": "x64"
         }
       },
       "detect": {
-        "file": "MOHAB_Bhaptics.bat"
+        "file": "Mohab/Binaries/Win64/Mods/MOHABHaptics/Scripts/main.lua"
       },
+      "replaces": [
+        "MOHAB_Bhaptics.bat",
+        "Mohab/Binaries/Win64/bhaptics_protube_hook.exe",
+        "Mohab/Binaries/Win64/Mods/Bhaptics/Scripts/main.lua",
+        "Mohab/Binaries/Win64/Mods/Bhaptics/Scripts/socket.lua",
+        "Mohab/Binaries/Win64/Mods/Bhaptics/Scripts/socket/core.dll",
+        "Mohab/Binaries/Win64/Mods/Bhaptics/bhapticsPython/bhaptics_server.exe",
+        "Mohab/Binaries/Win64/Mods/Bhaptics/bhapticsPython/ForceTubeVR_API_x64.dll"
+      ],
       "steps": [
         {
           "action": "extract",
-          "to": "."
+          "to": "Mohab/Binaries/Win64/Mods/MOHABHaptics/Scripts",
+          "flatten": true,
+          "include": [
+            "scripts/main.lua",
+            "lib/bhaptics_library.dll",
+            "lib/bhaptics_wrapper.dll"
+          ]
+        },
+        {
+          "action": "ensure_line",
+          "file": "Mohab/Binaries/Win64/Mods/mods.txt",
+          "line": "MOHABHaptics : 1",
+          "match": "^\\s*MOHABHaptics\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
         }
-      ],
-      "launch": {
-        "file": "MOHAB_Bhaptics.bat"
-      },
-      "note": "Starts a small bHaptics server next to the game, so always launch through the Launch button. Wait until you are in the game before expecting effects."
+      ]
     },
     {
       "id": "ready-or-not-bhaptics",
@@ -7211,7 +7236,7 @@
       "note": "The game runs on Unity 6, which only a MelonLoader nightly build supports so far - the installer sets up exactly that build (0.7.4-ci.2687)."
     }
   ],
-  "generated": "2026-12-09T09:28:43Z",
+  "generated": "2026-12-10T07:47:14Z",
   "installer": {
     "version": "0.6.2",
     "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v0.6.2/bHapticsModInstaller.exe",
