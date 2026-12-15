@@ -16,6 +16,11 @@ Which release asset belongs to a mod is described in its "source":
     loaders only: "arch_assets": {"x64": "MelonLoader.x64.zip", "x86": "MelonLoader.x86.zip"}
     "tag": "v0.6.0" pins a source to that release instead of following the latest one
     "tag_prefix": "rdr2-v" follows the newest release whose tag starts with that (several mods in one repo)
+    "extra_assets": {"bonelib": {"repo": "yowchap/BoneLib", "asset": "BoneLib.zip"}} adds a file from
+        another repo's latest release (optional "tag"), e.g. a library the mod needs; a step uses it
+        with "asset": "bonelib". The mod's own asset stays the first one (the default for steps).
+If a tag is no version number (e.g. "release"), the version comes from the main DLL (MelonInfo /
+BepInPlugin) or the asset's file name.
 Other source types:
     "type": "url"               fixed URL (e.g. a Notion attachment): hashed once (--force re-hashes)
     "type": "bhaptics_release"  "name": app name on bHaptics' download service (the "Download the
@@ -213,6 +218,32 @@ def version_from_filename(fname: str) -> str | None:
     return m.group(1) if m else None
 
 
+def pin_extras(entry_name: str, src: dict, old: dict, force: bool) -> tuple[dict, bool]:
+    """Pinned assets for src["extra_assets"] (files from other repos). Returns (assets, changed)."""
+    out, changed = {}, False
+    for key, e in (src.get("extra_assets") or {}).items():
+        rel = release_by_tag(e["repo"], e["tag"]) if e.get("tag") else latest_release(e["repo"])
+        a = pick_assets(e, rel)["main"]
+        o = (old.get("assets") or {}).get(key, {})
+        digest = (a.get("digest") or "").removeprefix("sha256:")
+        if not force and o.get("url") == a["browser_download_url"] and o.get("size") == a.get("size") \
+                and (not digest or digest == o.get("sha256")):
+            out[key] = o
+            continue
+        with tempfile.TemporaryDirectory() as td:
+            sha = download(a["browser_download_url"], Path(td) / a["name"])
+            size = (Path(td) / a["name"]).stat().st_size
+        if digest and digest != sha:
+            raise RuntimeError(f"{entry_name}: GitHub digest and downloaded file differ for {a['name']}!")
+        out[key] = {"name": a["name"], "url": a["browser_download_url"], "sha256": sha, "size": size,
+                    "repo": e["repo"], "tag": rel.get("tag_name")}
+        print(f"  {entry_name}: {key} -> {e['repo']} {rel.get('tag_name')}")
+        changed = True
+    if set(out) != set(k for k in (old.get("assets") or {}) if k in (src.get("extra_assets") or {})):
+        changed = True
+    return out, changed
+
+
 def pin(entry_name: str, src: dict, dll_names: list[str], force: bool) -> bool:
     """Update src["pinned"] in place. Returns True if something changed."""
     if src.get("type") == "bhaptics_release":
@@ -262,6 +293,7 @@ def pin(entry_name: str, src: dict, dll_names: list[str], force: bool) -> bool:
                            tag.startswith(src["tag_prefix"]) else tag)
     old = src.get("pinned") or {}
     picked = pick_assets(src, rel)
+    extras, extras_changed = pin_extras(entry_name, src, old, force)
     if old.get("tag") == tag and not force:
         # Same tag - but an asset may have been replaced (only possible without immutable releases).
         same = True
@@ -272,7 +304,11 @@ def pin(entry_name: str, src: dict, dll_names: list[str], force: bool) -> bool:
                     or (digest and digest != o.get("sha256")):
                 same = False
         if same:
-            return False
+            if not extras_changed:
+                return False
+            main_keys = [k for k in old.get("assets", {}) if k not in extras]
+            old["assets"] = {**{k: old["assets"][k] for k in main_keys}, **extras}
+            return True
         print(f"  ! {entry_name}: assets of {tag} changed since they were pinned")
     pinned = {"version": version, "tag": tag, "published": rel.get("published_at"), "assets": {}}
     with tempfile.TemporaryDirectory() as td:
@@ -292,10 +328,15 @@ def pin(entry_name: str, src: dict, dll_names: list[str], force: bool) -> bool:
         if dll_names:
             dv = dll_version_of(files, dll_names)
             pinned["dll_version"] = dv
-            if dv and version and dv != version:
+            if dv and version and version[0].isdigit() and dv != version:
                 print(f"  ! {entry_name}: release {tag} contains DLL version {dv}")
             if dll_names and dv is None:
                 print(f"  ! {entry_name}: main DLL {dll_names} not found in the release assets")
+        if not (version and version[0].isdigit()):  # tag like "release": no version in it
+            version = pinned.get("dll_version") or version_from_filename(next(iter(picked.values()))["name"])
+            pinned["version"] = version
+            print(f"  {entry_name}: tag {tag} is no version number - using {version}")
+    pinned["assets"].update(extras)
     src["pinned"] = pinned
     print(f"  {entry_name}: {old.get('tag', '-')} -> {tag}")
     return True
