@@ -1,12 +1,14 @@
 # Builds the installer on GitHub and creates a DRAFT release with it.
 #
 # Start it by pushing a version tag that matches bhaptics_installer/__init__.py:
-#     git tag v0.6.2
-#     git push origin v0.6.2
-# Then: check the draft, VirusTotal upload, publish, update_index.py --installer, sign the index.
+#     git tag v0.7.0
+#     git push origin v0.7.0
+# Then, on the maintainer's PC: scripts\sign_release.ps1 0.7.0 (code signing), VirusTotal upload,
+# publish, update_index.py --installer, sign the index.
 # (README_modders.md, section "Release a new installer version")
 #
-# The mod-list signing key is NOT used here - the index stays signed on the maintainer's PC.
+# No signing key or certificate is used here: the code signing certificate (Certum, SimplySign) and
+# the mod-list signing key both stay with the maintainer.
 # The exe gets a build provenance attestation, so anyone can check that it was built from this repo:
 #     gh attestation verify bHapticsModInstaller.exe --repo floh-bhaptics/bhaptics-mod-installer
 
@@ -55,9 +57,8 @@ jobs:
         shell: pwsh
         run: ./build.ps1
 
-      # Later, with the code signing certificate: sign dist/bHapticsModInstaller.exe here, before the
-      # attestation. The signing secrets go into a protected "signing" environment that needs the
-      # maintainer's approval (environment: signing on the job).
+      # The exe is code-signed afterwards on the maintainer's PC (scripts/sign_release.ps1), which checks
+      # this attestation first and keeps the unsigned build as bHapticsModInstaller-unsigned.exe.
 
       - name: Build provenance attestation
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8  # v4

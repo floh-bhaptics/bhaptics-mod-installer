@@ -40,8 +40,15 @@ When you start the installer for the first time, Windows may show a blue or red 
 by many people yet. It doesn't mean that anything harmful was found. To start the installer,
 click **More info** → **Run anyway**.
 
-Before you do, you can check the file yourself:
+From version 0.7.0 on, the installer is digitally signed. The box then names the publisher
+**Open Source Developer Florian Wolfgang Fahrenberger** instead of "Unknown publisher". The box can
+still appear for a while, until Windows has seen enough downloads of the signed program.
 
+Before you click, you can check the file yourself:
+
+- **Signature:** right-click the exe → **Properties** → tab **Digital Signatures**. It must show
+  "Open Source Developer Florian Wolfgang Fahrenberger", and **Details** must say "This digital
+  signature is OK."
 - **Virus scan:** every [release](https://github.com/floh-bhaptics/bhaptics-mod-installer/releases)
   has a link to its [VirusTotal](https://www.virustotal.com) scan, where the file was checked by
   about 70 antivirus programs. (One or two "generic" hits on PyInstaller-built programs are a

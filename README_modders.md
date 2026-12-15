@@ -240,25 +240,49 @@ list should be signed before a build.
 
 ## 6. Release a new installer version
 
-The exe is built on GitHub, from the code in the repository. Your PC only signs the mod list,
-as before.
+The exe is built on GitHub, from the code in the repository. Your PC signs it with the code signing
+certificate and signs the mod list, as before.
 
-1. Set the new version in `bhaptics_installer\__init__.py` (`__version__ = "0.6.2"`). Make sure the
+**One-time setup for code signing** (maintainer only):
+
+- **SimplySign Desktop** from Certum, logged in to the SimplySign account with the phone app.
+- **signtool:** part of the Windows SDK (`winget install --id Microsoft.WindowsSDK.10.0.26100 -e`,
+  or only "Signing Tools for Desktop Apps" from the SDK installer). The script finds it by itself.
+- **GitHub CLI** 2.49 or newer: `winget install --id GitHub.cli`. It needs write access to this repo:
+  either `gh auth login` once, or a fine-grained token for this repository only (Contents:
+  read and write) set for the current window with `set GH_TOKEN=github_pat_...`.
+
+Steps:
+
+1. Set the new version in `bhaptics_installer\__init__.py` (`__version__ = "0.7.0"`). Make sure the
    mod list is signed (`python scripts\sign_index.py verify`). Commit and push.
 2. Tag the version. This starts the build:
 
    ```bat
-   git tag v0.6.2
-   git push origin v0.6.2
+   git tag v0.7.0
+   git push origin v0.7.0
    ```
 
    The tag must match `__version__`, otherwise the build stops right away. Progress is visible under
-   **Actions** in the repo. After about 5-10 minutes there is a **draft** release with the exe, the
-   `.sha256` file and prepared release notes (hash, VirusTotal link, build log, verify command).
-3. **VirusTotal:** download the exe from the draft, open <https://www.virustotal.com>, tab **File**,
-   and drop it there. No account needed. The link in the release notes then works.
-4. Edit the draft: add what's new at the top of the notes. **Publish.**
-5. Announce it in the mod list, so installers from 0.6.0 on offer the update:
+   **Actions** in the repo. After about 5-10 minutes there is a **draft** release with the unsigned
+   exe, the `.sha256` file and prepared release notes.
+3. **Code signing:** connect SimplySign Desktop (tray icon, **Connect**, code from the phone app),
+   then:
+
+   ```bat
+   powershell -ExecutionPolicy Bypass -File scripts\sign_release.ps1 0.7.0
+   ```
+
+   The script downloads the exe from the draft, checks the build attestation (proof that GitHub
+   built it from this repo), signs it with a timestamp, checks the signature and uploads the signed
+   exe and its `.sha256`. It also attaches the unsigned build as `bHapticsModInstaller-unsigned.exe`
+   (the attestation belongs to that file) and updates hash, VirusTotal link and verify hint in the
+   notes. The release stays a draft.
+4. **VirusTotal:** open <https://www.virustotal.com>, tab **File**, and drop the **signed** exe
+   there (the script prints where it is). No account needed. The link in the release notes then
+   works.
+5. Edit the draft: add what's new at the top of the notes. **Publish.**
+6. Announce it in the mod list, so installers from 0.6.0 on offer the update:
 
    ```bat
    python scripts\update_index.py --installer
@@ -266,21 +290,26 @@ as before.
 
    The script reads the version from `__init__.py`, downloads the exe from the published release and
    writes its hash into the mod list.
-6. [Sign and publish](#4-sign-and-publish-the-mod-list).
+7. [Sign and publish](#4-sign-and-publish-the-mod-list).
 
-Keep the order: publish the release first (step 4), then push the signed list (step 6). Otherwise
-installers try to download an exe that isn't public yet.
+Keep the order: sign the exe before publishing (step 3), publish the release before pushing the
+signed list (steps 5 and 7). A published release can't be changed any more, and installers would
+try to download an exe that isn't public yet.
 
 **Something went wrong?** If the build fails, fix it, delete the tag and push it again:
-`git tag -d v0.6.2`, `git push origin :refs/tags/v0.6.2`, then tag again. A draft that was already
-created is updated by the new run. A **published** release can't be replaced (immutable
-releases) - use a new version number instead.
+`git tag -d v0.7.0`, `git push origin :refs/tags/v0.7.0`, then tag again. A draft that was already
+created is updated by the new run (with an unsigned exe again: run `sign_release.ps1` once more).
+A **published** release can't be replaced (immutable releases) - use a new version number instead.
 
-**Checking a release:** anyone can verify that the exe was built by this repo's workflow, with the
-[GitHub CLI](https://cli.github.com):
+**Without the certificate** (e.g. someone else takes over the project): skip step 3. The exe is
+then unsigned, like all versions up to 0.6.x.
+
+**Checking a release:** the signature shows up in the exe's properties (tab **Digital
+Signatures**, "Open Source Developer Florian Wolfgang Fahrenberger"). Anyone can also verify that
+the unsigned build came from this repo's workflow, with the [GitHub CLI](https://cli.github.com):
 
 ```bat
-gh attestation verify bHapticsModInstaller.exe --repo floh-bhaptics/bhaptics-mod-installer
+gh attestation verify bHapticsModInstaller-unsigned.exe --repo floh-bhaptics/bhaptics-mod-installer
 ```
 
 ---
