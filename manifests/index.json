@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1797334819,
+  "serial": 1797347070,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -56,10 +56,7 @@
         }
       },
       "detect": "BepInEx/core/BepInEx.dll",
-      "version_from": "file_version",
-      "keep": [
-        "doorstop_config.ini"
-      ]
+      "version_from": "file_version"
     },
     "bepinex6-il2cpp-pre2": {
       "name": "BepInEx 6 (IL2CPP)",
@@ -78,10 +75,7 @@
         }
       },
       "detect": "BepInEx/core/BepInEx.Unity.IL2CPP.dll",
-      "version_from": "file_version",
-      "keep": [
-        "doorstop_config.ini"
-      ]
+      "version_from": "file_version"
     },
     "ue4ss": {
       "name": "UE4SS",
@@ -7236,7 +7230,7 @@
       "note": "The game runs on Unity 6, which only a MelonLoader nightly build supports so far - the installer sets up exactly that build (0.7.4-ci.2687)."
     }
   ],
-  "generated": "2026-12-15T11:40:19Z",
+  "generated": "2026-12-15T15:04:30Z",
   "installer": {
     "version": "1.0.0",
     "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v1.0.0/bHapticsModInstaller.exe",
