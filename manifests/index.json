@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1796888834,
+  "serial": 1797334819,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -7236,12 +7236,12 @@
       "note": "The game runs on Unity 6, which only a MelonLoader nightly build supports so far - the installer sets up exactly that build (0.7.4-ci.2687)."
     }
   ],
-  "generated": "2026-12-10T07:47:14Z",
+  "generated": "2026-12-15T11:40:19Z",
   "installer": {
-    "version": "0.6.2",
-    "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v0.6.2/bHapticsModInstaller.exe",
-    "sha256": "9a76aca0208754fd08142e48717f888f697771accc47f9297ca114c422188433",
-    "size": 77977957,
-    "notes": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/tag/v0.6.2"
+    "version": "1.0.0",
+    "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v1.0.0/bHapticsModInstaller.exe",
+    "sha256": "cb2b107f87adc675daa13592de7deb649f07b20c49dddb2c53b797760dc093d1",
+    "size": 77997136,
+    "notes": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/tag/v1.0.0"
   }
 }
