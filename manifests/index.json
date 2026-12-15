@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1797355325,
+  "serial": 1797369269,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -639,6 +639,17 @@
         "company": "Free Lives",
         "product": "GORN"
       }
+    },
+    {
+      "id": "green-hell-vr",
+      "name": "Green Hell VR",
+      "engine": "unity",
+      "stores": {
+        "steam": 1782330
+      },
+      "exe_names": [
+        "GHVR.exe"
+      ]
     },
     {
       "id": "gun-club-vr",
@@ -7255,9 +7266,53 @@
         }
       ],
       "note": "The game runs on Unity 6, which only a MelonLoader nightly build supports so far - the installer sets up exactly that build (0.7.4-ci.2687)."
+    },
+    {
+      "id": "green-hell-vr-bhaptics",
+      "name": "bHaptics for Green Hell VR",
+      "game": "green-hell-vr",
+      "author": "floh-bhaptics",
+      "description": "For the new PC VR version (the port of the PSVR2 version with co-op). Directional damage from animals and spears; Venom, wasps, fire, falling, bleeding; Arm injuries, leeches, bandaging and healing; Low health, out of breath, fever, hunger, thirst; Weapons and tools, bow, blowpipe; Rain, thunder, swimming and diving; Eating, drinking, backpack and holsters; Controller vibrations on the arms",
+      "homepage": "https://github.com/floh-bhaptics/GreenHellVR_bhaptics",
+      "requires_schema": 1,
+      "requires": [
+        {
+          "loader": "melonloader",
+          "version": ">=0.6.1"
+        }
+      ],
+      "source": {
+        "type": "github_release",
+        "repo": "floh-bhaptics/GreenHellVR_bhaptics",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "0.1.0",
+          "tag": "v0.1.0",
+          "published": "2026-12-15T21:11:01Z",
+          "assets": {
+            "main": {
+              "name": "GreenHellVR_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/GreenHellVR_bhaptics/releases/download/v0.1.0/GreenHellVR_bhaptics.zip",
+              "sha256": "b3933bd1d33ec51f00fef8d516434534c09cc3393e7cc05789527e6ca586163f",
+              "size": 1968098
+            }
+          },
+          "needs_vcredist": "x64",
+          "dll_version": "0.1.0"
+        }
+      },
+      "detect": {
+        "dll": "Mods/GreenHellVR_bhaptics.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "Mods"
+        }
+      ]
     }
   ],
-  "generated": "2026-12-15T17:22:05Z",
+  "generated": "2026-12-15T21:14:29Z",
   "installer": {
     "version": "1.0.1",
     "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v1.0.1/bHapticsModInstaller.exe",
