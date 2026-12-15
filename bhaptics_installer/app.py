@@ -399,6 +399,7 @@ class InstallerApp:
             versions.append(f"v{s.latest_version} available")
         if s.loader and not s.loader.ok and s.state in ("not_installed", "update", "modified"):
             versions.append(f"{s.loader.name} will be installed too" if not s.loader.version
+                            else f"{s.loader.name} will be repaired too" if s.loader.problem
                             else f"{s.loader.name} will be updated too")
 
         action = {"not_installed": ("Install", ft.Icons.DOWNLOAD),
@@ -407,8 +408,11 @@ class InstallerApp:
         tip = None
         if s.state == "installed" and not s.loader_ok:
             # the mod itself is fine - only its mod loader is missing or too old
-            verb = "Update" if s.loader.version else "Install"
-            action = (f"{verb} {s.loader.name}", ft.Icons.UPGRADE)
+            if s.loader.problem:
+                action = (f"Repair {s.loader.name}", ft.Icons.BUILD_OUTLINED)
+            else:
+                verb = "Update" if s.loader.version else "Install"
+                action = (f"{verb} {s.loader.name}", ft.Icons.UPGRADE)
         if s.state == "modified" or (s.state == "installed" and not s.loader_ok):
             found, todo = s.repair_details()
             if found:

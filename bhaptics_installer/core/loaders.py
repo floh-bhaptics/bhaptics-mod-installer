@@ -29,6 +29,30 @@ from .util import norm_version, safe_extract
 
 Progress = Callable[[float, str], None]
 
+DOORSTOP_INI = "doorstop_config.ini"
+
+
+def doorstop_problem(base: Path) -> str | None:
+    """Doorstop 4 proxy DLL next to a Doorstop 3 config: BepInEx silently doesn't start.
+
+    BepInEx 5.4.23+ and 6 ship Doorstop 4 (".doorstop_version" = 4.x), which reads
+    [General] target_assembly. The Doorstop 3 config of BepInEx <= 5.4.22 uses
+    [UnityDoorstop] targetAssembly - Doorstop 4 then looks for "Doorstop.dll", doesn't
+    find it and disables itself: no console, no log, no mods. The old config alone is
+    fine (it belongs to an old, working BepInEx), so check both files.
+    """
+    try:
+        version = (base / ".doorstop_version").read_text(encoding="utf-8", errors="replace").strip()
+        if not version.startswith("4"):
+            return None
+        ini = (base / DOORSTOP_INI).read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return None
+    if re.search(r"^\s*\[UnityDoorstop\]", ini, re.M | re.I):
+        return ("doorstop_config.ini is from an older BepInEx and doesn't match the installed one, "
+                "so BepInEx doesn't start")
+    return None
+
 
 class Loader:
     def __init__(self, loader_id: str, d: dict):
@@ -57,6 +81,16 @@ class Loader:
                 return "unknown"
         return "unknown"
 
+    # -- health ----------------------------------------------------------------
+    def problem(self, base: Path) -> str | None:
+        """Something that keeps an installed loader from starting, even though its version is fine."""
+        return doorstop_problem(base)
+
+    def fix_before_reinstall(self, base: Path) -> None:
+        """Remove files that a reinstall must replace even if the index lists them under "keep"."""
+        if doorstop_problem(base):
+            (base / DOORSTOP_INI).unlink(missing_ok=True)
+
     # -- install ---------------------------------------------------------------
     def install(self, base: Path, arch: str, progress: Progress, game_dir: Path | None = None) -> str:
         asset = net.resolve_source(self.d["source"])["main"]
@@ -78,6 +112,12 @@ class Loader:
 
 
 class MelonLoaderLoader(Loader):
+    def problem(self, base: Path) -> str | None:
+        return None
+
+    def fix_before_reinstall(self, base: Path) -> None:
+        pass
+
     def installed_version(self, base: Path, game_dir: Path | None = None) -> str | None:
         return melonloader.installed_version(base)
 

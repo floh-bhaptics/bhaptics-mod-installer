@@ -71,6 +71,7 @@ class LoaderState:
     version: str | None
     spec: str | None
     ok: bool
+    problem: str | None = None    # installed in the right version, but broken (e.g. doorstop config)
 
 
 @dataclass
@@ -105,7 +106,10 @@ class ModStatus:
                          f"or another mod): {names(self.changed_files)}")
         if self.missing_files or self.changed_files:
             actions.append("put the mod's files back as they were installed")
-        if self.loader and not self.loader.ok:
+        if self.loader and self.loader.problem:
+            found.append(f"{self.loader.name}: {self.loader.problem}")
+            actions.append(f"repair {self.loader.name}")
+        elif self.loader and not self.loader.ok:
             spec = self.loader.spec or ""
             parts = [x.strip() for x in spec.split(",") if x.strip()]
             words = [f"{x[2:]} or newer" if x.startswith(">=") else f"older than {x[1:]}" if x.startswith("<")
@@ -132,9 +136,12 @@ def loader_state(game: DetectedGame, mod: ModDef, index: Index) -> LoaderState |
         loader = get_loader(req["loader"], index.loaders)
     except RuntimeError:
         return LoaderState(req["loader"], req["loader"], None, req.get("version"), False)
-    version = loader.installed_version(game.path / req.get("path", "."), game.path)
+    lbase = game.path / req.get("path", ".")
+    version = loader.installed_version(lbase, game.path)
+    problem = loader.problem(lbase) if version is not None else None
     return LoaderState(loader.id, loader.name, version, req.get("version"),
-                       version is not None and satisfies_loader(version, req.get("version")))
+                       version is not None and satisfies_loader(version, req.get("version")) and not problem,
+                       problem)
 
 
 def all_prerequisites(game: DetectedGame, mod: ModDef) -> list[dict]:
@@ -290,15 +297,23 @@ def install_mod(game: DetectedGame, mod: ModDef, index: Index, progress: Progres
         loader = get_loader(req["loader"], index.loaders)
         lbase = _inside(gd, req.get("path", "."))
         current = loader.installed_version(lbase, gd)
-        if current is None or not satisfies_loader(current, req.get("version")):
-            log.info("%s: %s %s found, mod needs %s -> installing %s", mod.id, loader.name,
-                     current or "not", req.get("version") or "any version", loader.name)
+        problem = loader.problem(lbase) if current is not None else None
+        if current is None or not satisfies_loader(current, req.get("version")) or problem:
+            if problem:
+                log.info("%s: %s %s is broken (%s) -> reinstalling", mod.id, loader.name, current, problem)
+            else:
+                log.info("%s: %s %s found, mod needs %s -> installing %s", mod.id, loader.name,
+                         current or "not", req.get("version") or "any version", loader.name)
             if not isinstance(loader, MelonLoaderLoader):
                 melonloader.release_winhttp(lbase)  # BepInEx would overwrite MelonLoader's winhttp.dll
+            loader.fix_before_reinstall(lbase)
             loader.install(lbase, game.arch, lambda f, msg: progress(f * 0.5, msg), gd)
             current = loader.installed_version(lbase, gd)
             if current is None or not satisfies_loader(current, req.get("version")):
                 raise RuntimeError(f"Installed {loader.name} {current}, but this mod needs {req.get('version')}.")
+            problem = loader.problem(lbase)
+            if problem:
+                raise RuntimeError(f"{loader.name} is still broken after reinstalling: {problem}")
         # MelonLoader as winhttp.dll (also fixes earlier installs); warns if BepInEx is there too
         warnings += melonloader.check_proxy(lbase)
         base = 0.5
