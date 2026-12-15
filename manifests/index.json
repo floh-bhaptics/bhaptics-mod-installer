@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1797347070,
+  "serial": 1797355325,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -2423,33 +2423,47 @@
       "id": "bonelab-bhaptics",
       "name": "bHaptics for BONELAB",
       "game": "bonelab",
-      "author": "floh-bhaptics",
-      "description": "Gun recoil left/right; Directional hits (bullets, slices, blunt, explosions, fire, ice, ...); Heart beating when on low health; Holstering guns",
-      "homepage": "https://github.com/floh-bhaptics/Bonelab_bhaptics",
+      "author": "SoapyScripter, floh-bhaptics",
+      "description": "Gun recoil left/right and two-handed, scaled per gun; Directional hits (bullets, slices, blunt, explosions, fire, ice, ...); Heart beating when on low health; Holstering items; Switching avatars; BoneMenu page with settings. Installs BoneLib if it is missing.",
+      "homepage": "https://github.com/SoapyScripter/bonelab_bhaptics",
       "requires_schema": 2,
       "requires": [
         {
           "loader": "melonloader",
-          "version": ">=0.6.1"
+          "version": ">=0.6.6"
         }
       ],
       "source": {
         "type": "github_release",
-        "repo": "floh-bhaptics/Bonelab_bhaptics",
+        "repo": "SoapyScripter/bonelab_bhaptics",
         "asset_pattern": "*.zip",
+        "extra_assets": {
+          "bonelib": {
+            "repo": "yowchap/BoneLib",
+            "asset": "BoneLib.zip"
+          }
+        },
         "pinned": {
-          "version": "3.2.0",
-          "tag": "v3.2.0",
-          "published": null,
+          "version": "3.3.0",
+          "tag": "release",
+          "published": "2026-07-25T15:02:11Z",
           "assets": {
             "main": {
-              "name": "Bonelab_bhaptics.zip",
-              "url": "https://github.com/floh-bhaptics/Bonelab_bhaptics/releases/download/v3.2.0/Bonelab_bhaptics.zip",
-              "sha256": "e24413791ab6859e8675907d3ee24b6d504332751aa98e5e972478577086017a",
-              "size": 36845
+              "name": "Bonelab_bHaptics_V3.3.0.zip",
+              "url": "https://github.com/SoapyScripter/bonelab_bhaptics/releases/download/release/Bonelab_bHaptics_V3.3.0.zip",
+              "sha256": "e13ceba04c22de57b3ec8407148df2e27aa57dd3110489451af9c3b36c297459",
+              "size": 72440
+            },
+            "bonelib": {
+              "name": "BoneLib.zip",
+              "url": "https://github.com/yowchap/BoneLib/releases/download/v3.2.2/BoneLib.zip",
+              "sha256": "f43f37062e5f9a6982cf1d6458f9d5215df8112fd936ab2e86e145d90f1ab346",
+              "size": 4892131,
+              "repo": "yowchap/BoneLib",
+              "tag": "v3.2.2"
             }
           },
-          "dll_version": "3.2.0"
+          "dll_version": "3.3.0"
         }
       },
       "detect": {
@@ -2458,10 +2472,23 @@
       "steps": [
         {
           "action": "extract",
-          "to": "Mods"
+          "to": ".",
+          "strip_root": true,
+          "include": [
+            "Mods/*"
+          ]
+        },
+        {
+          "action": "extract",
+          "asset": "bonelib",
+          "to": ".",
+          "include": [
+            "Mods/BoneLib.dll"
+          ],
+          "keep_existing": true
         }
       ],
-      "note": "The Fusion multiplayer mod still needs MelonLoader 0.5.9; this mod needs 0.6 or newer."
+      "note": "Needs BoneLib (installed along with it if missing). Fusion multiplayer is optional."
     },
     {
       "id": "boom-box-bhaptics",
@@ -7230,12 +7257,12 @@
       "note": "The game runs on Unity 6, which only a MelonLoader nightly build supports so far - the installer sets up exactly that build (0.7.4-ci.2687)."
     }
   ],
-  "generated": "2026-12-15T15:04:30Z",
+  "generated": "2026-12-15T17:22:05Z",
   "installer": {
-    "version": "1.0.0",
-    "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v1.0.0/bHapticsModInstaller.exe",
-    "sha256": "cb2b107f87adc675daa13592de7deb649f07b20c49dddb2c53b797760dc093d1",
-    "size": 77997136,
-    "notes": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/tag/v1.0.0"
+    "version": "1.0.1",
+    "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v1.0.1/bHapticsModInstaller.exe",
+    "sha256": "ba8bab9b256e859f7b564a3c1a8d6d69465a730192db11c08c4f61cd748393a5",
+    "size": 77997224,
+    "notes": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/tag/v1.0.1"
   }
 }
