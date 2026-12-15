@@ -4,7 +4,7 @@ Feel your VR games on your bHaptics gear: this installer finds the games on your
 bHaptics mod and installs, updates or removes the mod with one click. If a game needs a mod loader
 (MelonLoader, BepInEx, UE4SS), the installer sets that up as well.
 
-**[⬇ Download the latest version](https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/latest)**
+**[⬇ Download the latest version](https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/latest/download/bHapticsModInstaller.exe)**
 
 ![Screenshot of the bHaptics Mod Installer](docs/screenshot.png)
 
