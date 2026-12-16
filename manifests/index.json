@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1797369269,
+  "serial": 1797399226,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -5130,6 +5130,67 @@
     },
     {
       "id": "cyberpunk-2077-bhaptics",
+      "name": "bHaptics for Cyberpunk 2077 (game version 2.51)",
+      "game": "cyberpunk-2077",
+      "author": "yuiver",
+      "description": "For the current game version 2.5.",
+      "homepage": "https://github.com/yuiver4/bhaptics-mod-releases/releases/tag/cyberpunk-2077-v1.0.4",
+      "requires_schema": 3,
+      "play_mode": "flat",
+      "source": {
+        "type": "github_release",
+        "repo": "yuiver4/bhaptics-mod-releases",
+        "tag_prefix": "cyberpunk-2077-v",
+        "asset_pattern": "*-2.51-AllInOne.zip",
+        "pinned": {
+          "version": "1.0.4",
+          "tag": "cyberpunk-2077-v1.0.4",
+          "published": "2026-12-16T02:10:43Z",
+          "assets": {
+            "main": {
+              "name": "Cyberpunk2077-bHaptics-v1.0.4-2.51-AllInOne.zip",
+              "url": "https://github.com/yuiver4/bhaptics-mod-releases/releases/download/cyberpunk-2077-v1.0.4/Cyberpunk2077-bHaptics-v1.0.4-2.51-AllInOne.zip",
+              "sha256": "8a2ae4d308b0b4922af8595f74b1c920f698d996dc8108367df3af5eb0edabd5",
+              "size": 2976199
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "red4ext/plugins/bHapticsMod/BhapticsWrapper.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "."
+        }
+      ],
+      "prerequisites": [
+        {
+          "name": "Cyberpunk 2077 REDMOD (free DLC on Steam) - then enable \"Enable Mods\" in the game launcher's settings",
+          "url": "https://store.steampowered.com/app/2060310/",
+          "check": {
+            "path_exists": "tools/redmod/bin/redMod.exe"
+          }
+        },
+        {
+          "name": "Visual C++ 2015-2022 Redistributable (x64)",
+          "url": "https://aka.ms/vs/17/release/vc_redist.x64.exe",
+          "check": {
+            "vcredist": "x64"
+          }
+        }
+      ],
+      "note": "Start the game once without mods before installing. Comes with RED4ext and redscript (all-in-one package).",
+      "warning": "Contains RED4ext and redscript. If you already use other Cyberpunk mods, their copies of these files are replaced (the installer keeps a backup and restores it on uninstall).",
+      "conflicts": [
+        "cyberpunk-2077-bhaptics-25",
+        "cyberpunk-2077-bhaptics-231"
+      ]
+    },
+    {
+      "id": "cyberpunk-2077-bhaptics-25",
       "name": "bHaptics for Cyberpunk 2077 (game version 2.5)",
       "game": "cyberpunk-2077",
       "author": "yuiver",
@@ -5140,7 +5201,7 @@
       "source": {
         "type": "github_release",
         "repo": "yuiver4/bhaptics-mod-releases",
-        "tag_prefix": "cyberpunk-2077-v",
+        "tag": "cyberpunk-2077-v1.0.1",
         "asset_pattern": "*-2.5-AllInOne.zip",
         "pinned": {
           "version": "1.0.1",
@@ -5185,6 +5246,7 @@
       "note": "Start the game once without mods before installing. Comes with RED4ext and redscript (all-in-one package).",
       "warning": "Contains RED4ext and redscript. If you already use other Cyberpunk mods, their copies of these files are replaced (the installer keeps a backup and restores it on uninstall).",
       "conflicts": [
+        "cyberpunk-2077-bhaptics",
         "cyberpunk-2077-bhaptics-231"
       ]
     },
@@ -5200,7 +5262,7 @@
       "source": {
         "type": "github_release",
         "repo": "yuiver4/bhaptics-mod-releases",
-        "tag_prefix": "cyberpunk-2077-v",
+        "tag": "cyberpunk-2077-v1.0.1",
         "asset_pattern": "*-2.31-AllInOne.zip",
         "pinned": {
           "version": "1.0.1",
@@ -5245,7 +5307,8 @@
       "note": "Start the game once without mods before installing. Comes with RED4ext and redscript (all-in-one package).",
       "warning": "Contains RED4ext and redscript. If you already use other Cyberpunk mods, their copies of these files are replaced (the installer keeps a backup and restores it on uninstall).",
       "conflicts": [
-        "cyberpunk-2077-bhaptics"
+        "cyberpunk-2077-bhaptics",
+        "cyberpunk-2077-bhaptics-25"
       ]
     },
     {
@@ -7312,7 +7375,7 @@
       ]
     }
   ],
-  "generated": "2026-12-15T21:14:29Z",
+  "generated": "2026-12-16T05:33:46Z",
   "installer": {
     "version": "1.0.1",
     "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v1.0.1/bHapticsModInstaller.exe",
