@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1797399226,
+  "serial": 1797412918,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -7349,19 +7349,19 @@
         "repo": "floh-bhaptics/GreenHellVR_bhaptics",
         "asset_pattern": "*.zip",
         "pinned": {
-          "version": "0.1.0",
-          "tag": "v0.1.0",
-          "published": "2026-12-15T21:11:01Z",
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "published": "2026-12-16T09:19:33Z",
           "assets": {
             "main": {
               "name": "GreenHellVR_bhaptics.zip",
-              "url": "https://github.com/floh-bhaptics/GreenHellVR_bhaptics/releases/download/v0.1.0/GreenHellVR_bhaptics.zip",
-              "sha256": "b3933bd1d33ec51f00fef8d516434534c09cc3393e7cc05789527e6ca586163f",
-              "size": 1968098
+              "url": "https://github.com/floh-bhaptics/GreenHellVR_bhaptics/releases/download/v1.0.0/GreenHellVR_bhaptics.zip",
+              "sha256": "71c53871120fb295a66c9a676d7344c173f5c5c9ebf89ce4ed152953ef0ad70d",
+              "size": 1968202
             }
           },
           "needs_vcredist": "x64",
-          "dll_version": "0.1.0"
+          "dll_version": "1.0.0"
         }
       },
       "detect": {
@@ -7375,7 +7375,7 @@
       ]
     }
   ],
-  "generated": "2026-12-16T05:33:46Z",
+  "generated": "2026-12-16T09:21:58Z",
   "installer": {
     "version": "1.0.1",
     "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v1.0.1/bHapticsModInstaller.exe",
