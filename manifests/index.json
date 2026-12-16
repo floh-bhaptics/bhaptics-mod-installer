@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1797412918,
+  "serial": 1797432858,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -185,6 +185,29 @@
           }
         }
       }
+    },
+    "ue4ss-4": {
+      "name": "UE4SS 4",
+      "source": {
+        "type": "url",
+        "version": "4.0.0",
+        "url": "https://github.com/UE4SS-RE/RE-UE4SS/releases/download/v4.0.0/UE4SS_v4.0.0.zip",
+        "pinned": {
+          "version": "4.0.0",
+          "assets": {
+            "main": {
+              "url": "https://github.com/UE4SS-RE/RE-UE4SS/releases/download/v4.0.0/UE4SS_v4.0.0.zip",
+              "sha256": "251ad0d1381a241750e036f5918cbf2b5d7ec58ebc608cb2dd09d459d0c81e45"
+            }
+          }
+        }
+      },
+      "detect": "ue4ss/UE4SS.dll",
+      "version_from": "file_version",
+      "keep": [
+        "ue4ss/Mods/mods.txt",
+        "ue4ss/UE4SS-settings.ini"
+      ]
     }
   },
   "games": [
@@ -951,6 +974,20 @@
       }
     },
     {
+      "id": "reach",
+      "name": "REACH",
+      "engine": "unreal",
+      "stores": {
+        "steam": 3273480
+      },
+      "exe_names": [
+        "Atlas/Binaries/Win64/Atlas-Win64-Shipping.exe"
+      ],
+      "folder_names": [
+        "Atlas"
+      ]
+    },
+    {
       "id": "ready-or-not",
       "name": "Ready or Not",
       "engine": "unreal",
@@ -1548,15 +1585,15 @@
         "repo": "floh-bhaptics/MOHABHaptics",
         "asset_pattern": "*.zip",
         "pinned": {
-          "version": "1.0.0",
-          "tag": "v1.0.0",
-          "published": "2026-12-10T07:36:54Z",
+          "version": "1.0.1",
+          "tag": "v1.0.1",
+          "published": "2026-12-16T14:43:47Z",
           "assets": {
             "main": {
               "name": "MedalOfHonorAAB_bhaptics_LUA.zip",
-              "url": "https://github.com/floh-bhaptics/MOHABHaptics/releases/download/v1.0.0/MedalOfHonorAAB_bhaptics_LUA.zip",
-              "sha256": "1fb431ad4e6338b184f5f94016f77a1d882e1a000104db0503d9fb0d2e4c6dc7",
-              "size": 1431609
+              "url": "https://github.com/floh-bhaptics/MOHABHaptics/releases/download/v1.0.1/MedalOfHonorAAB_bhaptics_LUA.zip",
+              "sha256": "185d732a67a4861320d36fd21d4740341a3ea1caff504dda23bbd4286f209dfa",
+              "size": 1431577
             }
           },
           "needs_vcredist": "x64"
@@ -7373,9 +7410,66 @@
           "to": "Mods"
         }
       ]
+    },
+    {
+      "id": "reach-bhaptics",
+      "name": "bHaptics for REACH",
+      "game": "reach",
+      "author": "floh-bhaptics",
+      "description": "Directional damage from shots, explosions and melee; Death; Low health heartbeat; Healing; Recoil (handgun, shotgun, grenade launcher); Bow draw and release; Shield bash, block, throw and catch; Climbing, grappling, jumping and landing; Explosions nearby",
+      "homepage": "https://github.com/floh-bhaptics/Reach_bhaptics",
+      "requires_schema": 2,
+      "requires": [
+        {
+          "loader": "ue4ss-4",
+          "version": "==4.0.0",
+          "path": "Atlas/Binaries/Win64"
+        }
+      ],
+      "source": {
+        "type": "github_release",
+        "repo": "floh-bhaptics/Reach_bhaptics",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "published": "2026-12-16T14:46:47Z",
+          "assets": {
+            "main": {
+              "name": "Reach_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/Reach_bhaptics/releases/download/v1.0.0/Reach_bhaptics.zip",
+              "sha256": "e054822b7f6bb14c8d264e42d8cef4cb3672311e55cd4730d66359abd521e01c",
+              "size": 1433549
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "Atlas/Binaries/Win64/ue4ss/Mods/Reach_bhaptics/Scripts/main.lua"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "Atlas/Binaries/Win64/ue4ss/Mods/Reach_bhaptics/Scripts",
+          "flatten": true,
+          "include": [
+            "scripts/main.lua",
+            "lib/bhaptics_library.dll",
+            "lib/bhaptics_wrapper.dll"
+          ]
+        },
+        {
+          "action": "ensure_line",
+          "file": "Atlas/Binaries/Win64/ue4ss/Mods/mods.txt",
+          "line": "Reach_bhaptics : 1",
+          "match": "^\\s*Reach_bhaptics\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        }
+      ]
     }
   ],
-  "generated": "2026-12-16T09:21:58Z",
+  "generated": "2026-12-16T14:54:18Z",
   "installer": {
     "version": "1.0.1",
     "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v1.0.1/bHapticsModInstaller.exe",
