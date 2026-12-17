@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1797498060,
+  "serial": 1797498417,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -7416,7 +7416,7 @@
       "name": "bHaptics for REACH",
       "game": "reach",
       "author": "floh-bhaptics",
-      "description": "Directional damage from shots, explosions and melee; Death; Low health heartbeat; Healing; Recoil (handgun, shotgun, grenade launcher); Bow draw and release; Shield bash, block, throw and catch; Climbing, grappling, jumping and landing; Explosions nearby",
+      "description": "Directional damage from bullets, explosions, melee hits and falls; Low health heartbeat, healing, death; Explosions nearby; Bow: drawing, shooting, switching arrows, taking it from your back; Shield: blocking, bashing, throwing and catching; Recoil in one or both hands; Climbing and grappling; Jumping, landing, crouching, jump pads, magnetic glove boost; Picking up mushrooms, bugs and upgrades; Warning when an enemy notices you",
       "homepage": "https://github.com/floh-bhaptics/Reach_bhaptics",
       "requires_schema": 2,
       "requires": [
@@ -7469,7 +7469,7 @@
       ]
     }
   ],
-  "generated": "2026-12-17T09:01:00Z",
+  "generated": "2026-12-17T09:06:57Z",
   "installer": {
     "version": "1.0.1",
     "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v1.0.1/bHapticsModInstaller.exe",
