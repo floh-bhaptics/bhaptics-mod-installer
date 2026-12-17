@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1797432858,
+  "serial": 1797498060,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -7431,15 +7431,15 @@
         "repo": "floh-bhaptics/Reach_bhaptics",
         "asset_pattern": "*.zip",
         "pinned": {
-          "version": "1.0.0",
-          "tag": "v1.0.0",
-          "published": "2026-12-16T14:46:47Z",
+          "version": "1.1.0",
+          "tag": "v1.1.0",
+          "published": "2026-12-17T08:59:21Z",
           "assets": {
             "main": {
               "name": "Reach_bhaptics.zip",
-              "url": "https://github.com/floh-bhaptics/Reach_bhaptics/releases/download/v1.0.0/Reach_bhaptics.zip",
-              "sha256": "e054822b7f6bb14c8d264e42d8cef4cb3672311e55cd4730d66359abd521e01c",
-              "size": 1433549
+              "url": "https://github.com/floh-bhaptics/Reach_bhaptics/releases/download/v1.1.0/Reach_bhaptics.zip",
+              "sha256": "7382aff3eead1802ea8aa3282da16ea4e27a175764f40a6efd5bdbb7deefa0fd",
+              "size": 1437925
             }
           },
           "needs_vcredist": "x64"
@@ -7469,7 +7469,7 @@
       ]
     }
   ],
-  "generated": "2026-12-16T14:54:18Z",
+  "generated": "2026-12-17T09:01:00Z",
   "installer": {
     "version": "1.0.1",
     "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v1.0.1/bHapticsModInstaller.exe",
