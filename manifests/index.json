@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1797498417,
+  "serial": 1797665839,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -164,23 +164,34 @@
         }
       }
     },
-    "melonloader-0.7.4-ci.2687": {
+    "melonloader-0.7.4": {
       "type": "melonloader",
-      "name": "MelonLoader 0.7.4 nightly (ci.2687)",
+      "name": "MelonLoader 0.7.4",
       "source": {
-        "type": "url",
-        "url": "https://nightly.link/LavaGang/MelonLoader/actions/runs/48026390580/MelonLoader.Windows.x64.CI.Release.zip",
-        "version": "0.7.4-ci.2687",
-        "file": "MelonLoader.Windows.x64.CI.Release.zip",
-        "note": "MelonLoader nightly build from GitHub Actions run 48026390580 (commit 89df3b7), via nightly.link. The SHA-256 equals GitHub's digest of the artifact. Artifact expires 2027-03-08.",
+        "type": "github_release",
+        "repo": "LavaGang/MelonLoader",
+        "tag": "v0.7.4",
+        "arch_assets": {
+          "x64": "MelonLoader.x64.zip",
+          "x86": "MelonLoader.x86.zip"
+        },
+        "note": "Separate from \"melonloader\" because 0.7.4 ships its proxy as winhttp.dll: installers up to 1.0.1 would overwrite a BepInEx winhttp.dll with it. Merge into \"melonloader\" once the installer handles that.",
         "pinned": {
-          "version": "0.7.4-ci.2687",
+          "version": "0.7.4",
+          "tag": "v0.7.4",
+          "published": "2026-12-19T01:52:27Z",
           "assets": {
             "x64": {
-              "name": "MelonLoader.Windows.x64.CI.Release.zip",
-              "url": "https://nightly.link/LavaGang/MelonLoader/actions/runs/48026390580/MelonLoader.Windows.x64.CI.Release.zip",
-              "sha256": "e3905088f02fa762e8af70ff4d6bad0f7daee250660b76e00d2eb11cbacbb0c6",
-              "size": 25620297
+              "name": "MelonLoader.x64.zip",
+              "url": "https://github.com/LavaGang/MelonLoader/releases/download/v0.7.4/MelonLoader.x64.zip",
+              "sha256": "1cf09689e87b3cd152c64bc6a158f115b7b3492e596cd9ca6a4f6bbfe9d1a03a",
+              "size": 25090034
+            },
+            "x86": {
+              "name": "MelonLoader.x86.zip",
+              "url": "https://github.com/LavaGang/MelonLoader/releases/download/v0.7.4/MelonLoader.x86.zip",
+              "sha256": "e8a4025167acdcc500da195389e4716b61b18ad74ef30777fe4d4fac417ff228",
+              "size": 24907584
             }
           }
         }
@@ -7332,8 +7343,8 @@
       "play_mode": "vr",
       "requires": [
         {
-          "loader": "melonloader-0.7.4-ci.2687",
-          "version": "==0.7.4.2687"
+          "loader": "melonloader-0.7.4",
+          "version": ">=0.7.4"
         }
       ],
       "source": {
@@ -7365,7 +7376,7 @@
           "to": "Mods"
         }
       ],
-      "note": "The game runs on Unity 6, which only a MelonLoader nightly build supports so far - the installer sets up exactly that build (0.7.4-ci.2687)."
+      "note": "The game runs on Unity 6 and needs MelonLoader 0.7.4 or newer."
     },
     {
       "id": "green-hell-vr-bhaptics",
@@ -7469,7 +7480,7 @@
       ]
     }
   ],
-  "generated": "2026-12-17T09:06:57Z",
+  "generated": "2026-12-19T07:37:19Z",
   "installer": {
     "version": "1.0.1",
     "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v1.0.1/bHapticsModInstaller.exe",
