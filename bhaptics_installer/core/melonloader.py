@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import logging
 import shutil
+import zipfile
 from pathlib import Path
 from typing import Callable
 
@@ -22,9 +23,11 @@ USER_DIRS = ["Mods", "Plugins", "UserLibs", "UserData"]
 Progress = Callable[[float, str], None]
 log = logging.getLogger("bhaptics_installer")
 
-# MelonLoader hooks into the game as a proxy DLL. It ships as version.dll, but newer Windows
-# versions no longer load version.dll from the game folder for some games - winhttp.dll still
-# works everywhere (BepInEx uses it). MelonLoader accepts either name, so we rename it.
+# MelonLoader hooks into the game as a proxy DLL. Up to 0.7.3 it shipped as version.dll, but newer
+# Windows versions no longer load version.dll from the game folder for some games - winhttp.dll
+# still works everywhere (BepInEx uses it). MelonLoader accepts either name, so we rename it.
+# Since 0.7.4 the zip already contains winhttp.dll; if the game has another winhttp.dll
+# (BepInEx), MelonLoader's is written as version.dll instead of overwriting it.
 PROXY_TARGET = "winhttp.dll"
 BOTH_LOADERS_WARNING = (
     "This game has both MelonLoader and BepInEx (or another mod using winhttp.dll). They normally "
@@ -123,6 +126,15 @@ def _remove_old(game_dir: Path) -> None:
         (game_dir / name).unlink(missing_ok=True)
 
 
+def _zip_proxy(zip_path: Path) -> str | None:
+    """Name of the winhttp.dll entry at the top level of a MelonLoader zip (0.7.4+), if any."""
+    with zipfile.ZipFile(zip_path) as z:
+        for n in z.namelist():
+            if n.replace("\\", "/").lower() == PROXY_TARGET:
+                return n
+    return None
+
+
 def install(game_dir: Path, arch: str, progress: Progress, source: dict | None = None) -> str:
     """`source` is the loader's index entry source; if it is pinned, the build for `arch`
     is downloaded from the pinned URL and checked against its SHA-256."""
@@ -142,9 +154,17 @@ def install(game_dir: Path, arch: str, progress: Progress, source: dict | None =
         raise RuntimeError("MelonLoader download is corrupted (checksum mismatch). Please try again.")
 
     progress(0.7, "Removing previous MelonLoader files…")
-    _remove_old(game_dir)
+    _remove_old(game_dir)  # keeps a winhttp.dll that isn't MelonLoader's
     progress(0.75, "Installing MelonLoader…")
-    safe_extract(zip_path, game_dir, progress=lambda f: progress(0.75 + f * 0.25, "Installing MelonLoader…"))
+    foreign = (game_dir / PROXY_TARGET).exists()
+    zip_proxy = _zip_proxy(zip_path) if foreign else None
+    safe_extract(zip_path, game_dir, exclude=[zip_proxy] if zip_proxy else None,
+                 progress=lambda f: progress(0.75 + f * 0.25, "Installing MelonLoader…"))
+    if zip_proxy:  # don't overwrite BepInEx's winhttp.dll - MelonLoader also loads as version.dll
+        log.warning("%s: winhttp.dll is not MelonLoader's (BepInEx?) - installing MelonLoader as version.dll",
+                    game_dir)
+        with zipfile.ZipFile(zip_path) as z:
+            (game_dir / "version.dll").write_bytes(z.read(zip_proxy))
     for d in USER_DIRS:
         (game_dir / d).mkdir(exist_ok=True)
 

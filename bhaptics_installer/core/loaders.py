@@ -32,25 +32,58 @@ Progress = Callable[[float, str], None]
 DOORSTOP_INI = "doorstop_config.ini"
 
 
-def doorstop_problem(base: Path) -> str | None:
-    """Doorstop 4 proxy DLL next to a Doorstop 3 config: BepInEx silently doesn't start.
+def _ini_value(ini: str, section: str, key: str) -> str | None:
+    """Value of `key` in [section] of an ini text (case-insensitive), or None."""
+    current = None
+    for raw in ini.splitlines():
+        line = raw.strip()
+        if not line or line[0] in ";#":
+            continue
+        if line.startswith("[") and line.endswith("]"):
+            current = line[1:-1].strip().lower()
+        elif current == section.lower() and "=" in line:
+            k, v = line.split("=", 1)
+            if k.strip().lower() == key.lower():
+                return v.strip().strip('"')
+    return None
 
-    BepInEx 5.4.23+ and 6 ship Doorstop 4 (".doorstop_version" = 4.x), which reads
-    [General] target_assembly. The Doorstop 3 config of BepInEx <= 5.4.22 uses
-    [UnityDoorstop] targetAssembly - Doorstop 4 then looks for "Doorstop.dll", doesn't
-    find it and disables itself: no console, no log, no mods. The old config alone is
-    fine (it belongs to an old, working BepInEx), so check both files.
+
+def doorstop_problem(base: Path) -> str | None:
+    """A doorstop_config.ini that keeps BepInEx from starting, silently.
+
+    1. Doorstop 4 proxy DLL next to a Doorstop 3 config. BepInEx 5.4.23+ and 6 ship Doorstop 4
+       (".doorstop_version" = 4.x), which reads [General] target_assembly. The Doorstop 3 config
+       of BepInEx <= 5.4.22 uses [UnityDoorstop] targetAssembly - Doorstop 4 then looks for
+       "Doorstop.dll", doesn't find it and disables itself: no console, no log, no mods. The old
+       config alone is fine (it belongs to an old, working BepInEx), so check both files.
+    2. The config points to a target assembly that doesn't exist, e.g. the BepInEx 5 config left
+       behind after switching the game to BepInEx 6 (or the other way round).
+    A config the user switched off on purpose (enabled = false) is left alone.
     """
     try:
-        version = (base / ".doorstop_version").read_text(encoding="utf-8", errors="replace").strip()
-        if not version.startswith("4"):
-            return None
         ini = (base / DOORSTOP_INI).read_text(encoding="utf-8", errors="replace")
     except OSError:
         return None
-    if re.search(r"^\s*\[UnityDoorstop\]", ini, re.M | re.I):
+    try:
+        version = (base / ".doorstop_version").read_text(encoding="utf-8", errors="replace").strip()
+    except OSError:
+        version = ""
+    if version.startswith("4") and re.search(r"^\s*\[UnityDoorstop\]", ini, re.M | re.I):
         return ("doorstop_config.ini is from an older BepInEx and doesn't match the installed one, "
                 "so BepInEx doesn't start")
+    if version.startswith("4"):
+        section, key = "General", "target_assembly"
+    else:
+        section, key = "UnityDoorstop", "targetAssembly"
+    if (_ini_value(ini, section, "enabled") or "true").lower() == "false":
+        return None
+    target = _ini_value(ini, section, key)
+    if not target or "%" in target:  # missing key or environment variables: don't guess
+        return None
+    t = Path(target.replace("\\", "/"))
+    if not t.is_absolute() and not (base / t).is_file():
+        return (f"doorstop_config.ini points to {target}, which doesn't exist (left over from another "
+                "BepInEx version?), so BepInEx doesn't start")
     return None
 
 
