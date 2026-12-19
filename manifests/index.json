@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1797681421,
+  "serial": 1797722498,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -1267,6 +1267,14 @@
       }
     },
     {
+      "id": "twd-saints-and-sinners",
+      "name": "The Walking Dead: Saints & Sinners",
+      "engine": "unreal",
+      "stores": {
+        "steam": 916840
+      }
+    },
+    {
       "id": "twd-saints-and-sinners-2",
       "name": "The Walking Dead: Saints & Sinners - Chapter 2: Retribution",
       "engine": "unreal",
@@ -1824,92 +1832,238 @@
       "note": "Starts a small bHaptics server next to the game, so always launch through the Launch button. REFramework: use RE8.zip."
     },
     {
-      "id": "twdss2-bhaptics",
-      "name": "bHaptics + ProTube for TWD:S&S Retribution",
-      "game": "twd-saints-and-sinners-2",
-      "author": "Astienth",
-      "description": "",
-      "homepage": "https://github.com/Astienth/TWDSS_Retribution_bhaptics_protube",
-      "requires_schema": 3,
+      "id": "twdss-bhaptics",
+      "name": "bHaptics for TWD:S&S",
+      "game": "twd-saints-and-sinners",
+      "author": "floh-bhaptics",
+      "description": "Directional damage from hits, bullets and explosions; Death; Low health heartbeat, healing, bandaging; Heavy breathing when exhausted; Walkers grabbing and holding you; Gun recoil; Melee hits, stabbing and pulling out weapons; Eating, drinking, smoking; Backpack, holsters, flashlight and journal; Landing",
+      "homepage": "https://github.com/floh-bhaptics/TWD_SaintsAndSinners_bhaptics",
+      "requires_schema": 2,
+      "requires": [
+        {
+          "loader": "ue4ss",
+          "version": "==3.0.1",
+          "path": "TWD/Binaries/Win64"
+        }
+      ],
       "source": {
         "type": "github_release",
-        "repo": "Astienth/TWDSS_Retribution_bhaptics_protube",
+        "repo": "floh-bhaptics/TWD_SaintsAndSinners_bhaptics",
         "asset_pattern": "*.zip",
         "pinned": {
-          "version": "1.0",
-          "tag": "1.0",
-          "published": null,
+          "version": "1.0.1",
+          "tag": "v1.0.1",
+          "published": "2026-12-19T23:14:10Z",
           "assets": {
             "main": {
-              "name": "TWDSS_Retribution_bhaptics_protube.zip",
-              "url": "https://github.com/Astienth/TWDSS_Retribution_bhaptics_protube/releases/download/1.0/TWDSS_Retribution_bhaptics_protube.zip",
-              "sha256": "9a1874dba81dbc727bf4d09b816cbfcc7bcaa7adacf43801bdc2b581b6daf16d",
-              "size": 9746340
+              "name": "TWD_SaintsAndSinners_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/TWD_SaintsAndSinners_bhaptics/releases/download/v1.0.1/TWD_SaintsAndSinners_bhaptics.zip",
+              "sha256": "0ef309848fa10ad70ef13b8b0747b2abd3d2f98dfa62fdf450bda73e228a6ff4",
+              "size": 1433471
             }
           },
           "needs_vcredist": "x64"
         }
       },
       "detect": {
-        "file": "TWD/Binaries/Win64/xinput1_3.dll"
+        "file": "TWD/Binaries/Win64/Mods/TWD_SaintsAndSinners_bhaptics/Scripts/main.lua"
       },
       "steps": [
         {
           "action": "extract",
-          "to": "."
+          "to": "TWD/Binaries/Win64/Mods/TWD_SaintsAndSinners_bhaptics/Scripts",
+          "flatten": true,
+          "include": [
+            "scripts/main.lua",
+            "lib/bhaptics_library.dll",
+            "lib/bhaptics_wrapper.dll"
+          ]
+        },
+        {
+          "action": "extract",
+          "to": "TWD/Binaries/Win64/UE4SS_Signatures",
+          "flatten": true,
+          "include": [
+            "ue4ss/UE4SS_Signatures/StaticConstructObject.lua"
+          ]
+        },
+        {
+          "action": "ensure_line",
+          "file": "TWD/Binaries/Win64/Mods/mods.txt",
+          "line": "TWD_SaintsAndSinners_bhaptics : 1",
+          "match": "^\\s*TWD_SaintsAndSinners_bhaptics\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
         }
       ],
-      "launch": {
-        "file": "TWD_Bhaptics.bat"
-      },
-      "conflicts": [
-        "twdss2-alt-bhaptics"
-      ],
-      "note": "Starts a small bHaptics server next to the game, so always launch through the Launch button. The game can take a long time to start."
+      "note": "If you used McFredward's mod before, don't start its bhaptics_twd.exe any more."
     },
     {
-      "id": "twdss2-alt-bhaptics",
-      "name": "bHaptics + ProTube for TWD:S&S Retribution (alternative launch)",
+      "id": "twdss2-bhaptics-lua",
+      "name": "bHaptics for TWD:S&S Retribution",
       "game": "twd-saints-and-sinners-2",
-      "author": "Astienth",
-      "description": "",
-      "homepage": "https://github.com/Astienth/TWDSS_Retribution_bhaptics_protube",
-      "requires_schema": 3,
+      "author": "floh-bhaptics",
+      "description": "Based on Astienth's mod, without the separate server: just start the game. Directional damage from hits, bullets and explosions; Death; Low health heartbeat, healing, bandaging; Heavy breathing when exhausted; Walkers grabbing and holding you; Gun recoil; Melee hits, stabbing and pulling out weapons; Chainsaw; Eating, drinking, smoking; Backpack, holsters, flashlight and journal; Landing",
+      "homepage": "https://github.com/floh-bhaptics/TWD_SaintsAndSinnersRetribution_bhaptics",
+      "requires_schema": 2,
+      "requires": [
+        {
+          "loader": "ue4ss",
+          "version": "==3.0.1",
+          "path": "TWD/Binaries/Win64"
+        }
+      ],
       "source": {
         "type": "github_release",
-        "repo": "Astienth/TWDSS_Retribution_bhaptics_protube",
+        "repo": "floh-bhaptics/TWD_SaintsAndSinnersRetribution_bhaptics",
         "asset_pattern": "*.zip",
         "pinned": {
-          "version": "1.0",
-          "tag": "1.0",
-          "published": null,
+          "version": "1.0.1",
+          "tag": "v1.0.1",
+          "published": "2026-12-19T23:13:38Z",
           "assets": {
             "main": {
-              "name": "TWDSS_Retribution_Alt_Launch.zip",
-              "url": "https://github.com/Astienth/TWDSS_Retribution_bhaptics_protube/releases/download/1.0/TWDSS_Retribution_Alt_Launch.zip",
-              "sha256": "ee5543205eb8c4e48a38440db5659d736a629362759b3dcd7e475226261fe600",
-              "size": 9929603
+              "name": "TWD_SaintsAndSinnersRetribution_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/TWD_SaintsAndSinnersRetribution_bhaptics/releases/download/v1.0.1/TWD_SaintsAndSinnersRetribution_bhaptics.zip",
+              "sha256": "15f35e3a94ade1bf95d69d81a400423ae25344bd5ef3fbda26b28899a8f051cf",
+              "size": 1435488
             }
           },
           "needs_vcredist": "x64"
         }
       },
       "detect": {
-        "file": "TWD/Binaries/Win64/bhaptics_protube_hook.exe"
+        "file": "TWD/Binaries/Win64/Mods/TWD_SaintsAndSinnersRetribution_bhaptics/Scripts/main.lua"
       },
+      "replaces": [
+        "TWD_Bhaptics.bat",
+        "TWD/Binaries/Win64/bhaptics_protube_hook.exe",
+        "TWD/Binaries/Win64/xinput1_3.dll",
+        "TWD/Binaries/Win64/Mods/Bhaptics/Scripts/main.lua",
+        "TWD/Binaries/Win64/Mods/Bhaptics/Scripts/socket.lua",
+        "TWD/Binaries/Win64/Mods/Bhaptics/Scripts/socket/core.dll",
+        "TWD/Binaries/Win64/Mods/Bhaptics/bhapticsPython/bhaptics_server.exe",
+        "TWD/Binaries/Win64/Mods/Bhaptics/bhapticsPython/ForceTubeVR_API_x64.dll",
+        "TWD/Binaries/Win64/UE4SS_Signatures/FName_Constructor.lua",
+        "TWD/Binaries/Win64/UE4SS_Signatures/FName_ToString.lua"
+      ],
       "steps": [
         {
           "action": "extract",
-          "to": "."
+          "to": "TWD/Binaries/Win64/Mods/TWD_SaintsAndSinnersRetribution_bhaptics/Scripts",
+          "flatten": true,
+          "include": [
+            "scripts/main.lua",
+            "lib/bhaptics_library.dll",
+            "lib/bhaptics_wrapper.dll"
+          ]
+        },
+        {
+          "action": "extract",
+          "to": "TWD/Binaries/Win64/UE4SS_Signatures",
+          "flatten": true,
+          "include": [
+            "ue4ss/UE4SS_Signatures/StaticConstructObject.lua"
+          ]
+        },
+        {
+          "action": "ensure_line",
+          "file": "TWD/Binaries/Win64/Mods/mods.txt",
+          "line": "TWD_SaintsAndSinnersRetribution_bhaptics : 1",
+          "match": "^\\s*TWD_SaintsAndSinnersRetribution_bhaptics\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "TWD/Binaries/Win64/UE4SS-settings.ini",
+          "line": "MajorVersion = 4",
+          "match": "^\\s*MajorVersion\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "TWD/Binaries/Win64/UE4SS-settings.ini",
+          "line": "MinorVersion = 27",
+          "match": "^\\s*MinorVersion\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "TWD/Binaries/Win64/UE4SS-settings.ini",
+          "line": "GuiConsoleEnabled = 0",
+          "match": "^\\s*GuiConsoleEnabled\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "TWD/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookInitGameState = 0",
+          "match": "^\\s*HookInitGameState\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "TWD/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookLoadMap = 0",
+          "match": "^\\s*HookLoadMap\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "TWD/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookCallFunctionByNameWithArguments = 0",
+          "match": "^\\s*HookCallFunctionByNameWithArguments\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "TWD/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookBeginPlay = 0",
+          "match": "^\\s*HookBeginPlay\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "TWD/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookLocalPlayerExec = 0",
+          "match": "^\\s*HookLocalPlayerExec\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "TWD/Binaries/Win64/Mods/mods.txt",
+          "line": "CheatManagerEnablerMod : 0",
+          "match": "CheatManagerEnablerMod\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "TWD/Binaries/Win64/Mods/mods.txt",
+          "line": "ConsoleCommandsMod : 0",
+          "match": "ConsoleCommandsMod\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "TWD/Binaries/Win64/Mods/mods.txt",
+          "line": "ConsoleEnablerMod : 0",
+          "match": "ConsoleEnablerMod\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "TWD/Binaries/Win64/Mods/mods.txt",
+          "line": "BPModLoaderMod : 0",
+          "match": "BPModLoaderMod\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "TWD/Binaries/Win64/Mods/mods.txt",
+          "line": "BPML_GenericFunctions : 0",
+          "match": "BPML_GenericFunctions\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
         }
-      ],
-      "launch": {
-        "file": "TWD_Bhaptics.bat"
-      },
-      "conflicts": [
-        "twdss2-bhaptics"
-      ],
-      "note": "Try this variant only if the normal one doesn't work for you. Starts a small bHaptics server next to the game, so always launch through the Launch button."
+      ]
     },
     {
       "id": "7-days-to-die-bhaptics",
@@ -7500,7 +7654,7 @@
       "note": "After installing, enable \"Barotrauma bHaptics\" in the game's mod menu and allow native plugin execution when asked. Don't enable the Steam Workshop version at the same time."
     }
   ],
-  "generated": "2026-12-19T11:57:01Z",
+  "generated": "2026-12-19T23:21:38Z",
   "installer": {
     "version": "1.0.2",
     "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v1.0.2/bHapticsModInstaller.exe",
