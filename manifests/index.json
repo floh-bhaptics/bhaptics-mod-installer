@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1797665839,
+  "serial": 1797681421,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -13,21 +13,21 @@
           "x86": "MelonLoader.x86.zip"
         },
         "pinned": {
-          "version": "0.7.3",
-          "tag": "v0.7.3",
-          "published": null,
+          "version": "0.7.4",
+          "tag": "v0.7.4",
+          "published": "2026-12-19T01:52:27Z",
           "assets": {
             "x64": {
               "name": "MelonLoader.x64.zip",
-              "url": "https://github.com/LavaGang/MelonLoader/releases/download/v0.7.3/MelonLoader.x64.zip",
-              "sha256": "5b2b2f3d1cd42b59ec886c5bdc2663edae87a0097a4f4a8f58c0965a99dda416",
-              "size": 20155622
+              "url": "https://github.com/LavaGang/MelonLoader/releases/download/v0.7.4/MelonLoader.x64.zip",
+              "sha256": "1cf09689e87b3cd152c64bc6a158f115b7b3492e596cd9ca6a4f6bbfe9d1a03a",
+              "size": 25090034
             },
             "x86": {
               "name": "MelonLoader.x86.zip",
-              "url": "https://github.com/LavaGang/MelonLoader/releases/download/v0.7.3/MelonLoader.x86.zip",
-              "sha256": "f389672bc234ed134b878492f057527e7029b9022936bbf99ecd43d0d55f51c3",
-              "size": 19861489
+              "url": "https://github.com/LavaGang/MelonLoader/releases/download/v0.7.4/MelonLoader.x86.zip",
+              "sha256": "e8a4025167acdcc500da195389e4716b61b18ad74ef30777fe4d4fac417ff228",
+              "size": 24907584
             }
           }
         }
@@ -159,39 +159,6 @@
               "url": "https://github.com/LavaGang/MelonLoader/releases/download/v0.5.7/MelonLoader.x86.zip",
               "sha256": "dc099364d388831b23e1b0beeedc0dc148f730452207efb9fb7d20c015d8f01e",
               "size": 17939373
-            }
-          }
-        }
-      }
-    },
-    "melonloader-0.7.4": {
-      "type": "melonloader",
-      "name": "MelonLoader 0.7.4",
-      "source": {
-        "type": "github_release",
-        "repo": "LavaGang/MelonLoader",
-        "tag": "v0.7.4",
-        "arch_assets": {
-          "x64": "MelonLoader.x64.zip",
-          "x86": "MelonLoader.x86.zip"
-        },
-        "note": "Separate from \"melonloader\" because 0.7.4 ships its proxy as winhttp.dll: installers up to 1.0.1 would overwrite a BepInEx winhttp.dll with it. Merge into \"melonloader\" once the installer handles that.",
-        "pinned": {
-          "version": "0.7.4",
-          "tag": "v0.7.4",
-          "published": "2026-12-19T01:52:27Z",
-          "assets": {
-            "x64": {
-              "name": "MelonLoader.x64.zip",
-              "url": "https://github.com/LavaGang/MelonLoader/releases/download/v0.7.4/MelonLoader.x64.zip",
-              "sha256": "1cf09689e87b3cd152c64bc6a158f115b7b3492e596cd9ca6a4f6bbfe9d1a03a",
-              "size": 25090034
-            },
-            "x86": {
-              "name": "MelonLoader.x86.zip",
-              "url": "https://github.com/LavaGang/MelonLoader/releases/download/v0.7.4/MelonLoader.x86.zip",
-              "sha256": "e8a4025167acdcc500da195389e4716b61b18ad74ef30777fe4d4fac417ff228",
-              "size": 24907584
             }
           }
         }
@@ -344,6 +311,17 @@
         "company": "Stalwart Games",
         "product": "Barbaria"
       }
+    },
+    {
+      "id": "barotrauma",
+      "name": "Barotrauma",
+      "engine": "other",
+      "stores": {
+        "steam": 602960
+      },
+      "exe_names": [
+        "Barotrauma.exe"
+      ]
     },
     {
       "id": "bendy-and-the-ink-machine",
@@ -7343,7 +7321,7 @@
       "play_mode": "vr",
       "requires": [
         {
-          "loader": "melonloader-0.7.4",
+          "loader": "melonloader",
           "version": ">=0.7.4"
         }
       ],
@@ -7478,14 +7456,56 @@
           "insert_before": "^\\s*;\\s*Built-in keybinds"
         }
       ]
+    },
+    {
+      "id": "barotrauma-bhaptics",
+      "name": "bHaptics for Barotrauma",
+      "game": "barotrauma",
+      "author": "IfNotPetya",
+      "play_mode": "flat",
+      "description": "Localized damage; Ranged weapon recoil and melee feedback; Directional explosions; Heartbeat based on health and oxygen; Death; Electric shock; Fire; CPR for patient and rescuer. Settings menu in the game (F9).",
+      "homepage": "https://github.com/IfNotPetya/Barotrauma-bHaptics",
+      "requires_schema": 1,
+      "source": {
+        "type": "github_release",
+        "repo": "IfNotPetya/Barotrauma-bHaptics",
+        "asset_pattern": "Barotrauma-bHaptics-*.zip",
+        "pinned": {
+          "version": "0.2.0",
+          "tag": "v0.2.0",
+          "published": "2026-12-14T23:14:05Z",
+          "assets": {
+            "main": {
+              "name": "Barotrauma-bHaptics-v0.2.0.zip",
+              "url": "https://github.com/IfNotPetya/Barotrauma-bHaptics/releases/download/v0.2.0/Barotrauma-bHaptics-v0.2.0.zip",
+              "sha256": "218375a3493b493ff31713f5823c3858e61cb3d58e5f4272fc800c20a96f7f98",
+              "size": 2076261
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "LocalMods/BarotraumabHaptics/Windows/Client/BarotraumabHaptics.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "LocalMods",
+          "exclude": [
+            "*.pdb"
+          ]
+        }
+      ],
+      "note": "After installing, enable \"Barotrauma bHaptics\" in the game's mod menu and allow native plugin execution when asked. Don't enable the Steam Workshop version at the same time."
     }
   ],
-  "generated": "2026-12-19T07:37:19Z",
+  "generated": "2026-12-19T11:57:01Z",
   "installer": {
-    "version": "1.0.1",
-    "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v1.0.1/bHapticsModInstaller.exe",
-    "sha256": "ba8bab9b256e859f7b564a3c1a8d6d69465a730192db11c08c4f61cd748393a5",
-    "size": 77997224,
-    "notes": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/tag/v1.0.1"
+    "version": "1.0.2",
+    "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v1.0.2/bHapticsModInstaller.exe",
+    "sha256": "10c629f824b5f9ae235d80348faa27b8f36c8a3ed8993ff88de183ad1bac2d01",
+    "size": 78009176,
+    "notes": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/tag/v1.0.2"
   }
 }
