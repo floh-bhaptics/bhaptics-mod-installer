@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1797782837,
+  "serial": 1797796295,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -1420,6 +1420,17 @@
         "company": "SpaceBulletDynamicsCorporation",
         "product": "VoxMachinae"
       }
+    },
+    {
+      "id": "wanderer",
+      "name": "Wanderer: The Fragments of Fate",
+      "engine": "unreal",
+      "stores": {
+        "steam": 2472940
+      },
+      "exe_names": [
+        "Wanderer/Binaries/Win64/Wanderer-Win64-Shipping.exe"
+      ]
     },
     {
       "id": "wands",
@@ -7816,9 +7827,66 @@
         }
       ],
       "note": "Test version. For the first Asgard's Wrath on PC (Meta/Rift store), not Asgard's Wrath 2."
+    },
+    {
+      "id": "wanderer-bhaptics",
+      "name": "bHaptics for Wanderer: The Fragments of Fate",
+      "game": "wanderer",
+      "author": "floh-bhaptics",
+      "description": "Time travel: leaving and arriving; Watch: artefacts, storing and taking things, shards, the button; Backpack; Directional hits, electrocution, drowning, death; Low health heartbeat; Explosions nearby; Gun recoil, bow shots, melee hits; Jumping, landing, crouching, climbing, teleporting; Hallucinations",
+      "homepage": "https://github.com/floh-bhaptics/Wanderer_bhaptics",
+      "requires_schema": 2,
+      "requires": [
+        {
+          "loader": "ue4ss-4",
+          "version": "==4.0.0",
+          "path": "Wanderer/Binaries/Win64"
+        }
+      ],
+      "source": {
+        "type": "github_release",
+        "repo": "floh-bhaptics/Wanderer_bhaptics",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "published": "2026-12-20T19:47:29Z",
+          "assets": {
+            "main": {
+              "name": "Wanderer_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/Wanderer_bhaptics/releases/download/v1.0.0/Wanderer_bhaptics.zip",
+              "sha256": "5062f34f505bd21a7273689aa4763d0adc06bf63920625483f0dc13d770b2630",
+              "size": 1436579
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "Wanderer/Binaries/Win64/ue4ss/Mods/Wanderer_bhaptics/Scripts/main.lua"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "Wanderer/Binaries/Win64/ue4ss/Mods/Wanderer_bhaptics/Scripts",
+          "flatten": true,
+          "include": [
+            "scripts/main.lua",
+            "lib/bhaptics_library.dll",
+            "lib/bhaptics_wrapper.dll"
+          ]
+        },
+        {
+          "action": "ensure_line",
+          "file": "Wanderer/Binaries/Win64/ue4ss/Mods/mods.txt",
+          "line": "Wanderer_bhaptics : 1",
+          "match": "^\\s*Wanderer_bhaptics\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        }
+      ]
     }
   ],
-  "generated": "2026-12-20T16:07:17Z",
+  "generated": "2026-12-20T19:51:35Z",
   "installer": {
     "version": "1.0.2",
     "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v1.0.2/bHapticsModInstaller.exe",
