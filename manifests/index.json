@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1797796295,
+  "serial": 1797801290,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -7848,15 +7848,15 @@
         "repo": "floh-bhaptics/Wanderer_bhaptics",
         "asset_pattern": "*.zip",
         "pinned": {
-          "version": "1.0.0",
-          "tag": "v1.0.0",
-          "published": "2026-12-20T19:47:29Z",
+          "version": "1.0.1",
+          "tag": "v1.0.1",
+          "published": "2026-12-20T21:13:33Z",
           "assets": {
             "main": {
               "name": "Wanderer_bhaptics.zip",
-              "url": "https://github.com/floh-bhaptics/Wanderer_bhaptics/releases/download/v1.0.0/Wanderer_bhaptics.zip",
-              "sha256": "5062f34f505bd21a7273689aa4763d0adc06bf63920625483f0dc13d770b2630",
-              "size": 1436579
+              "url": "https://github.com/floh-bhaptics/Wanderer_bhaptics/releases/download/v1.0.1/Wanderer_bhaptics.zip",
+              "sha256": "b99a31ca0aae69badf14a0d3cba9a705f810329acfca82f5b69cf461327ebde3",
+              "size": 1436614
             }
           },
           "needs_vcredist": "x64"
@@ -7886,7 +7886,7 @@
       ]
     }
   ],
-  "generated": "2026-12-20T19:51:35Z",
+  "generated": "2026-12-20T21:14:50Z",
   "installer": {
     "version": "1.0.2",
     "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v1.0.2/bHapticsModInstaller.exe",
