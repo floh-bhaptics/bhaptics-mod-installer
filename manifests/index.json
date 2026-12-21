@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1797801290,
+  "serial": 1797848056,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -228,6 +228,17 @@
         "company": "JoyWay",
         "product": "AGAINST"
       }
+    },
+    {
+      "id": "alien-rogue-incursion",
+      "name": "Alien: Rogue Incursion VR",
+      "engine": "unreal",
+      "stores": {
+        "steam": 1850050
+      },
+      "exe_names": [
+        "Midnight/Binaries/Win64/Midnight-Win64-Shipping.exe"
+      ]
     },
     {
       "id": "amid-evil-vr",
@@ -7884,9 +7895,277 @@
           "insert_before": "^\\s*;\\s*Built-in keybinds"
         }
       ]
+    },
+    {
+      "id": "alien-rogue-incursion-bhaptics",
+      "name": "bHaptics for Alien: Rogue Incursion VR",
+      "game": "alien-rogue-incursion",
+      "author": "floh-bhaptics",
+      "description": "Gun recoil (one- and two-handed), reloading, low ammo warning; Plasma torch; Crouching, door handles, ladders; The crash at the start; Camera shakes; Controller rumble on the hands; Explosions by distance and direction; Holsters on hips, shoulders and arms, ammo belt; Item shelf; Directional hits, low health heartbeat, healing, death; Facehuggers; The nest",
+      "homepage": "https://github.com/floh-bhaptics/AlienRogueIncursion_bhaptics",
+      "requires_schema": 2,
+      "requires": [
+        {
+          "loader": "ue4ss-4",
+          "version": "==4.0.0",
+          "path": "Midnight/Binaries/Win64"
+        }
+      ],
+      "source": {
+        "type": "github_release",
+        "repo": "floh-bhaptics/AlienRogueIncursion_bhaptics",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "published": "2026-12-21T10:10:46Z",
+          "assets": {
+            "main": {
+              "name": "AlienRogueIncursion_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/AlienRogueIncursion_bhaptics/releases/download/v1.0.0/AlienRogueIncursion_bhaptics.zip",
+              "sha256": "0d7e7028b7ae608844ff9faf1ccd3fd35bfc287ff7a2bfd855717a83e8b874c6",
+              "size": 1446341
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "Midnight/Binaries/Win64/ue4ss/Mods/AlienRogueIncursion_bhaptics/Scripts/main.lua"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "Midnight/Binaries/Win64/ue4ss/Mods/AlienRogueIncursion_bhaptics/Scripts",
+          "flatten": true,
+          "include": [
+            "scripts/main.lua",
+            "lib/bhaptics_library.dll",
+            "lib/bhaptics_wrapper.dll"
+          ]
+        },
+        {
+          "action": "ensure_line",
+          "file": "Midnight/Binaries/Win64/ue4ss/Mods/mods.txt",
+          "line": "AlienRogueIncursion_bhaptics : 1",
+          "match": "^\\s*AlienRogueIncursion_bhaptics\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Midnight/Binaries/Win64/ue4ss/UE4SS-settings.ini",
+          "line": "EnableHotReloadSystem = 0",
+          "match": "^\\s*EnableHotReloadSystem\\s*=",
+          "insert_before": "^\\s*\\[EngineVersionOverride\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Midnight/Binaries/Win64/ue4ss/UE4SS-settings.ini",
+          "line": "EnableAutoReloadingLuaMods = 0",
+          "match": "^\\s*EnableAutoReloadingLuaMods\\s*=",
+          "insert_before": "^\\s*\\[EngineVersionOverride\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Midnight/Binaries/Win64/ue4ss/UE4SS-settings.ini",
+          "line": "bUseUObjectArrayCache = true",
+          "match": "^\\s*bUseUObjectArrayCache\\s*=",
+          "insert_before": "^\\s*\\[EngineVersionOverride\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Midnight/Binaries/Win64/ue4ss/UE4SS-settings.ini",
+          "line": "ConsoleEnabled = 0",
+          "match": "^\\s*ConsoleEnabled\\s*=",
+          "insert_before": "^\\s*\\[Threads\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Midnight/Binaries/Win64/ue4ss/UE4SS-settings.ini",
+          "line": "GuiConsoleEnabled = 0",
+          "match": "^\\s*GuiConsoleEnabled\\s*=",
+          "insert_before": "^\\s*\\[Threads\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Midnight/Binaries/Win64/ue4ss/UE4SS-settings.ini",
+          "line": "GuiConsoleVisible = 0",
+          "match": "^\\s*GuiConsoleVisible\\s*=",
+          "insert_before": "^\\s*\\[Threads\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Midnight/Binaries/Win64/ue4ss/UE4SS-settings.ini",
+          "line": "HookProcessInternal = 1",
+          "match": "^\\s*HookProcessInternal\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Midnight/Binaries/Win64/ue4ss/UE4SS-settings.ini",
+          "line": "HookProcessLocalScriptFunction = 1",
+          "match": "^\\s*HookProcessLocalScriptFunction\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Midnight/Binaries/Win64/ue4ss/UE4SS-settings.ini",
+          "line": "HookInitGameState = 0",
+          "match": "^\\s*HookInitGameState\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Midnight/Binaries/Win64/ue4ss/UE4SS-settings.ini",
+          "line": "HookLoadMap = 1",
+          "match": "^\\s*HookLoadMap\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Midnight/Binaries/Win64/ue4ss/UE4SS-settings.ini",
+          "line": "HookCallFunctionByNameWithArguments = 0",
+          "match": "^\\s*HookCallFunctionByNameWithArguments\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Midnight/Binaries/Win64/ue4ss/UE4SS-settings.ini",
+          "line": "HookBeginPlay = 1",
+          "match": "^\\s*HookBeginPlay\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Midnight/Binaries/Win64/ue4ss/UE4SS-settings.ini",
+          "line": "HookEndPlay = 0",
+          "match": "^\\s*HookEndPlay\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Midnight/Binaries/Win64/ue4ss/UE4SS-settings.ini",
+          "line": "HookLocalPlayerExec = 0",
+          "match": "^\\s*HookLocalPlayerExec\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Midnight/Binaries/Win64/ue4ss/UE4SS-settings.ini",
+          "line": "HookAActorTick = 0",
+          "match": "^\\s*HookAActorTick\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Midnight/Binaries/Win64/ue4ss/UE4SS-settings.ini",
+          "line": "HookEngineTick = 1",
+          "match": "^\\s*HookEngineTick\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Midnight/Binaries/Win64/ue4ss/UE4SS-settings.ini",
+          "line": "HookGameViewportClientTick = 1",
+          "match": "^\\s*HookGameViewportClientTick\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Midnight/Binaries/Win64/ue4ss/UE4SS-settings.ini",
+          "line": "HookUObjectProcessEvent = 1",
+          "match": "^\\s*HookUObjectProcessEvent\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Midnight/Binaries/Win64/ue4ss/UE4SS-settings.ini",
+          "line": "HookProcessConsoleExec = 1",
+          "match": "^\\s*HookProcessConsoleExec\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Midnight/Binaries/Win64/ue4ss/UE4SS-settings.ini",
+          "line": "HookUStructLink = 1",
+          "match": "^\\s*HookUStructLink\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Midnight/Binaries/Win64/ue4ss/Mods/mods.txt",
+          "line": "CheatManagerEnablerMod : 0",
+          "match": "^\\s*CheatManagerEnablerMod\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Midnight/Binaries/Win64/ue4ss/Mods/mods.txt",
+          "line": "ConsoleCommandsMod : 0",
+          "match": "^\\s*ConsoleCommandsMod\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Midnight/Binaries/Win64/ue4ss/Mods/mods.txt",
+          "line": "ConsoleEnablerMod : 0",
+          "match": "^\\s*ConsoleEnablerMod\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Midnight/Binaries/Win64/ue4ss/Mods/mods.txt",
+          "line": "SplitScreenMod : 0",
+          "match": "^\\s*SplitScreenMod\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Midnight/Binaries/Win64/ue4ss/Mods/mods.txt",
+          "line": "LineTraceMod : 0",
+          "match": "^\\s*LineTraceMod\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Midnight/Binaries/Win64/ue4ss/Mods/mods.txt",
+          "line": "BPML_GenericFunctions : 0",
+          "match": "^\\s*BPML_GenericFunctions\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Midnight/Binaries/Win64/ue4ss/Mods/mods.txt",
+          "line": "BPModLoaderMod : 0",
+          "match": "^\\s*BPModLoaderMod\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Midnight/Binaries/Win64/ue4ss/Mods/mods.txt",
+          "line": "jsbLuaProfilerMod : 0",
+          "match": "^\\s*jsbLuaProfilerMod\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Midnight/Binaries/Win64/ue4ss/Mods/mods.txt",
+          "line": "ActorDumperMod : 0",
+          "match": "^\\s*ActorDumperMod\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Midnight/Binaries/Win64/ue4ss/Mods/mods.txt",
+          "line": "Keybinds : 0",
+          "match": "^\\s*Keybinds\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        }
+      ],
+      "note": "The installer also changes the UE4SS settings, because the game crashes on startup with the default ones. If you uninstall the mod, also delete dwmapi.dll in Midnight\\Binaries\\Win64, otherwise UE4SS runs with its default settings again and the game crashes."
     }
   ],
-  "generated": "2026-12-20T21:14:50Z",
+  "generated": "2026-12-21T10:14:16Z",
   "installer": {
     "version": "1.0.2",
     "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v1.0.2/bHapticsModInstaller.exe",
