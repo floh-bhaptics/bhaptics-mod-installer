@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1797971393,
+  "serial": 1797976123,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -8374,15 +8374,15 @@
         "repo": "floh-bhaptics/LoneEcho2_bhaptics",
         "asset_pattern": "*.zip",
         "pinned": {
-          "version": "1.0.0",
-          "tag": "v1.0.0",
-          "published": "2026-12-22T20:26:19Z",
+          "version": "1.1.0",
+          "tag": "v1.1.0",
+          "published": "2026-12-22T21:47:32Z",
           "assets": {
             "main": {
               "name": "LoneEcho2_bhaptics.zip",
-              "url": "https://github.com/floh-bhaptics/LoneEcho2_bhaptics/releases/download/v1.0.0/LoneEcho2_bhaptics.zip",
-              "sha256": "065ba9c50d2fb32b619c65ae728dd3068c509e4f7106af0a31598690e92ca91c",
-              "size": 2112710
+              "url": "https://github.com/floh-bhaptics/LoneEcho2_bhaptics/releases/download/v1.1.0/LoneEcho2_bhaptics.zip",
+              "sha256": "d24b65f1825ec094e5e251f08992c56631c1168155590b06662fb87321ae0827",
+              "size": 2114532
             }
           },
           "needs_vcredist": "x64"
@@ -8411,7 +8411,7 @@
       "note": "Can't be used together with the Lone Echo II Mod Engine, because both need winmm.dll. If the Mod Engine is installed, it is switched off while this mod is installed (uninstalling the mod puts it back). Effect strengths can be changed in bin\\win10\\LoneEcho2_bhaptics\\LoneEcho2_bhaptics.ini."
     }
   ],
-  "generated": "2026-12-22T20:29:53Z",
+  "generated": "2026-12-22T21:48:43Z",
   "installer": {
     "version": "1.0.2",
     "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v1.0.2/bHapticsModInstaller.exe",
