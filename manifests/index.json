@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1797945129,
+  "serial": 1797971393,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -856,6 +856,20 @@
       "stores": {
         "steam": 1627720
       }
+    },
+    {
+      "id": "lone-echo-2",
+      "name": "Lone Echo II",
+      "engine": "other",
+      "stores": {
+        "meta": "ready-at-dawn-lone-echo-2"
+      },
+      "folder_names": [
+        "ready-at-dawn-lone-echo-2"
+      ],
+      "exe_names": [
+        "bin/win10/loneecho2.exe"
+      ]
     },
     {
       "id": "madison-vr",
@@ -8347,9 +8361,57 @@
           "insert_before": "^\\s*;\\s*Built-in keybinds"
         }
       ]
+    },
+    {
+      "id": "lone-echo-2-bhaptics",
+      "name": "bHaptics for Lone Echo II",
+      "game": "lone-echo-2",
+      "author": "floh-bhaptics",
+      "description": "Grabbing, pushing off, hand thrusters, boost and brake, bumping into things (with direction), cutter, tools, headlamp, death",
+      "homepage": "https://github.com/floh-bhaptics/LoneEcho2_bhaptics",
+      "source": {
+        "type": "github_release",
+        "repo": "floh-bhaptics/LoneEcho2_bhaptics",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "published": "2026-12-22T20:26:19Z",
+          "assets": {
+            "main": {
+              "name": "LoneEcho2_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/LoneEcho2_bhaptics/releases/download/v1.0.0/LoneEcho2_bhaptics.zip",
+              "sha256": "065ba9c50d2fb32b619c65ae728dd3068c509e4f7106af0a31598690e92ca91c",
+              "size": 2112710
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "bin/win10/LoneEcho2_bhaptics/bhaptics_library.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": ".",
+          "exclude": [
+            "*.ini"
+          ]
+        },
+        {
+          "action": "extract",
+          "to": ".",
+          "include": [
+            "*.ini"
+          ],
+          "keep_existing": true
+        }
+      ],
+      "note": "Can't be used together with the Lone Echo II Mod Engine, because both need winmm.dll. If the Mod Engine is installed, it is switched off while this mod is installed (uninstalling the mod puts it back). Effect strengths can be changed in bin\\win10\\LoneEcho2_bhaptics\\LoneEcho2_bhaptics.ini."
     }
   ],
-  "generated": "2026-12-22T13:12:09Z",
+  "generated": "2026-12-22T20:29:53Z",
   "installer": {
     "version": "1.0.2",
     "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v1.0.2/bHapticsModInstaller.exe",
