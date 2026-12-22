@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1797848056,
+  "serial": 1797939524,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -1032,6 +1032,17 @@
       ],
       "folder_names": [
         "Red Dead Redemption 2"
+      ]
+    },
+    {
+      "id": "red-matter-2",
+      "name": "Red Matter 2",
+      "engine": "unreal",
+      "stores": {
+        "steam": 2081470
+      },
+      "exe_names": [
+        "hypnos/Binaries/Win64/RedMatter2.exe"
       ]
     },
     {
@@ -7610,15 +7621,15 @@
         "repo": "floh-bhaptics/Reach_bhaptics",
         "asset_pattern": "*.zip",
         "pinned": {
-          "version": "1.1.0",
-          "tag": "v1.1.0",
-          "published": "2026-12-17T08:59:21Z",
+          "version": "1.1.1",
+          "tag": "v1.1.1",
+          "published": "2026-12-22T11:22:14Z",
           "assets": {
             "main": {
               "name": "Reach_bhaptics.zip",
-              "url": "https://github.com/floh-bhaptics/Reach_bhaptics/releases/download/v1.1.0/Reach_bhaptics.zip",
-              "sha256": "7382aff3eead1802ea8aa3282da16ea4e27a175764f40a6efd5bdbb7deefa0fd",
-              "size": 1437925
+              "url": "https://github.com/floh-bhaptics/Reach_bhaptics/releases/download/v1.1.1/Reach_bhaptics.zip",
+              "sha256": "5ad1b0836c82cbea7bc6790925b40d2f28a515b6a79da46ac90421f1f632b770",
+              "size": 1438554
             }
           },
           "needs_vcredist": "x64"
@@ -8163,9 +8174,180 @@
         }
       ],
       "note": "The installer also changes the UE4SS settings, because the game crashes on startup with the default ones. If you uninstall the mod, also delete dwmapi.dll in Midnight\\Binaries\\Win64, otherwise UE4SS runs with its default settings again and the game crashes."
+    },
+    {
+      "id": "red-matter-2-bhaptics",
+      "name": "bHaptics for Red Matter 2",
+      "game": "red-matter-2",
+      "author": "floh-bhaptics",
+      "description": "Jetpack: start, boost, braking and gliding, landing; Directional hits, explosions, death; Low health heartbeat; Tools: switching, scanning, shooting light pills, gun recoil and overheating, hacking; Claws locking on to objects from a distance; Hands: grabbing, buttons, levers, plugs and everything else that rumbles the controllers; Hallucinations: jumping in and out, glitches and special story moments",
+      "homepage": "https://github.com/floh-bhaptics/RedMatter2_bhaptics",
+      "requires_schema": 2,
+      "requires": [
+        {
+          "loader": "ue4ss",
+          "version": "==3.0.1",
+          "path": "hypnos/Binaries/Win64"
+        }
+      ],
+      "source": {
+        "type": "github_release",
+        "repo": "floh-bhaptics/RedMatter2_bhaptics",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "published": "2026-12-22T11:34:51Z",
+          "assets": {
+            "main": {
+              "name": "RedMatter2_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/RedMatter2_bhaptics/releases/download/v1.0.0/RedMatter2_bhaptics.zip",
+              "sha256": "07f9ba05b96d56aafc4c59002cdf1433b167ad6c8e2b85538828c4c12a0a810f",
+              "size": 1580767
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "hypnos/Binaries/Win64/Mods/RedMatter2_bhaptics/Scripts/main.lua"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "hypnos/Binaries/Win64/Mods/RedMatter2_bhaptics/Scripts",
+          "flatten": true,
+          "include": [
+            "scripts/main.lua",
+            "lib/bhaptics_library.dll",
+            "lib/bhaptics_wrapper.dll",
+            "lib/game_thread.dll",
+            "lib/memory_reader.dll"
+          ]
+        },
+        {
+          "action": "ensure_line",
+          "file": "hypnos/Binaries/Win64/Mods/mods.txt",
+          "line": "RedMatter2_bhaptics : 1",
+          "match": "^\\s*RedMatter2_bhaptics\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "hypnos/Binaries/Win64/UE4SS-settings.ini",
+          "line": "MajorVersion = 4",
+          "match": "^\\s*MajorVersion\\s*=",
+          "insert_before": "^\\s*\\[ObjectDumper\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "hypnos/Binaries/Win64/UE4SS-settings.ini",
+          "line": "MinorVersion = 27",
+          "match": "^\\s*MinorVersion\\s*=",
+          "insert_before": "^\\s*\\[ObjectDumper\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "hypnos/Binaries/Win64/UE4SS-settings.ini",
+          "line": "bUseUObjectArrayCache = true",
+          "match": "^\\s*bUseUObjectArrayCache\\s*=",
+          "insert_before": "^\\s*\\[EngineVersionOverride\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "hypnos/Binaries/Win64/UE4SS-settings.ini",
+          "line": "GuiConsoleEnabled = 0",
+          "match": "^\\s*GuiConsoleEnabled\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "hypnos/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookProcessInternal = 0",
+          "match": "^\\s*HookProcessInternal\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "hypnos/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookProcessLocalScriptFunction = 0",
+          "match": "^\\s*HookProcessLocalScriptFunction\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "hypnos/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookInitGameState = 0",
+          "match": "^\\s*HookInitGameState\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "hypnos/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookLoadMap = 0",
+          "match": "^\\s*HookLoadMap\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "hypnos/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookCallFunctionByNameWithArguments = 0",
+          "match": "^\\s*HookCallFunctionByNameWithArguments\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "hypnos/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookBeginPlay = 0",
+          "match": "^\\s*HookBeginPlay\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "hypnos/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookLocalPlayerExec = 0",
+          "match": "^\\s*HookLocalPlayerExec\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "hypnos/Binaries/Win64/Mods/mods.txt",
+          "line": "CheatManagerEnablerMod : 0",
+          "match": "CheatManagerEnablerMod\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "hypnos/Binaries/Win64/Mods/mods.txt",
+          "line": "ConsoleCommandsMod : 0",
+          "match": "ConsoleCommandsMod\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "hypnos/Binaries/Win64/Mods/mods.txt",
+          "line": "ConsoleEnablerMod : 0",
+          "match": "ConsoleEnablerMod\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "hypnos/Binaries/Win64/Mods/mods.txt",
+          "line": "BPModLoaderMod : 0",
+          "match": "BPModLoaderMod\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "hypnos/Binaries/Win64/Mods/mods.txt",
+          "line": "BPML_GenericFunctions : 0",
+          "match": "BPML_GenericFunctions\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        }
+      ]
     }
   ],
-  "generated": "2026-12-21T10:14:16Z",
+  "generated": "2026-12-22T11:38:44Z",
   "installer": {
     "version": "1.0.2",
     "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v1.0.2/bHapticsModInstaller.exe",
