@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1797939524,
+  "serial": 1797945129,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -3865,18 +3865,19 @@
         "repo": "floh-bhaptics/PistolWhip_bhaptics",
         "asset_pattern": "*.zip",
         "pinned": {
-          "version": "1.5.0",
-          "tag": "v1.5.0",
-          "published": null,
+          "version": "1.6.0",
+          "tag": "v1.6.0",
+          "published": "2026-12-22T13:09:57Z",
           "assets": {
             "main": {
               "name": "PistolWhip_bhaptics.zip",
-              "url": "https://github.com/floh-bhaptics/PistolWhip_bhaptics/releases/download/v1.5.0/PistolWhip_bhaptics.zip",
-              "sha256": "483617ee66ac2e65bfa3b41da22509a99e6016053e157fa98186311018bd04f7",
-              "size": 11872
+              "url": "https://github.com/floh-bhaptics/PistolWhip_bhaptics/releases/download/v1.6.0/PistolWhip_bhaptics.zip",
+              "sha256": "7ff5e4fbfb373dab2bbaa15886cb1d86187d3cd15781af004b2bca5c11f72dc0",
+              "size": 1959844
             }
           },
-          "dll_version": "1.5.0"
+          "needs_vcredist": "x64",
+          "dll_version": "1.6.0"
         }
       },
       "detect": {
@@ -4871,18 +4872,19 @@
         "repo": "floh-bhaptics/UntilYouFall_bhaptics",
         "asset_pattern": "*.zip",
         "pinned": {
-          "version": "2.0.0",
-          "tag": "v2.0.0",
-          "published": null,
+          "version": "2.1.1",
+          "tag": "v2.1.1",
+          "published": "2026-12-22T13:09:22Z",
           "assets": {
             "main": {
-              "name": "UntilYouFall_bhaptics_2.0.0.zip",
-              "url": "https://github.com/floh-bhaptics/UntilYouFall_bhaptics/releases/download/v2.0.0/UntilYouFall_bhaptics_2.0.0.zip",
-              "sha256": "c77d2411ff8d5539ceb97be922b6a0cf02b8075851d20cdc98e94ea8b99f8f94",
-              "size": 30290
+              "name": "UntilYouFall_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/UntilYouFall_bhaptics/releases/download/v2.1.1/UntilYouFall_bhaptics.zip",
+              "sha256": "e1d4f477f956ee3e964ad0a681632ef0fdd649712425599a34a304af0078c05d",
+              "size": 1961003
             }
           },
-          "dll_version": "2.0.0"
+          "needs_vcredist": "x64",
+          "dll_version": "2.1.1"
         }
       },
       "detect": {
@@ -8347,7 +8349,7 @@
       ]
     }
   ],
-  "generated": "2026-12-22T11:38:44Z",
+  "generated": "2026-12-22T13:12:09Z",
   "installer": {
     "version": "1.0.2",
     "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v1.0.2/bHapticsModInstaller.exe",
