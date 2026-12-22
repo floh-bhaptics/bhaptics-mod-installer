@@ -178,6 +178,30 @@ def _meta_library_roots() -> list[Path]:
     return roots
 
 
+def _meta_base_dirs() -> list[Path]:
+    """Install folder(s) of the Meta PC app (where CoreData lives - not the game libraries)."""
+    cands = [os.environ.get("BHMI_META_LIBRARY"), os.environ.get("OculusBase")]
+    if winreg is not None:
+        cands += [_reg_value(winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\WOW6432Node\Oculus VR, LLC\Oculus", "Base"),
+                  _reg_value(winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\Oculus VR, LLC\Oculus", "Base")]
+        cands.append(r"C:\Program Files\Oculus")
+    out: list[Path] = []
+    for c in cands:
+        if c and Path(c).is_dir() and Path(c) not in out:
+            out.append(Path(c))
+    return out
+
+
+def meta_cover_image(canonical: str) -> Path | None:
+    """Store artwork the Meta PC app keeps for installed games (16:9 landscape cover, 360 px wide)."""
+    for base in _meta_base_dirs():
+        d = base / "CoreData" / "Software" / "StoreAssets" / f"{canonical}_assets"
+        for name in ("cover_landscape_image.jpg", "cover_landscape_image_large.png"):
+            if (d / name).is_file():
+                return d / name
+    return None
+
+
 def scan_meta() -> list[InstallCandidate]:
     found = []
     for root in _meta_library_roots():

@@ -1,4 +1,4 @@
-"""Game thumbnails: local Steam library image -> Steam CDN header -> exe icon."""
+"""Game thumbnails: local Steam library image -> Steam CDN header -> Meta store cover -> exe icon."""
 from __future__ import annotations
 
 import hashlib
@@ -12,7 +12,7 @@ from .games import DetectedGame
 
 @dataclass
 class Thumbnail:
-    kind: str                     # "wide" (Steam header, 460x215) or "square" (exe icon)
+    kind: str                     # "wide" (Steam header 460x215, Meta cover 16:9) or "square" (exe icon)
     src: bytes | str              # image bytes or URL
     fallback: bytes | None = None # exe icon, shown if a URL fails to load (offline)
 
@@ -49,6 +49,13 @@ def thumbnail(game: DetectedGame) -> Thumbnail | None:
             return Thumbnail("wide", local.read_bytes(), icon)
         log.info("Thumbnail %s (%s): Steam CDN", game.game.id, steam_id)
         return Thumbnail("wide", stores.steam_cdn_header_url(steam_id), icon)
+    meta_id = game.store_id if game.store == "meta" else (str(game.game.stores.get("meta") or "") or None)
+    if meta_id:
+        cover = stores.meta_cover_image(meta_id)
+        if cover:
+            import logging
+            logging.getLogger("bhaptics_installer").info("Thumbnail %s (%s): %s", game.game.id, meta_id, cover)
+            return Thumbnail("wide", cover.read_bytes(), icon)
     if icon:
         return Thumbnail("square", icon)
     return None
