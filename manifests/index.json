@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1798019372,
+  "serial": 1798047014,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -1416,6 +1416,48 @@
       }
     },
     {
+      "id": "vader-immortal-1",
+      "name": "Vader Immortal: Episode I",
+      "engine": "unreal",
+      "stores": {
+        "meta": "ilmxlab-vader-immortal-episode-1"
+      },
+      "folder_names": [
+        "ilmxlab-vader-immortal-episode-1"
+      ],
+      "exe_names": [
+        "WKND/Binaries/Win64/WKND-Win64-Shipping.exe"
+      ]
+    },
+    {
+      "id": "vader-immortal-2",
+      "name": "Vader Immortal: Episode II",
+      "engine": "unreal",
+      "stores": {
+        "meta": "ilmxlab-vader-immortal-episode-ii"
+      },
+      "folder_names": [
+        "ilmxlab-vader-immortal-episode-ii"
+      ],
+      "exe_names": [
+        "WKND/Binaries/Win64/WKND-Win64-Shipping.exe"
+      ]
+    },
+    {
+      "id": "vader-immortal-3",
+      "name": "Vader Immortal: Episode III",
+      "engine": "unreal",
+      "stores": {
+        "meta": "ilmxlab-vader-immortal-episode-iii"
+      },
+      "folder_names": [
+        "ilmxlab-vader-immortal-episode-iii"
+      ],
+      "exe_names": [
+        "WKND/Binaries/Win64/WKND-Win64-Shipping.exe"
+      ]
+    },
+    {
       "id": "valheim",
       "name": "Valheim",
       "engine": "unity",
@@ -2066,7 +2108,7 @@
           "file": "TWD/Binaries/Win64/UE4SS-settings.ini",
           "line": "GuiConsoleEnabled = 0",
           "match": "^\\s*GuiConsoleEnabled\\s*=",
-          "insert_before": "^\\s*\\[CrashDump\\]"
+          "insert_before": "^\\s*\\[Threads\\]"
         },
         {
           "action": "ensure_line",
@@ -7791,7 +7833,7 @@
           "file": "WindowsNoEditor/WrathGame/Binaries/Win64/UE4SS-settings.ini",
           "line": "GuiConsoleEnabled = 0",
           "match": "^\\s*GuiConsoleEnabled\\s*=",
-          "insert_before": "^\\s*\\[CrashDump\\]"
+          "insert_before": "^\\s*\\[Threads\\]"
         },
         {
           "action": "ensure_line",
@@ -8288,7 +8330,7 @@
           "file": "hypnos/Binaries/Win64/UE4SS-settings.ini",
           "line": "GuiConsoleEnabled = 0",
           "match": "^\\s*GuiConsoleEnabled\\s*=",
-          "insert_before": "^\\s*\\[CrashDump\\]"
+          "insert_before": "^\\s*\\[Threads\\]"
         },
         {
           "action": "ensure_line",
@@ -8471,14 +8513,506 @@
         }
       ],
       "note": "The game often loads new levels at the wrong floor height. That isn't the mod, just reset your play space (on Quest: long-press the Meta button on the right controller). Effect strengths: RoboRecall\\Plugins\\RoboRecall_bhaptics\\Binaries\\Win64\\RoboRecall_bhaptics.ini."
+    },
+    {
+      "id": "vader-immortal-1-bhaptics",
+      "name": "bHaptics for Vader Immortal: Episode I",
+      "game": "vader-immortal-1",
+      "author": "floh-bhaptics",
+      "description": "Lightsaber: humming, stronger when you swing it, clashing, cutting, deflecting, switching on and off, throwing; Force: grabbing, throwing, lightning; Damage: hits, being choked, heartbeat at low health, death; Hands: grabbing, climbing, holsters, blaster recoil; Surroundings: explosions, rumbling, landing after a fall",
+      "homepage": "https://github.com/floh-bhaptics/VaderImmortal_bhaptics",
+      "requires_schema": 2,
+      "requires": [
+        {
+          "loader": "ue4ss",
+          "version": "==3.0.1",
+          "path": "WKND/Binaries/Win64"
+        }
+      ],
+      "source": {
+        "type": "github_release",
+        "repo": "floh-bhaptics/VaderImmortal_bhaptics",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "published": "2026-12-23T17:16:36Z",
+          "assets": {
+            "main": {
+              "name": "VaderImmortal_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/VaderImmortal_bhaptics/releases/download/v1.0.0/VaderImmortal_bhaptics.zip",
+              "sha256": "1736f3f0398002adb399247296c30d1ee2e61827e4c5fc2c03ed990cdd36e927",
+              "size": 1460620
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "WKND/Binaries/Win64/Mods/VaderImmortal_bhaptics/Scripts/main.lua"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "WKND/Binaries/Win64/Mods/VaderImmortal_bhaptics/Scripts",
+          "flatten": true,
+          "include": [
+            "scripts/main.lua",
+            "lib/bhaptics_library.dll",
+            "lib/bhaptics_wrapper.dll",
+            "lib/game_thread.dll"
+          ]
+        },
+        {
+          "action": "extract",
+          "to": "WKND/Binaries/Win64/UE4SS_Signatures",
+          "flatten": true,
+          "include": [
+            "ue4ss/UE4SS_Signatures/*.lua"
+          ]
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/Mods/mods.txt",
+          "line": "VaderImmortal_bhaptics : 1",
+          "match": "^\\s*VaderImmortal_bhaptics\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/UE4SS-settings.ini",
+          "line": "bUseUObjectArrayCache = false",
+          "match": "^\\s*bUseUObjectArrayCache\\s*=",
+          "insert_before": "^\\s*\\[EngineVersionOverride\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/UE4SS-settings.ini",
+          "line": "GuiConsoleEnabled = 0",
+          "match": "^\\s*GuiConsoleEnabled\\s*=",
+          "insert_before": "^\\s*\\[Threads\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookProcessInternal = 0",
+          "match": "^\\s*HookProcessInternal\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookProcessLocalScriptFunction = 0",
+          "match": "^\\s*HookProcessLocalScriptFunction\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookInitGameState = 0",
+          "match": "^\\s*HookInitGameState\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookLoadMap = 0",
+          "match": "^\\s*HookLoadMap\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookCallFunctionByNameWithArguments = 0",
+          "match": "^\\s*HookCallFunctionByNameWithArguments\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookBeginPlay = 0",
+          "match": "^\\s*HookBeginPlay\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookLocalPlayerExec = 0",
+          "match": "^\\s*HookLocalPlayerExec\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/Mods/mods.txt",
+          "line": "CheatManagerEnablerMod : 0",
+          "match": "CheatManagerEnablerMod\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/Mods/mods.txt",
+          "line": "ConsoleCommandsMod : 0",
+          "match": "ConsoleCommandsMod\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/Mods/mods.txt",
+          "line": "ConsoleEnablerMod : 0",
+          "match": "ConsoleEnablerMod\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/Mods/mods.txt",
+          "line": "BPModLoaderMod : 0",
+          "match": "BPModLoaderMod\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/Mods/mods.txt",
+          "line": "BPML_GenericFunctions : 0",
+          "match": "BPML_GenericFunctions\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        }
+      ]
+    },
+    {
+      "id": "vader-immortal-2-bhaptics",
+      "name": "bHaptics for Vader Immortal: Episode II",
+      "game": "vader-immortal-2",
+      "author": "floh-bhaptics",
+      "description": "Lightsaber: humming, stronger when you swing it, clashing, cutting, deflecting, switching on and off, throwing; Force: grabbing, throwing, lightning; Damage: hits, being choked, heartbeat at low health, death; Hands: grabbing, climbing, holsters, blaster recoil; Surroundings: explosions, rumbling, landing after a fall",
+      "homepage": "https://github.com/floh-bhaptics/VaderImmortal_bhaptics",
+      "requires_schema": 2,
+      "requires": [
+        {
+          "loader": "ue4ss",
+          "version": "==3.0.1",
+          "path": "WKND/Binaries/Win64"
+        }
+      ],
+      "source": {
+        "type": "github_release",
+        "repo": "floh-bhaptics/VaderImmortal_bhaptics",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "published": "2026-12-23T17:16:36Z",
+          "assets": {
+            "main": {
+              "name": "VaderImmortal_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/VaderImmortal_bhaptics/releases/download/v1.0.0/VaderImmortal_bhaptics.zip",
+              "sha256": "1736f3f0398002adb399247296c30d1ee2e61827e4c5fc2c03ed990cdd36e927",
+              "size": 1460620
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "WKND/Binaries/Win64/Mods/VaderImmortal_bhaptics/Scripts/main.lua"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "WKND/Binaries/Win64/Mods/VaderImmortal_bhaptics/Scripts",
+          "flatten": true,
+          "include": [
+            "scripts/main.lua",
+            "lib/bhaptics_library.dll",
+            "lib/bhaptics_wrapper.dll",
+            "lib/game_thread.dll"
+          ]
+        },
+        {
+          "action": "extract",
+          "to": "WKND/Binaries/Win64/UE4SS_Signatures",
+          "flatten": true,
+          "include": [
+            "ue4ss/UE4SS_Signatures/*.lua"
+          ]
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/Mods/mods.txt",
+          "line": "VaderImmortal_bhaptics : 1",
+          "match": "^\\s*VaderImmortal_bhaptics\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/UE4SS-settings.ini",
+          "line": "bUseUObjectArrayCache = false",
+          "match": "^\\s*bUseUObjectArrayCache\\s*=",
+          "insert_before": "^\\s*\\[EngineVersionOverride\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/UE4SS-settings.ini",
+          "line": "GuiConsoleEnabled = 0",
+          "match": "^\\s*GuiConsoleEnabled\\s*=",
+          "insert_before": "^\\s*\\[Threads\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookProcessInternal = 0",
+          "match": "^\\s*HookProcessInternal\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookProcessLocalScriptFunction = 0",
+          "match": "^\\s*HookProcessLocalScriptFunction\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookInitGameState = 0",
+          "match": "^\\s*HookInitGameState\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookLoadMap = 0",
+          "match": "^\\s*HookLoadMap\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookCallFunctionByNameWithArguments = 0",
+          "match": "^\\s*HookCallFunctionByNameWithArguments\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookBeginPlay = 0",
+          "match": "^\\s*HookBeginPlay\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookLocalPlayerExec = 0",
+          "match": "^\\s*HookLocalPlayerExec\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/Mods/mods.txt",
+          "line": "CheatManagerEnablerMod : 0",
+          "match": "CheatManagerEnablerMod\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/Mods/mods.txt",
+          "line": "ConsoleCommandsMod : 0",
+          "match": "ConsoleCommandsMod\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/Mods/mods.txt",
+          "line": "ConsoleEnablerMod : 0",
+          "match": "ConsoleEnablerMod\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/Mods/mods.txt",
+          "line": "BPModLoaderMod : 0",
+          "match": "BPModLoaderMod\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/Mods/mods.txt",
+          "line": "BPML_GenericFunctions : 0",
+          "match": "BPML_GenericFunctions\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        }
+      ]
+    },
+    {
+      "id": "vader-immortal-3-bhaptics",
+      "name": "bHaptics for Vader Immortal: Episode III",
+      "game": "vader-immortal-3",
+      "author": "floh-bhaptics",
+      "description": "Lightsaber: humming, stronger when you swing it, clashing, cutting, deflecting, switching on and off, throwing; Force: grabbing, throwing, lightning; Damage: hits, being choked, heartbeat at low health, death; Hands: grabbing, climbing, holsters, blaster recoil; Surroundings: explosions, rumbling, landing after a fall",
+      "homepage": "https://github.com/floh-bhaptics/VaderImmortal_bhaptics",
+      "requires_schema": 2,
+      "requires": [
+        {
+          "loader": "ue4ss",
+          "version": "==3.0.1",
+          "path": "WKND/Binaries/Win64"
+        }
+      ],
+      "source": {
+        "type": "github_release",
+        "repo": "floh-bhaptics/VaderImmortal_bhaptics",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "published": "2026-12-23T17:16:36Z",
+          "assets": {
+            "main": {
+              "name": "VaderImmortal_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/VaderImmortal_bhaptics/releases/download/v1.0.0/VaderImmortal_bhaptics.zip",
+              "sha256": "1736f3f0398002adb399247296c30d1ee2e61827e4c5fc2c03ed990cdd36e927",
+              "size": 1460620
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "WKND/Binaries/Win64/Mods/VaderImmortal_bhaptics/Scripts/main.lua"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "WKND/Binaries/Win64/Mods/VaderImmortal_bhaptics/Scripts",
+          "flatten": true,
+          "include": [
+            "scripts/main.lua",
+            "lib/bhaptics_library.dll",
+            "lib/bhaptics_wrapper.dll",
+            "lib/game_thread.dll"
+          ]
+        },
+        {
+          "action": "extract",
+          "to": "WKND/Binaries/Win64/UE4SS_Signatures",
+          "flatten": true,
+          "include": [
+            "ue4ss/UE4SS_Signatures/*.lua"
+          ]
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/Mods/mods.txt",
+          "line": "VaderImmortal_bhaptics : 1",
+          "match": "^\\s*VaderImmortal_bhaptics\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/UE4SS-settings.ini",
+          "line": "bUseUObjectArrayCache = false",
+          "match": "^\\s*bUseUObjectArrayCache\\s*=",
+          "insert_before": "^\\s*\\[EngineVersionOverride\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/UE4SS-settings.ini",
+          "line": "GuiConsoleEnabled = 0",
+          "match": "^\\s*GuiConsoleEnabled\\s*=",
+          "insert_before": "^\\s*\\[Threads\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookProcessInternal = 0",
+          "match": "^\\s*HookProcessInternal\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookProcessLocalScriptFunction = 0",
+          "match": "^\\s*HookProcessLocalScriptFunction\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookInitGameState = 0",
+          "match": "^\\s*HookInitGameState\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookLoadMap = 0",
+          "match": "^\\s*HookLoadMap\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookCallFunctionByNameWithArguments = 0",
+          "match": "^\\s*HookCallFunctionByNameWithArguments\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookBeginPlay = 0",
+          "match": "^\\s*HookBeginPlay\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookLocalPlayerExec = 0",
+          "match": "^\\s*HookLocalPlayerExec\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/Mods/mods.txt",
+          "line": "CheatManagerEnablerMod : 0",
+          "match": "CheatManagerEnablerMod\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/Mods/mods.txt",
+          "line": "ConsoleCommandsMod : 0",
+          "match": "ConsoleCommandsMod\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/Mods/mods.txt",
+          "line": "ConsoleEnablerMod : 0",
+          "match": "ConsoleEnablerMod\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/Mods/mods.txt",
+          "line": "BPModLoaderMod : 0",
+          "match": "BPModLoaderMod\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "WKND/Binaries/Win64/Mods/mods.txt",
+          "line": "BPML_GenericFunctions : 0",
+          "match": "BPML_GenericFunctions\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        }
+      ]
     }
   ],
-  "generated": "2026-12-23T09:49:32Z",
+  "generated": "2026-12-23T17:30:14Z",
   "installer": {
-    "version": "1.0.3",
-    "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v1.0.3/bHapticsModInstaller.exe",
-    "sha256": "c1f6042a36b4fed15309b6c2532b81208896081efda086f41aec4ca95d8466ea",
-    "size": 78015992,
-    "notes": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/tag/v1.0.3"
+    "version": "1.0.4",
+    "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v1.0.4/bHapticsModInstaller.exe",
+    "sha256": "8abfe0191045c525010bc08185a83a87924e0f7312c926488eb60ae2101c76da",
+    "size": 78016776,
+    "notes": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/tag/v1.0.4"
   }
 }
