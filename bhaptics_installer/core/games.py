@@ -51,19 +51,21 @@ class DetectedGame:
         return f"{self.game.id}|{str(self.path).lower()}"
 
 
-def _matches(g: GameDef, c: stores.InstallCandidate, ui: UnityInfo | None) -> bool:
+def _match_strength(g: GameDef, c: stores.InstallCandidate, ui: UnityInfo | None) -> int:
+    """2 = the folder is clearly this game (store id, Unity company/product, folder name),
+    1 = only an exe name fits (several games can share one, e.g. the episodes of a series), 0 = no match."""
     if c.store == "steam" and str(g.stores.get("steam", "")) == c.store_id:
-        return True
+        return 2
     if c.store == "meta" and g.stores.get("meta") and str(g.stores["meta"]).lower() == (c.store_id or "").lower():
-        return True
+        return 2
     if ui and g.unity:
         if ui.company == g.unity.get("company") and ui.product == g.unity.get("product"):
-            return True
+            return 2
     if c.store != "steam" and c.path.name in g.folder_names:  # Steam is matched by app id only
-        return True
+        return 2
     if g.exe_names and any((c.path / e).exists() for e in g.exe_names):
-        return True
-    return False
+        return 1
+    return 0
 
 
 def detect_games(index: Index, manual_paths: list[str] | None = None) -> list[DetectedGame]:
@@ -75,8 +77,11 @@ def detect_games(index: Index, manual_paths: list[str] | None = None) -> list[De
         if c.store == "steam" and c.store_id not in steam_ids:
             continue
         ui = unity_info(c.path)
+        strength = {g.id: _match_strength(g, c, ui) for g in index.games.values()}
+        best = max(strength.values(), default=0)
         for g in index.games.values():
-            if not _matches(g, c, ui):
+            # a folder that clearly belongs to one game isn't also offered to games that only share its exe name
+            if strength[g.id] == 0 or strength[g.id] < best:
                 continue
             exe = ui.exe if ui else next((c.path / e for e in g.exe_names if (c.path / e).exists()), None)
             arch = (pe_info.pe_machine(c.path / "UnityPlayer.dll") if ui else None) \
