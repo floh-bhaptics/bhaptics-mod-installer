@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1797977812,
+  "serial": 1798019372,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -1094,6 +1094,20 @@
         "company": "The Binary Mill",
         "product": "Resist"
       }
+    },
+    {
+      "id": "robo-recall",
+      "name": "Robo Recall",
+      "engine": "unreal",
+      "stores": {
+        "meta": "epic-games-odin"
+      },
+      "folder_names": [
+        "epic-games-odin"
+      ],
+      "exe_names": [
+        "RoboRecall/Binaries/Win64/RoboRecall-Win64-Shipping.exe"
+      ]
     },
     {
       "id": "rogue-pinatas",
@@ -8409,9 +8423,57 @@
         }
       ],
       "note": "Can't be used together with the Lone Echo II Mod Engine, because both need winmm.dll. If the Mod Engine is installed, it is switched off while this mod is installed (uninstalling the mod puts it back). Effect strengths can be changed in bin\\win10\\LoneEcho2_bhaptics\\LoneEcho2_bhaptics.ini."
+    },
+    {
+      "id": "robo-recall-bhaptics",
+      "name": "bHaptics for Robo Recall",
+      "game": "robo-recall",
+      "author": "floh-bhaptics",
+      "description": "Recoil, empty gun; Drawing guns from the hip and shoulder holsters; Grabbing and throwing things, ripping robots apart, hitting them; Catching and deflecting bullets; Teleport; Getting hit (with direction), near misses, death; Explosions, big robots landing; Multiplier and level up, mission success",
+      "homepage": "https://github.com/floh-bhaptics/RoboRecall_bhaptics",
+      "source": {
+        "type": "github_release",
+        "repo": "floh-bhaptics/RoboRecall_bhaptics",
+        "asset_pattern": "*.robo",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "published": "2026-12-23T09:44:02Z",
+          "assets": {
+            "main": {
+              "name": "RoboRecall_bhaptics.robo",
+              "url": "https://github.com/floh-bhaptics/RoboRecall_bhaptics/releases/download/v1.0.0/RoboRecall_bhaptics.robo",
+              "sha256": "ecaf859984f524e15802a3341b1b4deba94b93ffcd854a58ba9989a1ee0ed599",
+              "size": 2118085
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "RoboRecall/Plugins/RoboRecall_bhaptics/Binaries/Win64/RoboRecall-RoboRecall_bhaptics-Win64-Shipping.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "RoboRecall/Plugins/RoboRecall_bhaptics",
+          "exclude": [
+            "*.ini"
+          ]
+        },
+        {
+          "action": "extract",
+          "to": "RoboRecall/Plugins/RoboRecall_bhaptics",
+          "include": [
+            "*.ini"
+          ],
+          "keep_existing": true
+        }
+      ],
+      "note": "The game often loads new levels at the wrong floor height. That isn't the mod, just reset your play space (on Quest: long-press the Meta button on the right controller). Effect strengths: RoboRecall\\Plugins\\RoboRecall_bhaptics\\Binaries\\Win64\\RoboRecall_bhaptics.ini."
     }
   ],
-  "generated": "2026-12-22T22:16:52Z",
+  "generated": "2026-12-23T09:49:32Z",
   "installer": {
     "version": "1.0.3",
     "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v1.0.3/bHapticsModInstaller.exe",
