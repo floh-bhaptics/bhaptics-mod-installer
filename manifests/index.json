@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1798392675,
+  "serial": 1798405795,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -968,6 +968,20 @@
       "stores": {
         "steam": 3527290
       }
+    },
+    {
+      "id": "phantom-covert-ops",
+      "name": "Phantom: Covert Ops",
+      "engine": "unreal",
+      "stores": {
+        "meta": "ndreams-phantom-rift"
+      },
+      "folder_names": [
+        "ndreams-phantom-rift"
+      ],
+      "exe_names": [
+        "Phantom/Binaries/Win64/Phantom-Win64-Shipping.exe"
+      ]
     },
     {
       "id": "pistol-whip",
@@ -9005,9 +9019,165 @@
           "insert_before": "^\\s*;\\s*Built-in keybinds"
         }
       ]
+    },
+    {
+      "id": "phantom-covert-ops-bhaptics",
+      "name": "bHaptics for Phantom: Covert Ops",
+      "game": "phantom-covert-ops",
+      "author": "floh-bhaptics",
+      "description": "Kayak: paddling left and right, collisions; Holsters: paddle, sniper rifle, SMG, pistol, viewfinder, ammo, noisemakers and explosives; Weapons: recoil, reloading; Damage: hits with direction, heartbeat at low health, death; Stealth: hiding and leaving cover, guards getting suspicious or spotting you; Surroundings: helicopter, explosions, grabbing levers and other things",
+      "homepage": "https://github.com/floh-bhaptics/PhantomCovertOps_bhaptics",
+      "requires_schema": 2,
+      "requires": [
+        {
+          "loader": "ue4ss",
+          "version": "==3.0.1",
+          "path": "Phantom/Binaries/Win64"
+        }
+      ],
+      "source": {
+        "type": "github_release",
+        "repo": "floh-bhaptics/PhantomCovertOps_bhaptics",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "published": "2026-12-27T21:06:40Z",
+          "assets": {
+            "main": {
+              "name": "PhantomCovertOps_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/PhantomCovertOps_bhaptics/releases/download/v1.0.0/PhantomCovertOps_bhaptics.zip",
+              "sha256": "6a6434fe88fdd635e4465d565ed50be315624efa258b5d9a7994135a2e4b5acd",
+              "size": 1460448
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "Phantom/Binaries/Win64/Mods/PhantomCovertOps_bhaptics/Scripts/main.lua"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "Phantom/Binaries/Win64/Mods/PhantomCovertOps_bhaptics/Scripts",
+          "flatten": true,
+          "include": [
+            "scripts/main.lua",
+            "lib/bhaptics_library.dll",
+            "lib/bhaptics_wrapper.dll",
+            "lib/game_thread.dll"
+          ]
+        },
+        {
+          "action": "ensure_line",
+          "file": "Phantom/Binaries/Win64/Mods/mods.txt",
+          "line": "PhantomCovertOps_bhaptics : 1",
+          "match": "^\\s*PhantomCovertOps_bhaptics\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Phantom/Binaries/Win64/UE4SS-settings.ini",
+          "line": "bUseUObjectArrayCache = true",
+          "match": "^\\s*bUseUObjectArrayCache\\s*=",
+          "insert_before": "^\\s*\\[EngineVersionOverride\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Phantom/Binaries/Win64/UE4SS-settings.ini",
+          "line": "GuiConsoleEnabled = 0",
+          "match": "^\\s*GuiConsoleEnabled\\s*=",
+          "insert_before": "^\\s*\\[Threads\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Phantom/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookProcessInternal = 0",
+          "match": "^\\s*HookProcessInternal\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Phantom/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookProcessLocalScriptFunction = 0",
+          "match": "^\\s*HookProcessLocalScriptFunction\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Phantom/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookInitGameState = 0",
+          "match": "^\\s*HookInitGameState\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Phantom/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookLoadMap = 0",
+          "match": "^\\s*HookLoadMap\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Phantom/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookCallFunctionByNameWithArguments = 0",
+          "match": "^\\s*HookCallFunctionByNameWithArguments\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Phantom/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookBeginPlay = 0",
+          "match": "^\\s*HookBeginPlay\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Phantom/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookLocalPlayerExec = 0",
+          "match": "^\\s*HookLocalPlayerExec\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Phantom/Binaries/Win64/Mods/mods.txt",
+          "line": "CheatManagerEnablerMod : 0",
+          "match": "CheatManagerEnablerMod\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Phantom/Binaries/Win64/Mods/mods.txt",
+          "line": "ConsoleCommandsMod : 0",
+          "match": "ConsoleCommandsMod\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Phantom/Binaries/Win64/Mods/mods.txt",
+          "line": "ConsoleEnablerMod : 0",
+          "match": "ConsoleEnablerMod\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Phantom/Binaries/Win64/Mods/mods.txt",
+          "line": "BPModLoaderMod : 0",
+          "match": "BPModLoaderMod\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Phantom/Binaries/Win64/Mods/mods.txt",
+          "line": "BPML_GenericFunctions : 0",
+          "match": "BPML_GenericFunctions\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        }
+      ]
     }
   ],
-  "generated": "2026-12-27T17:31:15Z",
+  "generated": "2026-12-27T21:09:55Z",
   "installer": {
     "version": "1.0.4",
     "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v1.0.4/bHapticsModInstaller.exe",
