@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1798047014,
+  "serial": 1798392675,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -2480,19 +2480,19 @@
         "repo": "floh-bhaptics/ArkenAge_bhaptics",
         "asset_pattern": "*.zip",
         "pinned": {
-          "version": "1.0.3",
-          "tag": "v1.0.3",
-          "published": null,
+          "version": "1.0.4",
+          "tag": "v1.0.4",
+          "published": "2026-12-27T16:36:32Z",
           "assets": {
             "main": {
               "name": "ArkenAge_bhaptics.zip",
-              "url": "https://github.com/floh-bhaptics/ArkenAge_bhaptics/releases/download/v1.0.3/ArkenAge_bhaptics.zip",
-              "sha256": "f0809035f0405d7a59568643a2cecbe54e9cc2bbf683de1e818e4b60c61c3d66",
-              "size": 1386763
+              "url": "https://github.com/floh-bhaptics/ArkenAge_bhaptics/releases/download/v1.0.4/ArkenAge_bhaptics.zip",
+              "sha256": "9296928cffbce4b4f2bcab0d350b4a7621bc5065ece66e334faae5aab4bc0257",
+              "size": 1386841
             }
           },
-          "dll_version": "1.0.3",
-          "needs_vcredist": "x64"
+          "needs_vcredist": "x64",
+          "dll_version": "1.0.4"
         }
       },
       "detect": {
@@ -3418,7 +3418,7 @@
       "requires": [
         {
           "loader": "bepinex5",
-          "version": ">=5.4"
+          "version": ">=5.4.23.6"
         }
       ],
       "source": {
@@ -3426,19 +3426,19 @@
         "repo": "floh-bhaptics/GorillaTag_bhaptics",
         "asset_pattern": "*.zip",
         "pinned": {
-          "version": "3.0.1",
-          "tag": "v3.0.1",
-          "published": null,
+          "version": "3.1.1",
+          "tag": "v3.1.1",
+          "published": "2026-12-27T17:29:18Z",
           "assets": {
             "main": {
               "name": "GorillaTag_bhaptics.zip",
-              "url": "https://github.com/floh-bhaptics/GorillaTag_bhaptics/releases/download/v3.0.1/GorillaTag_bhaptics.zip",
-              "sha256": "315fb0d4d087145f50dfb024f452275e9c7d646308e71480672142908752dcba",
-              "size": 1390627
+              "url": "https://github.com/floh-bhaptics/GorillaTag_bhaptics/releases/download/v3.1.1/GorillaTag_bhaptics.zip",
+              "sha256": "b06ea732b49f3b36077fa18d495912b6c01dd0f4462977f9ab008e56ac31f271",
+              "size": 1388497
             }
           },
-          "dll_version": "3.0.1",
-          "needs_vcredist": "x64"
+          "needs_vcredist": "x64",
+          "dll_version": "3.1.1"
         }
       },
       "detect": {
@@ -9007,7 +9007,7 @@
       ]
     }
   ],
-  "generated": "2026-12-23T17:30:14Z",
+  "generated": "2026-12-27T17:31:15Z",
   "installer": {
     "version": "1.0.4",
     "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v1.0.4/bHapticsModInstaller.exe",
