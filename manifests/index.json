@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1798405795,
+  "serial": 1798443703,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -13,21 +13,21 @@
           "x86": "MelonLoader.x86.zip"
         },
         "pinned": {
-          "version": "0.7.4",
-          "tag": "v0.7.4",
-          "published": "2026-12-19T01:52:27Z",
+          "version": "0.7.5",
+          "tag": "v0.7.5",
+          "published": "2026-12-21T08:18:53Z",
           "assets": {
             "x64": {
               "name": "MelonLoader.x64.zip",
-              "url": "https://github.com/LavaGang/MelonLoader/releases/download/v0.7.4/MelonLoader.x64.zip",
-              "sha256": "1cf09689e87b3cd152c64bc6a158f115b7b3492e596cd9ca6a4f6bbfe9d1a03a",
-              "size": 25090034
+              "url": "https://github.com/LavaGang/MelonLoader/releases/download/v0.7.5/MelonLoader.x64.zip",
+              "sha256": "d9907a43f57b8301e5564273e06c143b2acff10df1dfa3722f07ef7ad628e9fc",
+              "size": 23726868
             },
             "x86": {
               "name": "MelonLoader.x86.zip",
-              "url": "https://github.com/LavaGang/MelonLoader/releases/download/v0.7.4/MelonLoader.x86.zip",
-              "sha256": "e8a4025167acdcc500da195389e4716b61b18ad74ef30777fe4d4fac417ff228",
-              "size": 24907584
+              "url": "https://github.com/LavaGang/MelonLoader/releases/download/v0.7.5/MelonLoader.x86.zip",
+              "sha256": "d37f38d2c0a9843cf5981b757ba76034236c5042cc17056fe91dc8142cd61dc4",
+              "size": 23635050
             }
           }
         }
@@ -1342,6 +1342,18 @@
       "unity": {
         "company": "Five Finger Studios",
         "product": "TheLivingRemain"
+      }
+    },
+    {
+      "id": "tmnt-empire-city",
+      "name": "Teenage Mutant Ninja Turtles: Empire City",
+      "engine": "unity",
+      "stores": {
+        "steam": 3713650
+      },
+      "unity": {
+        "company": "Cortopia Studios",
+        "product": "TMNT - Empire City"
       }
     },
     {
@@ -9175,9 +9187,53 @@
           "insert_before": "^\\s*;\\s*Built-in keybinds"
         }
       ]
+    },
+    {
+      "id": "tmnt-empire-city-bhaptics",
+      "name": "bHaptics for TMNT: Empire City",
+      "game": "tmnt-empire-city",
+      "author": "floh-bhaptics",
+      "description": "Weapon hits, stabs and punches on the striking arm; Blocking and parrying; Kicks; Focus meter full, activated and hits while active; Directional hits, knockback, warning for attacks from outside your view; Low health heartbeat, healing, eating, knockout, reviving; Drawing and holstering weapons on the correct shoulder; Grabbing and throwing; Jumping, landing, dashing, crouching; Climbing, pulling up over ledges, ziplines, grappling hook. In co-op you only feel your own turtle.",
+      "homepage": "https://github.com/floh-bhaptics/TMNTEmpireCity_bhaptics",
+      "requires_schema": 1,
+      "requires": [
+        {
+          "loader": "melonloader",
+          "version": ">=0.7.4"
+        }
+      ],
+      "source": {
+        "type": "github_release",
+        "repo": "floh-bhaptics/TMNTEmpireCity_bhaptics",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "published": "2026-12-28T07:36:05Z",
+          "assets": {
+            "main": {
+              "name": "TMNTEmpireCity_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/TMNTEmpireCity_bhaptics/releases/download/v1.0.0/TMNTEmpireCity_bhaptics.zip",
+              "sha256": "871a9947c771d7591f7439eb264abaaeae12980598035f0878da00ed124b914a",
+              "size": 1967498
+            }
+          },
+          "needs_vcredist": "x64",
+          "dll_version": "1.0.0"
+        }
+      },
+      "detect": {
+        "dll": "Mods/TMNTEmpireCity_bhaptics.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "Mods"
+        }
+      ]
     }
   ],
-  "generated": "2026-12-27T21:09:55Z",
+  "generated": "2026-12-28T07:41:43Z",
   "installer": {
     "version": "1.0.4",
     "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v1.0.4/bHapticsModInstaller.exe",
