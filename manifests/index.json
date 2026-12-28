@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1798453941,
+  "serial": 1798460082,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -609,6 +609,17 @@
         "company": "Turbo Button",
         "product": "Floor Plan 2"
       }
+    },
+    {
+      "id": "fracked",
+      "name": "FRACKED",
+      "engine": "unreal",
+      "stores": {
+        "steam": 1873920
+      },
+      "exe_names": [
+        "Black/Binaries/Win64/Fracked-Win64-Shipping.exe"
+      ]
     },
     {
       "id": "fruit-ninja-vr",
@@ -9293,9 +9304,166 @@
         }
       ],
       "note": "Cutter, scanner, biomass, spores, cysts, radiation, boost and brake are not tested in the game yet. If one of them doesn't work, set DebugLog=1 in bin\\win7\\LoneEcho_bhaptics\\LoneEcho_bhaptics.ini (also the place for effect strengths) and send the LoneEcho_bhaptics.log from that folder."
+    },
+    {
+      "id": "fracked-bhaptics",
+      "name": "bHaptics for FRACKED",
+      "game": "fracked",
+      "author": "floh-bhaptics",
+      "description": "Weapons: recoil, reloading, cocking; Damage: hits with direction, heartbeat at low health, healing, death; Explosions nearby; Hands: climbing, grabbing cover, ziplines, everything else you grab; Skiing: speed, turning, landing, crashing",
+      "homepage": "https://github.com/floh-bhaptics/Fracked_bhaptics",
+      "requires_schema": 2,
+      "requires": [
+        {
+          "loader": "ue4ss",
+          "version": "==3.0.1",
+          "path": "Black/Binaries/Win64"
+        }
+      ],
+      "source": {
+        "type": "github_release",
+        "repo": "floh-bhaptics/Fracked_bhaptics",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "published": "2026-12-28T12:12:25Z",
+          "assets": {
+            "main": {
+              "name": "Fracked_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/Fracked_bhaptics/releases/download/v1.0.0/Fracked_bhaptics.zip",
+              "sha256": "28f8feb32465dd3d7e137ca5d5df80505b69328b20af6608c532d29d86333db1",
+              "size": 1601235
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "Black/Binaries/Win64/Mods/Fracked_bhaptics/Scripts/main.lua"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "Black/Binaries/Win64/Mods/Fracked_bhaptics/Scripts",
+          "flatten": true,
+          "include": [
+            "scripts/main.lua",
+            "lib/bhaptics_library.dll",
+            "lib/bhaptics_wrapper.dll",
+            "lib/game_thread.dll",
+            "lib/memory_reader.dll"
+          ]
+        },
+        {
+          "action": "ensure_line",
+          "file": "Black/Binaries/Win64/Mods/mods.txt",
+          "line": "Fracked_bhaptics : 1",
+          "match": "^\\s*Fracked_bhaptics\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Black/Binaries/Win64/UE4SS-settings.ini",
+          "line": "bUseUObjectArrayCache = true",
+          "match": "^\\s*bUseUObjectArrayCache\\s*=",
+          "insert_before": "^\\s*\\[EngineVersionOverride\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Black/Binaries/Win64/UE4SS-settings.ini",
+          "line": "GuiConsoleEnabled = 0",
+          "match": "^\\s*GuiConsoleEnabled\\s*=",
+          "insert_before": "^\\s*\\[Threads\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Black/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookProcessInternal = 0",
+          "match": "^\\s*HookProcessInternal\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Black/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookProcessLocalScriptFunction = 0",
+          "match": "^\\s*HookProcessLocalScriptFunction\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Black/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookInitGameState = 0",
+          "match": "^\\s*HookInitGameState\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Black/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookLoadMap = 0",
+          "match": "^\\s*HookLoadMap\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Black/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookCallFunctionByNameWithArguments = 0",
+          "match": "^\\s*HookCallFunctionByNameWithArguments\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Black/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookBeginPlay = 0",
+          "match": "^\\s*HookBeginPlay\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Black/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookLocalPlayerExec = 0",
+          "match": "^\\s*HookLocalPlayerExec\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Black/Binaries/Win64/Mods/mods.txt",
+          "line": "CheatManagerEnablerMod : 0",
+          "match": "CheatManagerEnablerMod\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Black/Binaries/Win64/Mods/mods.txt",
+          "line": "ConsoleCommandsMod : 0",
+          "match": "ConsoleCommandsMod\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Black/Binaries/Win64/Mods/mods.txt",
+          "line": "ConsoleEnablerMod : 0",
+          "match": "ConsoleEnablerMod\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Black/Binaries/Win64/Mods/mods.txt",
+          "line": "BPModLoaderMod : 0",
+          "match": "BPModLoaderMod\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Black/Binaries/Win64/Mods/mods.txt",
+          "line": "BPML_GenericFunctions : 0",
+          "match": "BPML_GenericFunctions\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        }
+      ]
     }
   ],
-  "generated": "2026-12-28T10:32:21Z",
+  "generated": "2026-12-28T12:14:42Z",
   "installer": {
     "version": "1.0.4",
     "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v1.0.4/bHapticsModInstaller.exe",
