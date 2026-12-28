@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1798443703,
+  "serial": 1798448894,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -856,6 +856,20 @@
       "stores": {
         "steam": 1627720
       }
+    },
+    {
+      "id": "lone-echo",
+      "name": "Lone Echo",
+      "engine": "other",
+      "stores": {
+        "meta": "ready-at-dawn-lone-echo"
+      },
+      "folder_names": [
+        "ready-at-dawn-lone-echo"
+      ],
+      "exe_names": [
+        "bin/win7/loneecho.exe"
+      ]
     },
     {
       "id": "lone-echo-2",
@@ -9231,9 +9245,57 @@
           "to": "Mods"
         }
       ]
+    },
+    {
+      "id": "lone-echo-bhaptics",
+      "name": "bHaptics for Lone Echo",
+      "game": "lone-echo",
+      "author": "floh-bhaptics",
+      "description": "Grabbing, pushing off, hand thrusters, boost and brake, bumping into things (with direction), cutter, scanner, biomass, spores, bursting cysts, radiation, being asked a question, opening the dialog menu, death",
+      "homepage": "https://github.com/floh-bhaptics/LoneEcho_bhaptics",
+      "source": {
+        "type": "github_release",
+        "repo": "floh-bhaptics/LoneEcho_bhaptics",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "published": "2026-12-28T09:05:45Z",
+          "assets": {
+            "main": {
+              "name": "LoneEcho_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/LoneEcho_bhaptics/releases/download/v1.0.0/LoneEcho_bhaptics.zip",
+              "sha256": "9994c410f13e9d2c2cd0c616869d8d1d4e07cd9b3e97a10d3e7c5438f0320490",
+              "size": 2118571
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "bin/win7/LoneEcho_bhaptics/bhaptics_library.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": ".",
+          "exclude": [
+            "*.ini"
+          ]
+        },
+        {
+          "action": "extract",
+          "to": ".",
+          "include": [
+            "*.ini"
+          ],
+          "keep_existing": true
+        }
+      ],
+      "note": "Cutter, scanner, biomass, spores, cysts, radiation, boost and brake are not tested in the game yet. If one of them doesn't work, set DebugLog=1 in bin\\win7\\LoneEcho_bhaptics\\LoneEcho_bhaptics.ini (also the place for effect strengths) and send the LoneEcho_bhaptics.log from that folder."
     }
   ],
-  "generated": "2026-12-28T07:41:43Z",
+  "generated": "2026-12-28T09:08:14Z",
   "installer": {
     "version": "1.0.4",
     "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v1.0.4/bHapticsModInstaller.exe",
