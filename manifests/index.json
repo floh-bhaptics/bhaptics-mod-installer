@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1798448894,
+  "serial": 1798453941,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -8574,15 +8574,15 @@
         "repo": "floh-bhaptics/VaderImmortal_bhaptics",
         "asset_pattern": "*.zip",
         "pinned": {
-          "version": "1.0.0",
-          "tag": "v1.0.0",
-          "published": "2026-12-23T17:16:36Z",
+          "version": "1.0.1",
+          "tag": "v1.0.1",
+          "published": "2026-12-28T10:30:08Z",
           "assets": {
             "main": {
               "name": "VaderImmortal_bhaptics.zip",
-              "url": "https://github.com/floh-bhaptics/VaderImmortal_bhaptics/releases/download/v1.0.0/VaderImmortal_bhaptics.zip",
-              "sha256": "1736f3f0398002adb399247296c30d1ee2e61827e4c5fc2c03ed990cdd36e927",
-              "size": 1460620
+              "url": "https://github.com/floh-bhaptics/VaderImmortal_bhaptics/releases/download/v1.0.1/VaderImmortal_bhaptics.zip",
+              "sha256": "bc603cbc945ebdab2eda190a2ec11aa1b2f6cfceabc41e2e8f14653871d5b6a2",
+              "size": 1464471
             }
           },
           "needs_vcredist": "x64"
@@ -8738,15 +8738,15 @@
         "repo": "floh-bhaptics/VaderImmortal_bhaptics",
         "asset_pattern": "*.zip",
         "pinned": {
-          "version": "1.0.0",
-          "tag": "v1.0.0",
-          "published": "2026-12-23T17:16:36Z",
+          "version": "1.0.1",
+          "tag": "v1.0.1",
+          "published": "2026-12-28T10:30:08Z",
           "assets": {
             "main": {
               "name": "VaderImmortal_bhaptics.zip",
-              "url": "https://github.com/floh-bhaptics/VaderImmortal_bhaptics/releases/download/v1.0.0/VaderImmortal_bhaptics.zip",
-              "sha256": "1736f3f0398002adb399247296c30d1ee2e61827e4c5fc2c03ed990cdd36e927",
-              "size": 1460620
+              "url": "https://github.com/floh-bhaptics/VaderImmortal_bhaptics/releases/download/v1.0.1/VaderImmortal_bhaptics.zip",
+              "sha256": "bc603cbc945ebdab2eda190a2ec11aa1b2f6cfceabc41e2e8f14653871d5b6a2",
+              "size": 1464471
             }
           },
           "needs_vcredist": "x64"
@@ -8902,15 +8902,15 @@
         "repo": "floh-bhaptics/VaderImmortal_bhaptics",
         "asset_pattern": "*.zip",
         "pinned": {
-          "version": "1.0.0",
-          "tag": "v1.0.0",
-          "published": "2026-12-23T17:16:36Z",
+          "version": "1.0.1",
+          "tag": "v1.0.1",
+          "published": "2026-12-28T10:30:08Z",
           "assets": {
             "main": {
               "name": "VaderImmortal_bhaptics.zip",
-              "url": "https://github.com/floh-bhaptics/VaderImmortal_bhaptics/releases/download/v1.0.0/VaderImmortal_bhaptics.zip",
-              "sha256": "1736f3f0398002adb399247296c30d1ee2e61827e4c5fc2c03ed990cdd36e927",
-              "size": 1460620
+              "url": "https://github.com/floh-bhaptics/VaderImmortal_bhaptics/releases/download/v1.0.1/VaderImmortal_bhaptics.zip",
+              "sha256": "bc603cbc945ebdab2eda190a2ec11aa1b2f6cfceabc41e2e8f14653871d5b6a2",
+              "size": 1464471
             }
           },
           "needs_vcredist": "x64"
@@ -9258,15 +9258,15 @@
         "repo": "floh-bhaptics/LoneEcho_bhaptics",
         "asset_pattern": "*.zip",
         "pinned": {
-          "version": "1.0.0",
-          "tag": "v1.0.0",
-          "published": "2026-12-28T09:05:45Z",
+          "version": "1.0.1",
+          "tag": "v1.0.1",
+          "published": "2026-12-28T10:27:48Z",
           "assets": {
             "main": {
               "name": "LoneEcho_bhaptics.zip",
-              "url": "https://github.com/floh-bhaptics/LoneEcho_bhaptics/releases/download/v1.0.0/LoneEcho_bhaptics.zip",
-              "sha256": "9994c410f13e9d2c2cd0c616869d8d1d4e07cd9b3e97a10d3e7c5438f0320490",
-              "size": 2118571
+              "url": "https://github.com/floh-bhaptics/LoneEcho_bhaptics/releases/download/v1.0.1/LoneEcho_bhaptics.zip",
+              "sha256": "3198bb74e9189e4dcf22769fddcabca57b87064e4259eb959c72d3f5a727feec",
+              "size": 2119590
             }
           },
           "needs_vcredist": "x64"
@@ -9295,7 +9295,7 @@
       "note": "Cutter, scanner, biomass, spores, cysts, radiation, boost and brake are not tested in the game yet. If one of them doesn't work, set DebugLog=1 in bin\\win7\\LoneEcho_bhaptics\\LoneEcho_bhaptics.ini (also the place for effect strengths) and send the LoneEcho_bhaptics.log from that folder."
     }
   ],
-  "generated": "2026-12-28T09:08:14Z",
+  "generated": "2026-12-28T10:32:21Z",
   "installer": {
     "version": "1.0.4",
     "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v1.0.4/bHapticsModInstaller.exe",
