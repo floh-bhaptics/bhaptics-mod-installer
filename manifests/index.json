@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1798541536,
+  "serial": 1798551994,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -1406,6 +1406,18 @@
       "unity": {
         "company": "Cortopia Studios",
         "product": "TMNT - Empire City"
+      }
+    },
+    {
+      "id": "touch-grass-vr",
+      "name": "Touch Grass VR Simulator",
+      "engine": "unity",
+      "stores": {
+        "steam": 3105020
+      },
+      "unity": {
+        "company": "take care studios",
+        "product": "Touch Grass VR Simulator"
       }
     },
     {
@@ -9704,9 +9716,54 @@
         }
       ],
       "note": "Works with the Steam and the Meta (Rift) version. The installer also changes the UE4SS settings and turns off its sample mods, because the game crashes on startup otherwise."
+    },
+    {
+      "id": "touch-grass-vr-bhaptics",
+      "name": "bHaptics for Touch Grass VR Simulator",
+      "game": "touch-grass-vr",
+      "author": "floh-bhaptics",
+      "description": "Feel the grass on every single finger with the TactGloves: grass on each fingertip and the palm, depending on how fast you move; Gift boxes breaking open; A celebration for flowers, combos, finished rounds and achievements",
+      "homepage": "https://github.com/floh-bhaptics/TouchGrassVR_bhaptics",
+      "requires_schema": 1,
+      "requires": [
+        {
+          "loader": "melonloader",
+          "version": ">=0.7.4"
+        }
+      ],
+      "source": {
+        "type": "github_release",
+        "repo": "floh-bhaptics/TouchGrassVR_bhaptics",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "published": "2026-12-29T13:43:22Z",
+          "assets": {
+            "main": {
+              "name": "TouchGrassVR_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/TouchGrassVR_bhaptics/releases/download/v1.0.0/TouchGrassVR_bhaptics.zip",
+              "sha256": "8827446d1a00db3436a6985d7a29c11537b9f1620ad84bbb50964f0dbe6a44d0",
+              "size": 1963915
+            }
+          },
+          "needs_vcredist": "x64",
+          "dll_version": "1.0.0"
+        }
+      },
+      "detect": {
+        "dll": "Mods/TouchGrassVR_bhaptics.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "Mods"
+        }
+      ],
+      "note": "Only really makes sense if you own the bHaptics TactGloves (DK2 or DK3): the grass is felt on each finger of the gloves. Other devices only get the gift boxes and celebrations. Settings: Intensity, GrassIntensity and GrassHeightOffset in UserData\\MelonPreferences.cfg; PageUp/PageDown changes the grass height in the game."
     }
   ],
-  "generated": "2026-12-29T10:52:16Z",
+  "generated": "2026-12-29T13:46:34Z",
   "installer": {
     "version": "1.0.4",
     "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v1.0.4/bHapticsModInstaller.exe",
