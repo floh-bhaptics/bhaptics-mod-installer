@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1798540072,
+  "serial": 1798541536,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -481,6 +481,7 @@
       "name": "Creed: Rise to Glory",
       "engine": "unreal",
       "stores": {
+        "steam": 804490,
         "meta": "survios-creed-vr"
       },
       "folder_names": [
@@ -9553,15 +9554,15 @@
         "repo": "floh-bhaptics/Creed_bhaptics",
         "asset_pattern": "*.zip",
         "pinned": {
-          "version": "1.0.0",
-          "tag": "v1.0.0",
-          "published": "2026-12-29T10:25:14Z",
+          "version": "1.0.1",
+          "tag": "v1.0.1",
+          "published": "2026-12-29T10:48:41Z",
           "assets": {
             "main": {
               "name": "Creed_bhaptics.zip",
-              "url": "https://github.com/floh-bhaptics/Creed_bhaptics/releases/download/v1.0.0/Creed_bhaptics.zip",
-              "sha256": "6067b3816eb152e0d6ea0d42248e58c3e586a8fb61b3915ae963b8e1d5880fc0",
-              "size": 1458082
+              "url": "https://github.com/floh-bhaptics/Creed_bhaptics/releases/download/v1.0.1/Creed_bhaptics.zip",
+              "sha256": "51ccfec948aee58ba9fde235ef86beb0d9a8e1c75046900ec0b29cdbc37a3183",
+              "size": 1458766
             }
           },
           "needs_vcredist": "x64"
@@ -9702,10 +9703,10 @@
           "insert_before": "^\\s*;\\s*Built-in keybinds"
         }
       ],
-      "note": "For the Meta (Rift) version of the game. The installer also changes the UE4SS settings and turns off its sample mods, because the game crashes on startup otherwise."
+      "note": "Works with the Steam and the Meta (Rift) version. The installer also changes the UE4SS settings and turns off its sample mods, because the game crashes on startup otherwise."
     }
   ],
-  "generated": "2026-12-29T10:27:52Z",
+  "generated": "2026-12-29T10:52:16Z",
   "installer": {
     "version": "1.0.4",
     "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v1.0.4/bHapticsModInstaller.exe",
