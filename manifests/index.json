@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1798535441,
+  "serial": 1798540072,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -475,6 +475,20 @@
         "company": "Game Boom VR",
         "product": "CookingSimulatorVR"
       }
+    },
+    {
+      "id": "creed",
+      "name": "Creed: Rise to Glory",
+      "engine": "unreal",
+      "stores": {
+        "meta": "survios-creed-vr"
+      },
+      "folder_names": [
+        "survios-creed-vr"
+      ],
+      "exe_names": [
+        "Creed/Binaries/Win64/Creed-Win64-Shipping.exe"
+      ]
     },
     {
       "id": "cyberpunk-2077",
@@ -9518,9 +9532,180 @@
         }
       ],
       "note": "The strength of the pulses on the beat can be changed with BeatIntensity (0.0 to 1.0) in UserData\\MetalHellsingerVR_bhaptics.ini, which is created on the first start."
+    },
+    {
+      "id": "creed-bhaptics",
+      "name": "bHaptics for Creed: Rise to Glory",
+      "game": "creed",
+      "author": "floh-bhaptics",
+      "description": "Punching: left and right, by strength, weaker if blocked, also punching bags in the gym; Defense: blocking, dodging; Damage: directional hits to head or body (head hits also on the Tactal), heartbeat at low health; Critical hits: being staggered and regaining control; Knockdown: going down, heartbeat while you fight your way back, getting up; The fight: opponent going down, winning, losing",
+      "homepage": "https://github.com/floh-bhaptics/Creed_bhaptics",
+      "requires_schema": 2,
+      "requires": [
+        {
+          "loader": "ue4ss",
+          "version": "==3.0.1",
+          "path": "Creed/Binaries/Win64"
+        }
+      ],
+      "source": {
+        "type": "github_release",
+        "repo": "floh-bhaptics/Creed_bhaptics",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "published": "2026-12-29T10:25:14Z",
+          "assets": {
+            "main": {
+              "name": "Creed_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/Creed_bhaptics/releases/download/v1.0.0/Creed_bhaptics.zip",
+              "sha256": "6067b3816eb152e0d6ea0d42248e58c3e586a8fb61b3915ae963b8e1d5880fc0",
+              "size": 1458082
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "Creed/Binaries/Win64/Mods/Creed_bhaptics/Scripts/main.lua"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "Creed/Binaries/Win64/Mods/Creed_bhaptics/Scripts",
+          "flatten": true,
+          "include": [
+            "scripts/main.lua",
+            "lib/bhaptics_library.dll",
+            "lib/bhaptics_wrapper.dll",
+            "lib/game_thread.dll"
+          ]
+        },
+        {
+          "action": "ensure_line",
+          "file": "Creed/Binaries/Win64/Mods/mods.txt",
+          "line": "Creed_bhaptics : 1",
+          "match": "^\\s*Creed_bhaptics\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Creed/Binaries/Win64/UE4SS-settings.ini",
+          "line": "MajorVersion = 4",
+          "match": "^\\s*MajorVersion\\s*=",
+          "insert_before": "^\\s*\\[ObjectDumper\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Creed/Binaries/Win64/UE4SS-settings.ini",
+          "line": "MinorVersion = 18",
+          "match": "^\\s*MinorVersion\\s*=",
+          "insert_before": "^\\s*\\[ObjectDumper\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Creed/Binaries/Win64/UE4SS-settings.ini",
+          "line": "bUseUObjectArrayCache = false",
+          "match": "^\\s*bUseUObjectArrayCache\\s*=",
+          "insert_before": "^\\s*\\[EngineVersionOverride\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Creed/Binaries/Win64/UE4SS-settings.ini",
+          "line": "GuiConsoleEnabled = 0",
+          "match": "^\\s*GuiConsoleEnabled\\s*=",
+          "insert_before": "^\\s*\\[Threads\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Creed/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookProcessInternal = 0",
+          "match": "^\\s*HookProcessInternal\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Creed/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookProcessLocalScriptFunction = 0",
+          "match": "^\\s*HookProcessLocalScriptFunction\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Creed/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookInitGameState = 0",
+          "match": "^\\s*HookInitGameState\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Creed/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookLoadMap = 0",
+          "match": "^\\s*HookLoadMap\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Creed/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookCallFunctionByNameWithArguments = 0",
+          "match": "^\\s*HookCallFunctionByNameWithArguments\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Creed/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookBeginPlay = 0",
+          "match": "^\\s*HookBeginPlay\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Creed/Binaries/Win64/UE4SS-settings.ini",
+          "line": "HookLocalPlayerExec = 0",
+          "match": "^\\s*HookLocalPlayerExec\\s*=",
+          "insert_before": "^\\s*\\[CrashDump\\]"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Creed/Binaries/Win64/Mods/mods.txt",
+          "line": "CheatManagerEnablerMod : 0",
+          "match": "CheatManagerEnablerMod\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Creed/Binaries/Win64/Mods/mods.txt",
+          "line": "ConsoleCommandsMod : 0",
+          "match": "ConsoleCommandsMod\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Creed/Binaries/Win64/Mods/mods.txt",
+          "line": "ConsoleEnablerMod : 0",
+          "match": "ConsoleEnablerMod\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Creed/Binaries/Win64/Mods/mods.txt",
+          "line": "BPModLoaderMod : 0",
+          "match": "BPModLoaderMod\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        },
+        {
+          "action": "ensure_line",
+          "file": "Creed/Binaries/Win64/Mods/mods.txt",
+          "line": "BPML_GenericFunctions : 0",
+          "match": "BPML_GenericFunctions\\s*:",
+          "insert_before": "^\\s*;\\s*Built-in keybinds"
+        }
+      ],
+      "note": "For the Meta (Rift) version of the game. The installer also changes the UE4SS settings and turns off its sample mods, because the game crashes on startup otherwise."
     }
   ],
-  "generated": "2026-12-29T09:10:41Z",
+  "generated": "2026-12-29T10:27:52Z",
   "installer": {
     "version": "1.0.4",
     "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v1.0.4/bHapticsModInstaller.exe",
