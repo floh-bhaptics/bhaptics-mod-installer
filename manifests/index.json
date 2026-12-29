@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1798460082,
+  "serial": 1798535441,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -922,6 +922,18 @@
       "engine": "unreal",
       "stores": {
         "steam": 1402320
+      }
+    },
+    {
+      "id": "metal-hellsinger-vr",
+      "name": "Metal: Hellsinger VR",
+      "engine": "unity",
+      "stores": {
+        "steam": 2878270
+      },
+      "unity": {
+        "company": "TheOutsiders",
+        "product": "MetalVR"
       }
     },
     {
@@ -9461,9 +9473,54 @@
           "insert_before": "^\\s*;\\s*Built-in keybinds"
         }
       ]
+    },
+    {
+      "id": "metal-hellsinger-vr-bhaptics",
+      "name": "bHaptics for Metal: Hellsinger VR",
+      "game": "metal-hellsinger-vr",
+      "author": "floh-bhaptics",
+      "description": "Pulses on the beat of the music (strength adjustable); Weapon recoil and sword/fist hits on the correct hand, releasing the bow; Directional hits, low health heartbeat, healing; Jumping, landing and dashing; Finishers and weapon ultimates; Fury power-ups; Switching weapons and the weapon wheel; Portals",
+      "homepage": "https://github.com/floh-bhaptics/MetalHellsingerVR_bhaptics",
+      "requires_schema": 1,
+      "requires": [
+        {
+          "loader": "melonloader",
+          "version": ">=0.7.4"
+        }
+      ],
+      "source": {
+        "type": "github_release",
+        "repo": "floh-bhaptics/MetalHellsingerVR_bhaptics",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "published": "2026-12-29T09:05:57Z",
+          "assets": {
+            "main": {
+              "name": "MetalHellsingerVR_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/MetalHellsingerVR_bhaptics/releases/download/v1.0.0/MetalHellsingerVR_bhaptics.zip",
+              "sha256": "2df26cc36f7d46b0914fe1ee5e10637afbc547dd262f96776bb5d2edf8e03740",
+              "size": 1964526
+            }
+          },
+          "needs_vcredist": "x64",
+          "dll_version": "1.0.0"
+        }
+      },
+      "detect": {
+        "dll": "Mods/MetalHellsingerVR_bhaptics.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "Mods"
+        }
+      ],
+      "note": "The strength of the pulses on the beat can be changed with BeatIntensity (0.0 to 1.0) in UserData\\MetalHellsingerVR_bhaptics.ini, which is created on the first start."
     }
   ],
-  "generated": "2026-12-28T12:14:42Z",
+  "generated": "2026-12-29T09:10:41Z",
   "installer": {
     "version": "1.0.4",
     "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v1.0.4/bHapticsModInstaller.exe",
