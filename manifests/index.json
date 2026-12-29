@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1798551994,
+  "serial": 1798574504,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -490,6 +490,18 @@
       "exe_names": [
         "Creed/Binaries/Win64/Creed-Win64-Shipping.exe"
       ]
+    },
+    {
+      "id": "crossings",
+      "name": "Crossings",
+      "engine": "unity",
+      "stores": {
+        "steam": 2782960
+      },
+      "unity": {
+        "company": "Neat Corporation",
+        "product": "Crossings"
+      }
     },
     {
       "id": "cyberpunk-2077",
@@ -9761,9 +9773,53 @@
         }
       ],
       "note": "Only really makes sense if you own the bHaptics TactGloves (DK2 or DK3): the grass is felt on each finger of the gloves. Other devices only get the gift boxes and celebrations. Settings: Intensity, GrassIntensity and GrassHeightOffset in UserData\\MelonPreferences.cfg; PageUp/PageDown changes the grass height in the game."
+    },
+    {
+      "id": "crossings-bhaptics",
+      "name": "bHaptics for Crossings",
+      "game": "crossings",
+      "author": "floh-bhaptics",
+      "description": "Melee hits, parries and blocked attacks on the correct hand (both for two-handed weapons); Drawing and shooting the bow; Casting spells, with a different effect for each of the three gestures; Directional hits, fire, poison, frost and lightning, explosions; Low health heartbeat, healing and mana, drinking potions, death and revive; Grabbing and throwing, summoning the melee weapon, bow and lantern on your shoulders; Landing, upgrades and level-ups",
+      "homepage": "https://github.com/floh-bhaptics/Crossings_bhaptics",
+      "requires_schema": 1,
+      "requires": [
+        {
+          "loader": "melonloader",
+          "version": ">=0.7.4"
+        }
+      ],
+      "source": {
+        "type": "github_release",
+        "repo": "floh-bhaptics/Crossings_bhaptics",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "published": "2026-12-29T19:58:01Z",
+          "assets": {
+            "main": {
+              "name": "Crossings_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/Crossings_bhaptics/releases/download/v1.0.0/Crossings_bhaptics.zip",
+              "sha256": "2bf5b26d2ff94ab733c4307f2effe7fc8fb78bf7d0cc7293e98300bed1a55ea8",
+              "size": 1969826
+            }
+          },
+          "needs_vcredist": "x64",
+          "dll_version": "1.0.0"
+        }
+      },
+      "detect": {
+        "dll": "Mods/Crossings_bhaptics.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": "Mods"
+        }
+      ]
     }
   ],
-  "generated": "2026-12-29T13:46:34Z",
+  "generated": "2026-12-29T20:01:44Z",
   "installer": {
     "version": "1.0.4",
     "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v1.0.4/bHapticsModInstaller.exe",
