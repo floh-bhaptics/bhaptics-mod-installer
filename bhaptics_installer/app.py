@@ -13,7 +13,7 @@ import flet as ft
 
 from . import __version__
 from .core import games as games_mod
-from .core import icons, installer, manifests, paths, prereqs, selfupdate
+from .core import cpufix, icons, installer, manifests, paths, prereqs, selfupdate
 from .core.games import DetectedGame
 from .core.installer import ModStatus
 from .core.manifests import Index, ModDef
@@ -46,6 +46,7 @@ class GameEntry:
     game: DetectedGame
     thumb: icons.Thumbnail | None
     mods: list[ModEntry]
+    cpu_risk: str | None = None  # "confirmed" / "possible": can crash on this CPU (see cpufix.py)
 
 
 # --------------------------------------------------------------------------- helpers
@@ -140,6 +141,8 @@ class InstallerApp:
             bgcolor=ACCENT, width=44, height=44, border_radius=ft.BorderRadius.all(12),
             alignment=ft.Alignment.CENTER,
         )
+        self.cpu_btn = ft.IconButton(ft.Icons.MEMORY, tooltip="Intel CPU fix is active", visible=False,
+                                     on_click=self.on_cpu_fix_info)
         header = ft.Row(
             [
                 logo,
@@ -147,6 +150,7 @@ class InstallerApp:
                            self.subtitle], spacing=0, expand=True),
                 ft.OutlinedButton(content="Add game folder", icon=ft.Icons.CREATE_NEW_FOLDER_OUTLINED,
                                   on_click=self.on_add_folder),
+                self.cpu_btn,
                 ft.IconButton(ft.Icons.LIST_ALT, tooltip="All supported games", on_click=self.on_show_supported),
                 ft.IconButton(ft.Icons.DESCRIPTION_OUTLINED, tooltip="Open the log file (for bug reports)",
                               on_click=lambda _: open_path(str(paths.log_file()))),
@@ -176,6 +180,7 @@ class InstallerApp:
         detected = games_mod.detect_games(index, self.config.get("manual_games", []))
         log.info("Index: %s (signed=%s, serial=%s); games found: %s", index.origin, index.signed, index.serial,
                  "; ".join(f"{g.game.id} [{g.store}] {g.path}" for g in detected) or "none")
+        cpu_at_risk = cpufix.cpu_affected() and not cpufix.current_value()
         latest_cache: dict[str, str | None] = {}
         entries = []
         for g in detected:
@@ -184,7 +189,7 @@ class InstallerApp:
                 if m.id not in latest_cache:
                     latest_cache[m.id] = installer.latest_version(m)
                 mods.append(ModEntry(m, installer.mod_status(g, m, latest_cache[m.id], index)))
-            entries.append(GameEntry(g, icons.thumbnail(g), mods))
+            entries.append(GameEntry(g, icons.thumbnail(g), mods, cpufix.game_risk(g) if cpu_at_risk else None))
         return index, entries
 
     async def refresh(self) -> None:
@@ -281,6 +286,7 @@ class InstallerApp:
 
     def render(self) -> None:
         self.show_update_banner()  # keeps "Update now" disabled while something else runs
+        self.cpu_btn.visible = cpufix.set_by_installer(self.config)
         query = self.search.value or ""
         shown = [e for e in self.entries if self._entry_matches(e, query)]
         self.clear_btn.visible = bool(query)
@@ -380,6 +386,8 @@ class InstallerApp:
             spacing=16, vertical_alignment=ft.CrossAxisAlignment.CENTER,
         )
         mod_rows = [self.mod_row(e, m) for m in e.mods]
+        if e.cpu_risk and any(m.status.state not in ("not_installed", "unsupported") for m in e.mods):
+            mod_rows.append(self.cpu_line(e))
         return ft.Container(
             content=ft.Column([header, ft.Divider(height=1, color=ft.Colors.OUTLINE_VARIANT), *mod_rows],
                               spacing=12),
@@ -485,6 +493,81 @@ class InstallerApp:
                                      on_click=lambda _, u=url: open_path(u)))
         return ft.Row(row, spacing=6, vertical_alignment=ft.CrossAxisAlignment.START)
 
+    # ---------------------------------------------------------------- Intel CPU fix (cpufix.py)
+    def cpu_line(self, e: GameEntry) -> ft.Control:
+        def ask(_):
+            self.ask_cpu_fix(e)
+        if e.cpu_risk == "confirmed":
+            return ft.Row([ft.Icon(ft.Icons.WARNING_AMBER_ROUNDED, size=16, color="#E3B341"),
+                           ft.Text("This game is known to crash on your Intel CPU.", size=12, color="#E3B341",
+                                   expand=True),
+                           ft.OutlinedButton(content="Fix it", icon=ft.Icons.BUILD_OUTLINED, disabled=self.busy,
+                                             on_click=ask)],
+                          spacing=6, vertical_alignment=ft.CrossAxisAlignment.CENTER)
+        return ft.Row([ft.TextButton(content="Game crashes on start?", icon=ft.Icons.HELP_OUTLINE,
+                                     disabled=self.busy, on_click=ask)])
+
+    def ask_cpu_fix(self, e: GameEntry) -> None:
+        name = e.game.game.name
+        if e.cpu_risk == "confirmed":
+            why = f"{name} is known to crash on newer Intel CPUs like yours, with or without mods."
+        else:
+            why = (f"{name} contains an old software library that can crash on newer Intel CPUs like yours. "
+                   "If the game runs fine, you don't need this.")
+
+        async def fix(_):
+            self.page.pop_dialog()
+            try:
+                await asyncio.to_thread(cpufix.apply, self.config)
+            except OSError as ex:
+                log.exception("Setting the CPU fix failed")
+                self.toast(f"The fix could not be applied: {ex}", error=True)
+                return
+            await self.refresh()
+            self.show_restart_hint("Fix applied")
+
+        self.page.show_dialog(ft.AlertDialog(
+            title=ft.Text("Apply the Intel CPU fix?"),
+            content=ft.Container(ft.Column([
+                ft.Text(why),
+                ft.Text("The installer can fix this for all games with this problem. It sets the Windows user "
+                        f"variable {cpufix.VAR}, and you can undo it at any time."),
+                ft.Text("Some other programs may calculate checksums a bit slower.", color=MUTED, size=12),
+            ], tight=True, spacing=8), width=480),
+            actions=[ft.TextButton(content="Not now", on_click=lambda _: self.page.pop_dialog()),
+                     ft.FilledButton(content="Apply fix", on_click=fix)],
+        ))
+
+    def show_restart_hint(self, title: str) -> None:
+        self.page.show_dialog(ft.AlertDialog(
+            modal=True, title=ft.Text(title),
+            content=ft.Container(ft.Text("Now exit Steam and the Meta app completely (closing the window is not enough) "
+                                         "and start them again. Until then, games still start without the change."),
+                                 width=480),
+            actions=[ft.FilledButton(content="OK", on_click=lambda _: self.page.pop_dialog())],
+        ))
+
+    def on_cpu_fix_info(self, _=None) -> None:
+        async def undo(_):
+            self.page.pop_dialog()
+            try:
+                await asyncio.to_thread(cpufix.undo, self.config)
+            except OSError as ex:
+                log.exception("Undoing the CPU fix failed")
+                self.toast(f"The fix could not be removed: {ex}", error=True)
+                return
+            await self.refresh()
+            self.show_restart_hint("Fix removed")
+
+        self.page.show_dialog(ft.AlertDialog(
+            title=ft.Text("Intel CPU fix is active"),
+            content=ft.Container(ft.Text(
+                "It keeps some older games from crashing on newer Intel CPUs. It stays active when you uninstall "
+                "a mod, because other games may need it."), width=480),
+            actions=[ft.TextButton(content="Undo CPU fix", on_click=undo),
+                     ft.FilledButton(content="Keep it", on_click=lambda _: self.page.pop_dialog())],
+        ))
+
     # ---------------------------------------------------------------- progress
     async def _set_progress(self, value: float, text: str) -> None:
         self.progress.value = value
@@ -552,12 +635,14 @@ class InstallerApp:
 
     async def _do_install(self, ge: GameEntry, me: ModEntry, uninstall_first: list | None = None) -> None:
         self._set_busy(True)
+        installed = False
         try:
             for other in uninstall_first or []:
                 log.info("Uninstalling %s (conflicts with %s)", other.id, me.mod.id)
                 await asyncio.to_thread(installer.uninstall_mod, ge.game, other)
             res = await asyncio.to_thread(installer.install_mod, ge.game, me.mod, self.index, self._progress_cb)
             log.info("Installed %s %s into %s", me.mod.id, res.version, ge.game.path)
+            installed = True
             msg = f"{me.mod.name} v{res.version} installed."
             if res.opened:
                 msg += f" A setup window opened ({', '.join(res.opened)}) - follow the steps there."
@@ -575,6 +660,8 @@ class InstallerApp:
         finally:
             self._set_busy(False)
             await self.refresh()
+        if installed and ge.cpu_risk == "confirmed":
+            self.ask_cpu_fix(ge)
 
     def permission_message(self, ex: PermissionError, ge: GameEntry) -> str:
         f = getattr(ex, "filename", None) or "?"

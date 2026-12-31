@@ -177,6 +177,7 @@ to the GitHub API.
 | `BHMI_INDEX_URL=...` | different remote index |
 | `BHMI_STEAM_PATH=...` | override the Steam root |
 | `BHMI_META_LIBRARY=...` | add an extra Meta library root |
+| `BHMI_FAKE_INTEL_CPU=1` | act as if the PC had an affected Intel CPU (tests the CPU fix on any PC) |
 
 Cache, config and manually added folders are stored in `%LOCALAPPDATA%\bHapticsModInstaller`.
 

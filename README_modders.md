@@ -127,6 +127,9 @@ In `manifests\index.json`, add an entry to `"games"`:
 - **`unity`:** for Unity games, use the values from your `[assembly: MelonGame("company", "product")]`.
   They let the installer recognise the game in manually added folders and in the Meta store too.
 - **Meta / Oculus games:** add `"meta": "<canonical name>"` to `"stores"`.
+- **`cpu_crash`** (Unreal Engine 4.13 - 4.21 only): `"confirmed"` if the game is known to crash on newer Intel
+  CPUs (the installer then offers the fix after installing a mod), `"none"` if it was tested and runs fine.
+  Leave it out if you don't know: the installer checks the game's files and shows a small hint.
 
 ### c) Add the mod to `"mods"`
 

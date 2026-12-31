@@ -188,8 +188,6 @@ def mod_status(game: DetectedGame, mod: ModDef, latest: str | None, index: Index
             changed = [f for f, h in files.items()
                        if h and f not in missing_files and pe_info.sha256(game.path / f) != h]
             installed = entry.get("version")
-            if missing_files or changed:
-                return status("modified", installed, "receipt", missing_files, changed)
             latest_dll = norm_version((mod.raw.get("source", {}).get("pinned") or {}).get("dll_version"))
             replaced = {r.lower() for r in mod.raw.get("replaces", [])}
             if any(f.lower() in replaced for f in files):
@@ -198,6 +196,9 @@ def mod_status(game: DetectedGame, mod: ModDef, latest: str | None, index: Index
             if is_newer(latest, installed) or is_newer(latest_dll, entry.get("dll_version")):
                 # the second case: a release whose files were fixed without a new tag
                 return status("update", installed, "receipt")
+            # only after the update checks: an update replaces changed files as well
+            if missing_files or changed:
+                return status("modified", installed, "receipt", missing_files, changed)
             return status("installed", installed, "receipt")
 
     # Files another mod's install created (e.g. a variant of this mod shipping the same DLL)

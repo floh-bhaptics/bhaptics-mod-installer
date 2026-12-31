@@ -48,6 +48,7 @@ class GameDef:
     unity: dict | None = None                         # {"company": ..., "product": ...}
     folder_names: list[str] = field(default_factory=list)
     exe_names: list[str] = field(default_factory=list)
+    cpu_crash: str | None = None                      # "confirmed" / "none", see cpufix.py
 
     @classmethod
     def from_dict(cls, d: dict) -> "GameDef":
@@ -59,6 +60,7 @@ class GameDef:
             unity=d.get("unity"),
             folder_names=d.get("folder_names", []),
             exe_names=d.get("exe_names", []),
+            cpu_crash=d.get("cpu_crash"),
         )
 
 

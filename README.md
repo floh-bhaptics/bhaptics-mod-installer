@@ -30,6 +30,8 @@ whenever a new mod or a new mod version is released.
 - **Removing a mod:** ⋮ → Uninstall. The mod loader stays in place, so other mods keep working.
 - **Safety:** the mod list is signed, and every download is checked against a fixed checksum
   before anything is installed.
+- **Game crashes on a newer Intel CPU:** some older games do that, even without mods. The installer
+  offers a fix for them. The chip button in the top right undoes it.
 - **Multiplayer games:** some games may ban accounts for using mods. The installer warns you
   before installing those.
 
@@ -58,7 +60,8 @@ Before you click, you can check the file yourself:
 - **Open source:** the complete source code is in this repository, and the exe is built from it.
 - **What it does:** it only changes files in the game folders you install mods into, its own
   settings and cache in `%LOCALAPPDATA%\bHapticsModInstaller`, and its own exe when it updates
-  itself. Mods are downloaded from their authors' release pages (mostly GitHub), and every
+  itself. If you agree to the Intel CPU fix, it also sets the Windows user variable
+  `OPENSSL_ia32cap`. Mods are downloaded from their authors' release pages (mostly GitHub), and every
   download is checked against a checksum in the signed mod list.
 
 ## Help and feedback
