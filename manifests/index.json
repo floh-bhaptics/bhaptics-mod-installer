@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1798831695,
+  "serial": 1798834771,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -10104,7 +10104,7 @@
       "note": "Offline modes only (Arcade, Instant Action, Campaign): uninstall the mod before you play online. Also works with the VR mod by TalzorMod, which you install separately."
     }
   ],
-  "generated": "2027-01-01T19:28:15Z",
+  "generated": "2027-01-01T20:19:31Z",
   "installer": {
     "version": "1.0.5",
     "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v1.0.5/bHapticsModInstaller.exe",
