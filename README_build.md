@@ -22,8 +22,9 @@ manifests/index.json        loaders + games + mods (data only, no code)
 bhaptics_installer/
   app.py                    Flet GUI
   core/manifests.py         index loading: remote -> cache -> bundled, schema check
-  core/stores.py            Steam (libraryfolders.vdf + appmanifest_*.acf) and Meta (registry libraries)
-  core/games.py             matching installs to game definitions (Steam app id, Unity app.info, folder/exe name)
+  core/stores.py            Steam (libraryfolders.vdf + appmanifest_*.acf), Meta (registry libraries), Epic
+                            (.item files in ProgramData), GOG, EA and Ubisoft Connect (registry)
+  core/games.py             matching installs to game definitions (Steam app id, Unity app.info, folder/exe/game name)
   core/loaders.py           data-driven loaders from the index (BepInEx, UE4SS, ...); detects a
                             doorstop_config.ini that keeps BepInEx from starting (wrong Doorstop
                             version or a target assembly that doesn't exist) and repairs it
@@ -121,7 +122,8 @@ to the GitHub API.
 { "id": "behemoth", "name": "...", "engine": "unity",
   "stores": { "steam": 1707990, "meta": "<folder name in the Oculus Software dir>" },
   "unity": { "company": "...", "product": "..." },     // = MelonGame / <Game>_Data/app.info, matches any store
-  "folder_names": ["..."], "exe_names": ["BHM/Binaries/Win64/BHM-Win64-Shipping.exe"] }
+  "folder_names": ["..."], "exe_names": ["BHM/Binaries/Win64/BHM-Win64-Shipping.exe"],
+  "exe_arch": "x64" }   // optional, only if an older game has an exe with the same name
 
 // mod
 { "id": "...", "name": "...", "game": "<game id>", "author": "...", "description": "...", "homepage": "...",
@@ -132,6 +134,7 @@ to the GitHub API.
   // Added automatically: .NET 6 runtime check (MelonLoader on IL2CPP games), VC++ redist check (needs_vcredist).
   "warning": "shown in a confirmation dialog before the first install",
   "note": "always shown under the mod",
+  "tested_stores": ["epic", "gog", "ea", "ubisoft"],   // optional: hides the "made for the Steam version" hint there
   "play_mode": "flat",   // optional: "vr" | "flat" | "flat+vr" - shown as a chip ("Flatscreen" etc.), searchable
   "source": { "type": "github_release", "repo": "owner/repo",
               // "tag_prefix": "rdr2-v"  for a repo with the releases of several mods (yuiver4/bhaptics-mod-releases):

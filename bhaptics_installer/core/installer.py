@@ -522,4 +522,8 @@ def launch_target(game: DetectedGame, mods: list[tuple[ModDef, ModStatus]]) -> s
             return str(game.path / lf)
     if game.store == "steam":
         return f"steam://rungameid/{game.store_id}"
+    if game.store == "epic" and game.store_id:  # started directly, many games miss their Epic login
+        return f"com.epicgames.launcher://apps/{game.store_id}?action=launch&silent=true"
+    if game.store == "ubisoft" and game.store_id:
+        return f"uplay://launch/{game.store_id}"
     return str(game.exe) if game.exe else None

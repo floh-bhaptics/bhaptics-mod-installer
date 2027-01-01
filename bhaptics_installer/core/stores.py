@@ -1,10 +1,11 @@
-"""Find installed games in Steam and Meta (Oculus) libraries.
+"""Find installed games in Steam, Meta (Oculus), Epic, GOG, EA and Ubisoft Connect.
 
-Detection approach borrowed from LavaGang/MelonLoader.Installer
-(GameLaunchers/SteamLauncher.cs and MetaLauncher.cs).
+Detection approach borrowed from LavaGang/MelonLoader.Installer (Steam, Meta),
+JosefNemec/PlayniteExtensions (Epic, Ubisoft) and erri120/GameFinder (GOG, EA).
 """
 from __future__ import annotations
 
+import json
 import os
 import sys
 from dataclasses import dataclass
@@ -26,9 +27,10 @@ else:  # keeps the module importable for testing on Linux
 @dataclass
 class InstallCandidate:
     path: Path
-    store: str               # "steam" | "meta" | "manual"
-    store_id: str | None     # Steam app id / Meta canonical folder name
+    store: str               # "steam" | "meta" | "epic" | "gog" | "ea" | "ubisoft" | "manual"
+    store_id: str | None     # Steam app id / Meta canonical folder name / id the store starts the game with
     name: str | None = None  # display name from the store, if known
+    exe: Path | None = None  # main exe according to the store, if known
 
 
 # --------------------------------------------------------------------------- Steam
@@ -214,10 +216,134 @@ def scan_meta() -> list[InstallCandidate]:
     return found
 
 
+# --------------------------------------------------------------------------- Epic, GOG, EA, Ubisoft
+
+def _reg_views() -> list[int]:
+    """Stores write their keys as 32-bit programs (WOW6432Node) or 64-bit ones - look at both."""
+    return [winreg.KEY_WOW64_32KEY, winreg.KEY_WOW64_64KEY] if winreg is not None else []
+
+
+def _reg_subkeys(key: str, view: int) -> list[str]:
+    names: list[str] = []
+    try:
+        with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, key, 0, winreg.KEY_READ | view) as k:
+            while True:
+                names.append(winreg.EnumKey(k, len(names)))
+    except OSError:  # key doesn't exist, or no more subkeys
+        return names
+
+
+def _reg_values(key: str, view: int, *values: str) -> list[str | None]:
+    """Several values of one HKLM key; None for each one that is missing or empty."""
+    out: list[str | None] = [None] * len(values)
+    try:
+        with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, key, 0, winreg.KEY_READ | view) as k:
+            for i, v in enumerate(values):
+                try:
+                    out[i] = str(winreg.QueryValueEx(k, v)[0]).strip().strip('"') or None
+                except OSError:
+                    pass
+    except OSError:
+        pass
+    return out
+
+
+def _in_steam_library(p: Path) -> bool:
+    """EA keeps pointing to a Steam folder after the game was uninstalled in Steam."""
+    parts = [x.lower() for x in p.parts]
+    return any(a == "steamapps" and b == "common" for a, b in zip(parts, parts[1:]))
+
+
+def scan_epic() -> list[InstallCandidate]:
+    base = os.environ.get("BHMI_EPIC_DATA")
+    if not base and sys.platform == "win32":
+        base = os.path.join(os.environ.get("PROGRAMDATA") or r"C:\ProgramData", "Epic", "EpicGamesLauncher", "Data")
+    if not base:
+        return []
+    found = []
+    for item in sorted(Path(base, "Manifests").glob("*.item")):
+        try:
+            m = json.loads(item.read_text(encoding="utf-8-sig"))
+            location, app = m.get("InstallLocation"), m.get("AppName")
+            if not location or m.get("bIsIncompleteInstall"):
+                continue
+            if app and m.get("MainGameAppName") not in (None, "", app):  # DLC
+                continue
+            ids = [m.get("CatalogNamespace"), m.get("CatalogItemId"), app]
+            exe = Path(location, m["LaunchExecutable"]) if m.get("LaunchExecutable") else None
+            found.append(InstallCandidate(Path(location), "epic", "%3A".join(ids) if all(ids) else app,
+                                          m.get("DisplayName"), exe))
+        except (OSError, ValueError, TypeError, AttributeError) as ex:
+            log.warning("Epic: could not read %s: %s", item.name, ex)
+    return found
+
+
+def scan_gog() -> list[InstallCandidate]:
+    found = []
+    base = r"SOFTWARE\GOG.com\Games"
+    for view in _reg_views():
+        for gid in _reg_subkeys(base, view):
+            path, name, exe, parent = _reg_values(f"{base}\\{gid}", view, "path", "gameName", "exe", "dependsOn")
+            if path and not parent:  # dependsOn = DLC of another game
+                found.append(InstallCandidate(Path(path), "gog", gid, name, Path(path, exe) if exe else None))
+    return found
+
+
+# Huge or irrelevant parts of HKLM\SOFTWARE that never contain EA games
+_EA_SKIP = {"classes", "microsoft", "wow6432node", "policies", "clients", "intel", "nvidia corporation"}
+
+
+def scan_ea() -> list[InstallCandidate]:
+    """The EA app has no readable list of games (its own one is encrypted), but every game writes
+    HKLM\\SOFTWARE\\<studio>\\<game> with the value "Install Dir"."""
+    found = []
+    for view in _reg_views():
+        for studio in _reg_subkeys("SOFTWARE", view):
+            if studio.lower() in _EA_SKIP:
+                continue
+            for name in _reg_subkeys(f"SOFTWARE\\{studio}", view):
+                path = _reg_values(f"SOFTWARE\\{studio}\\{name}", view, "Install Dir")[0]
+                if path:
+                    found.append(InstallCandidate(Path(path), "ea", None, name))
+    return found
+
+
+def scan_ubisoft() -> list[InstallCandidate]:
+    found = []
+    base = r"SOFTWARE\Ubisoft\Launcher\Installs"
+    for view in _reg_views():
+        for gid in _reg_subkeys(base, view):
+            path = _reg_values(f"{base}\\{gid}", view, "InstallDir")[0]
+            if path:
+                found.append(InstallCandidate(Path(path), "ubisoft", gid, Path(path).name))
+    return found
+
+
 # --------------------------------------------------------------------------- all
+
+def _path_key(p: Path) -> str:
+    return os.path.normcase(os.path.normpath(p))
+
 
 def scan_all(manual_paths: list[str] | None = None) -> list[InstallCandidate]:
     found = scan_steam() + scan_meta()
+    # EA and Ubisoft also register games that were bought on Steam or Epic, so a folder
+    # that an earlier store already reported is not listed a second time.
+    seen = {_path_key(c.path) for c in found}
+    for store, scan in (("Epic", scan_epic), ("GOG", scan_gog), ("EA", scan_ea), ("Ubisoft", scan_ubisoft)):
+        try:
+            new = []
+            for c in scan():
+                key = _path_key(c.path)
+                if key not in seen and not _in_steam_library(c.path) and c.path.is_dir():
+                    seen.add(key)
+                    new.append(c)
+        except Exception:  # a broken launcher install must not hide the games of the other stores
+            log.exception("%s: scan failed", store)
+            continue
+        if new:
+            log.info("%s: %s", store, "; ".join(f"{c.name or '?'} ({c.path})" for c in new))
+        found += new
     for p in manual_paths or []:
         if Path(p).is_dir():
             found.append(InstallCandidate(Path(p), "manual", None, None))

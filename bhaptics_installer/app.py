@@ -32,7 +32,8 @@ STATE_STYLE = {
     "unsupported": ("Needs newer installer", "#F85149"),
 }
 
-STORE_LABEL = {"steam": "Steam", "meta": "Meta", "manual": "Added manually"}
+STORE_LABEL = {"steam": "Steam", "meta": "Meta", "epic": "Epic", "gog": "GOG", "ea": "EA",
+               "ubisoft": "Ubisoft", "manual": "Added manually"}
 
 
 @dataclass
@@ -462,6 +463,11 @@ class InstallerApp:
             info_lines.append(self.link_line(ft.Icons.INFO_OUTLINE, MUTED, f"Also needs: {p['name']}", p.get("url")))
         if m.raw.get("warning") and s.state == "not_installed":
             info_lines.append(self.link_line(ft.Icons.WARNING_AMBER_ROUNDED, "#E3B341", m.raw["warning"], None))
+        if ge.game.store not in ("steam", "meta", "manual", *m.raw.get("tested_stores", [])):
+            made_for = "Steam" if "steam" in ge.game.game.stores else "Meta"
+            info_lines.append(self.link_line(
+                ft.Icons.INFO_OUTLINE, MUTED, f"This mod was made for the {made_for} version of the game. It may not "
+                f"work with the {STORE_LABEL.get(ge.game.store, ge.game.store)} version.", None))
         if m.raw.get("note"):
             info_lines.append(self.link_line(ft.Icons.LIGHTBULB_OUTLINE, MUTED, m.raw["note"], None))
 

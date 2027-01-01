@@ -195,7 +195,10 @@
       "engine": "unity",
       "stores": {
         "steam": 251570
-      }
+      },
+      "exe_names": [
+        "7dLauncher.exe"
+      ]
     },
     {
       "id": "a-blind-legend",
@@ -215,7 +218,10 @@
       "engine": "unity",
       "stores": {
         "steam": 751630
-      }
+      },
+      "folder_names": [
+        "After The Fall"
+      ]
     },
     {
       "id": "against",
@@ -354,7 +360,10 @@
       "engine": "unity",
       "stores": {
         "steam": 622650
-      }
+      },
+      "exe_names": [
+        "Bendy and the Ink Machine.exe"
+      ]
     },
     {
       "id": "bioshock-2-remastered",
@@ -362,7 +371,10 @@
       "engine": "other",
       "stores": {
         "steam": 409720
-      }
+      },
+      "exe_names": [
+        "Build/Final/Bioshock2HD.exe"
+      ]
     },
     {
       "id": "bioshock-infinite",
@@ -370,7 +382,10 @@
       "engine": "unreal",
       "stores": {
         "steam": 8870
-      }
+      },
+      "exe_names": [
+        "Binaries/Win32/BioShockInfinite.exe"
+      ]
     },
     {
       "id": "bioshock-remastered",
@@ -378,7 +393,10 @@
       "engine": "other",
       "stores": {
         "steam": 409710
-      }
+      },
+      "exe_names": [
+        "Build/Final/BioshockHD.exe"
+      ]
     },
     {
       "id": "bonelab",
@@ -434,7 +452,10 @@
       "engine": "unity",
       "stores": {
         "steam": 1097130
-      }
+      },
+      "exe_names": [
+        "circuit-superstars.exe"
+      ]
     },
     {
       "id": "clair-obscur-expedition-33",
@@ -442,7 +463,10 @@
       "engine": "unreal",
       "stores": {
         "steam": 1903340
-      }
+      },
+      "folder_names": [
+        "Expedition 33"
+      ]
     },
     {
       "id": "compound",
@@ -450,7 +474,10 @@
       "engine": "unity",
       "stores": {
         "steam": 615120
-      }
+      },
+      "folder_names": [
+        "COMPOUND"
+      ]
     },
     {
       "id": "convrgence",
@@ -520,7 +547,10 @@
       "engine": "other",
       "stores": {
         "steam": 335300
-      }
+      },
+      "folder_names": [
+        "Dark Souls II Scholar of the First Sin"
+      ]
     },
     {
       "id": "dark-souls-3",
@@ -528,7 +558,10 @@
       "engine": "other",
       "stores": {
         "steam": 374320
-      }
+      },
+      "exe_names": [
+        "Game/DarkSoulsIII.exe"
+      ]
     },
     {
       "id": "dead-space-2023",
@@ -536,7 +569,11 @@
       "engine": "other",
       "stores": {
         "steam": 1693980
-      }
+      },
+      "exe_names": [
+        "Dead Space.exe"
+      ],
+      "exe_arch": "x64"
     },
     {
       "id": "devil-may-cry-5",
@@ -544,7 +581,10 @@
       "engine": "other",
       "stores": {
         "steam": 601150
-      }
+      },
+      "exe_names": [
+        "DevilMayCry5.exe"
+      ]
     },
     {
       "id": "dishonored",
@@ -552,7 +592,10 @@
       "engine": "unreal",
       "stores": {
         "steam": 205100
-      }
+      },
+      "exe_names": [
+        "Binaries/Win32/Dishonored.exe"
+      ]
     },
     {
       "id": "driftwood",
@@ -591,7 +634,10 @@
       "engine": "other",
       "stores": {
         "steam": 359320
-      }
+      },
+      "folder_names": [
+        "Elite Dangerous"
+      ]
     },
     {
       "id": "elven-assassin",
@@ -611,7 +657,10 @@
       "engine": "other",
       "stores": {
         "steam": 1203620
-      }
+      },
+      "exe_names": [
+        "enshrouded.exe"
+      ]
     },
     {
       "id": "falcon-age",
@@ -690,7 +739,10 @@
       "engine": "unity",
       "stores": {
         "steam": 1707620
-      }
+      },
+      "folder_names": [
+        "GAZZLERS"
+      ]
     },
     {
       "id": "gorilla-tag",
@@ -759,7 +811,10 @@
       "engine": "other",
       "stores": {
         "steam": 1145350
-      }
+      },
+      "folder_names": [
+        "Hades II"
+      ]
     },
     {
       "id": "high-on-life",
@@ -767,7 +822,10 @@
       "engine": "unreal",
       "stores": {
         "steam": 1583230
-      }
+      },
+      "exe_names": [
+        "Oregon.exe"
+      ]
     },
     {
       "id": "hogwarts-legacy",
@@ -797,7 +855,10 @@
       "engine": "unity",
       "stores": {
         "steam": 4001890
-      }
+      },
+      "folder_names": [
+        "How to Fish"
+      ]
     },
     {
       "id": "i-expect-you-to-die",
@@ -853,7 +914,10 @@
       "engine": "unreal",
       "stores": {
         "steam": 2307350
-      }
+      },
+      "folder_names": [
+        "IntoTheRadius2"
+      ]
     },
     {
       "id": "ironlights",
@@ -885,7 +949,10 @@
       "engine": "unity",
       "stores": {
         "steam": 1966720
-      }
+      },
+      "exe_names": [
+        "Lethal Company.exe"
+      ]
     },
     {
       "id": "lies-of-p",
@@ -893,7 +960,10 @@
       "engine": "unreal",
       "stores": {
         "steam": 1627720
-      }
+      },
+      "exe_names": [
+        "LOP.exe"
+      ]
     },
     {
       "id": "lone-echo",
@@ -941,7 +1011,10 @@
       "engine": "unreal",
       "stores": {
         "steam": 4704690
-      }
+      },
+      "exe_names": [
+        "PenguinHotel.exe"
+      ]
     },
     {
       "id": "medal-of-honor-above-and-beyond",
@@ -969,7 +1042,10 @@
       "engine": "unity",
       "stores": {
         "steam": 2827200
-      }
+      },
+      "exe_names": [
+        "MIMESIS.exe"
+      ]
     },
     {
       "id": "muse-dash",
@@ -977,7 +1053,10 @@
       "engine": "unity",
       "stores": {
         "steam": 774171
-      }
+      },
+      "folder_names": [
+        "Muse Dash"
+      ]
     },
     {
       "id": "no-mans-sky",
@@ -1011,7 +1090,10 @@
       "engine": "unity",
       "stores": {
         "steam": 1178880
-      }
+      },
+      "exe_names": [
+        "Panzer Dragoon Remake.exe"
+      ]
     },
     {
       "id": "paradox-of-hope-vr",
@@ -1031,7 +1113,10 @@
       "engine": "unity",
       "stores": {
         "steam": 3527290
-      }
+      },
+      "folder_names": [
+        "PEAK"
+      ]
     },
     {
       "id": "phantom-covert-ops",
@@ -1065,7 +1150,10 @@
       "engine": "other",
       "stores": {
         "steam": 108600
-      }
+      },
+      "exe_names": [
+        "ProjectZomboid64.exe"
+      ]
     },
     {
       "id": "racket-nx",
@@ -1099,7 +1187,10 @@
       "engine": "unreal",
       "stores": {
         "steam": 1144200
-      }
+      },
+      "folder_names": [
+        "Ready Or Not"
+      ]
     },
     {
       "id": "red-dead-redemption",
@@ -1143,7 +1234,10 @@
       "engine": "re-engine",
       "stores": {
         "steam": 418370
-      }
+      },
+      "exe_names": [
+        "re7.exe"
+      ]
     },
     {
       "id": "resident-evil-requiem",
@@ -1151,7 +1245,10 @@
       "engine": "re-engine",
       "stores": {
         "steam": 3764200
-      }
+      },
+      "exe_names": [
+        "re9.exe"
+      ]
     },
     {
       "id": "resident-evil-village",
@@ -1159,7 +1256,10 @@
       "engine": "re-engine",
       "stores": {
         "steam": 1196590
-      }
+      },
+      "exe_names": [
+        "re8.exe"
+      ]
     },
     {
       "id": "resist",
@@ -1229,7 +1329,10 @@
       "engine": "unreal",
       "stores": {
         "steam": 526870
-      }
+      },
+      "folder_names": [
+        "Satisfactory"
+      ]
     },
     {
       "id": "sayonara-wild-hearts",
@@ -1237,7 +1340,10 @@
       "engine": "unity",
       "stores": {
         "steam": 1122720
-      }
+      },
+      "exe_names": [
+        "Sayonara Wild Hearts.exe"
+      ]
     },
     {
       "id": "sekiro",
@@ -1245,7 +1351,10 @@
       "engine": "other",
       "stores": {
         "steam": 814380
-      }
+      },
+      "exe_names": [
+        "sekiro.exe"
+      ]
     },
     {
       "id": "shadow-legend-vr",
@@ -1277,7 +1386,10 @@
       "engine": "unreal",
       "stores": {
         "steam": 2947440
-      }
+      },
+      "exe_names": [
+        "SHf.exe"
+      ]
     },
     {
       "id": "behemoth",
@@ -1334,7 +1446,10 @@
       "engine": "unity",
       "stores": {
         "steam": 264710
-      }
+      },
+      "exe_names": [
+        "Subnautica.exe"
+      ]
     },
     {
       "id": "subnautica-below-zero",
@@ -1342,7 +1457,10 @@
       "engine": "unity",
       "stores": {
         "steam": 848450
-      }
+      },
+      "exe_names": [
+        "SubnauticaZero.exe"
+      ]
     },
     {
       "id": "superhot-vr",
@@ -1386,7 +1504,10 @@
       "engine": "other",
       "stores": {
         "steam": 1888930
-      }
+      },
+      "folder_names": [
+        "The Last of Us Part I"
+      ]
     },
     {
       "id": "the-last-of-us-part-2",
@@ -1394,7 +1515,10 @@
       "engine": "other",
       "stores": {
         "steam": 2531310
-      }
+      },
+      "folder_names": [
+        "The Last of Us Part II"
+      ]
     },
     {
       "id": "the-light-brigade",
@@ -1450,7 +1574,10 @@
       "engine": "unreal",
       "stores": {
         "steam": 916840
-      }
+      },
+      "folder_names": [
+        "TWDSaintsAndSinners"
+      ]
     },
     {
       "id": "twd-saints-and-sinners-2",
@@ -1458,7 +1585,10 @@
       "engine": "unreal",
       "stores": {
         "steam": 1947500
-      }
+      },
+      "folder_names": [
+        "The Walking Dead Saints & Sinners - Chapter 2 Retribution"
+      ]
     },
     {
       "id": "the-witcher-3",
@@ -1503,7 +1633,10 @@
       "engine": "unity",
       "stores": {
         "steam": 1367590
-      }
+      },
+      "exe_names": [
+        "TormentedSouls.exe"
+      ]
     },
     {
       "id": "underdogs",
@@ -1577,7 +1710,10 @@
       "engine": "unity",
       "stores": {
         "steam": 892970
-      }
+      },
+      "exe_names": [
+        "valheim.exe"
+      ]
     },
     {
       "id": "vanishing-realms",

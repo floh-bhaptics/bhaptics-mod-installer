@@ -126,6 +126,9 @@ In `manifests\index.json`, add an entry to `"games"`:
   steamdb.info. Don't guess it! A wrong ID means the game isn't found and shows a wrong picture.
 - **`unity`:** for Unity games, use the values from your `[assembly: MelonGame("company", "product")]`.
   They let the installer recognise the game in manually added folders and in the Meta store too.
+- **`exe_names`:** for all other games, add the path of the game's `.exe` inside the game folder, e.g.
+  `["Atlas/Binaries/Win64/Atlas-Win64-Shipping.exe"]`. Epic, GOG, EA and manually added folders are
+  recognised by it.
 - **Meta / Oculus games:** add `"meta": "<canonical name>"` to `"stores"`.
 - **`cpu_crash`** (Unreal Engine 4.13 - 4.21 only): `"confirmed"` if the game is known to crash on newer Intel
   CPUs (the installer then offers the fix after installing a mod), `"none"` if it was tested and runs fine.

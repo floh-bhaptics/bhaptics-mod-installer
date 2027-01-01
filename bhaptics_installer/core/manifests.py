@@ -48,6 +48,7 @@ class GameDef:
     unity: dict | None = None                         # {"company": ..., "product": ...}
     folder_names: list[str] = field(default_factory=list)
     exe_names: list[str] = field(default_factory=list)
+    exe_arch: str | None = None                       # "x64" / "x86": only accept exe_names of this kind
     cpu_crash: str | None = None                      # "confirmed" / "none", see cpufix.py
 
     @classmethod
@@ -60,6 +61,7 @@ class GameDef:
             unity=d.get("unity"),
             folder_names=d.get("folder_names", []),
             exe_names=d.get("exe_names", []),
+            exe_arch=d.get("exe_arch"),
             cpu_crash=d.get("cpu_crash"),
         )
 

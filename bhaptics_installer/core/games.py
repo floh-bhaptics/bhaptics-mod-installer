@@ -1,6 +1,8 @@
 """Match installed games (from stores.py) against game definitions in the index."""
 from __future__ import annotations
 
+import re
+import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -51,9 +53,22 @@ class DetectedGame:
         return f"{self.game.id}|{str(self.path).lower()}"
 
 
+def _plain(name: str | None) -> str:
+    """"SILENT HILL f™" -> "silenthillf": ignores case, accents, punctuation and trademark signs."""
+    text = unicodedata.normalize("NFKD", re.sub("[™®©]", "", name or ""))
+    return "".join(ch for ch in text.lower() if ch.isalnum())
+
+
+def _same_name(g: GameDef, c: stores.InstallCandidate) -> bool:
+    want = _plain(g.name)
+    # "BioShock Infinite: The Complete Edition" is still BioShock Infinite
+    return any(re.fullmatch(re.escape(want) + "(.*edition)?", _plain(n)) for n in (c.name, c.path.name) if n)
+
+
 def _match_strength(g: GameDef, c: stores.InstallCandidate, ui: UnityInfo | None) -> int:
     """2 = the folder is clearly this game (store id, Unity company/product, folder name),
-    1 = only an exe name fits (several games can share one, e.g. the episodes of a series), 0 = no match."""
+    1 = only an exe name (several games can share one, e.g. the episodes of a series) or the name of the game
+    fits, 0 = no match."""
     if c.store == "steam" and str(g.stores.get("steam", "")) == c.store_id:
         return 2
     if c.store == "meta" and g.stores.get("meta") and str(g.stores["meta"]).lower() == (c.store_id or "").lower():
@@ -63,7 +78,12 @@ def _match_strength(g: GameDef, c: stores.InstallCandidate, ui: UnityInfo | None
             return 2
     if c.store != "steam" and c.path.name in g.folder_names:  # Steam is matched by app id only
         return 2
-    if g.exe_names and any((c.path / e).exists() for e in g.exe_names):
+    if g.exe_names:
+        exe = next((c.path / e for e in g.exe_names if (c.path / e).exists()), None)
+        # exe_arch tells a remake from an original whose exe has the same name
+        return 1 if exe and g.exe_arch in (None, pe_info.pe_machine(exe)) else 0
+    # Nothing in the files to go by: compare names. Steam and Meta have reliable ids instead.
+    if c.store not in ("steam", "meta") and (ui or g.engine != "unity") and _same_name(g, c):
         return 1
     return 0
 
@@ -83,7 +103,8 @@ def detect_games(index: Index, manual_paths: list[str] | None = None) -> list[De
             # a folder that clearly belongs to one game isn't also offered to games that only share its exe name
             if strength[g.id] == 0 or strength[g.id] < best:
                 continue
-            exe = ui.exe if ui else next((c.path / e for e in g.exe_names if (c.path / e).exists()), None)
+            exe = ui.exe if ui else next((c.path / e for e in g.exe_names if (c.path / e).exists()),
+                                       c.exe if c.exe and c.exe.exists() else None)
             arch = (pe_info.pe_machine(c.path / "UnityPlayer.dll") if ui else None) \
                 or (pe_info.pe_machine(exe) if exe else None) or "x64"
             dg = DetectedGame(g, c.path, c.store, c.store_id, exe, ui.il2cpp if ui else None, arch)

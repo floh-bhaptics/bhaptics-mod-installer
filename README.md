@@ -11,8 +11,8 @@ bHaptics mod and installs, updates or removes the mod with one click. If a game 
 ## How to use it
 
 1. Download `bHapticsModInstaller.exe` from the link above and start it. No installation needed.
-2. Your Steam and Meta (Oculus) games are found automatically. If a game is installed somewhere
-   else, click **Add game folder** and select the folder that contains the game's `.exe`.
+2. Your games from Steam, Meta (Oculus), Epic, GOG, EA and Ubisoft Connect are found
+   automatically. If a game is installed somewhere else, click **Add game folder** and select the folder that contains the game's `.exe`.
 3. Click **Install** next to a mod. Close the game first.
 4. Start the bHaptics Player, connect your gear, then start the game. Most mods play a short
    heartbeat at startup to show that they're working.
