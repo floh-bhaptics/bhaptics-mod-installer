@@ -15,7 +15,8 @@ $version = (Select-String -Path bhaptics_installer\__init__.py -Pattern '"(.+)"'
     --product-version $version `
     --file-version "$version.0" `
     --company-name "floh-bhaptics" `
-    --add-data "manifests;manifests" `
+    --icon "assets\icon.ico" `
+    --add-data "manifests;manifests" "assets;assets" `
     --yes
 
 $exe = "dist\bHapticsModInstaller.exe"

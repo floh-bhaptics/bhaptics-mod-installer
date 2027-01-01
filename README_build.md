@@ -39,6 +39,8 @@ bhaptics_installer/
   core/pe_info.py           versions from DLLs without loading them (MelonInfo/BepInPlugin via dnfile, FileVersion via pefile)
   core/receipt.py           bhaptics-installer.json in each game folder (versions, file hashes, created folders)
   core/icons.py             thumbnails: Steam library cache -> Steam CDN header -> exe icon
+assets/icon.ico             icon of the exe and its window; 16 - 24 px use a slightly bigger vest
+assets/icon.png             logo in the app (both are drawn from assets/icon.svg)
 scripts/scan.py             command-line check of what the installer detects
 scripts/update_index.py     pins every mod/loader to its latest release (version, URL, SHA-256, DLL version)
 scripts/sign_index.py       Ed25519 key generation, signing and verification of index.json

@@ -137,11 +137,7 @@ class InstallerApp:
         p.window.width, p.window.height = 960, 720
         p.window.min_width, p.window.min_height = 720, 480
 
-        logo = ft.Container(
-            content=ft.Icon(ft.Icons.VIBRATION, color=ft.Colors.BLACK, size=26),
-            bgcolor=ACCENT, width=44, height=44, border_radius=ft.BorderRadius.all(12),
-            alignment=ft.Alignment.CENTER,
-        )
+        logo = ft.Image(src=(paths.assets_dir() / "icon.png").read_bytes(), width=44, height=44)
         self.cpu_btn = ft.IconButton(ft.Icons.MEMORY, tooltip="Intel CPU fix is active", visible=False,
                                      on_click=self.on_cpu_fix_info)
         header = ft.Row(

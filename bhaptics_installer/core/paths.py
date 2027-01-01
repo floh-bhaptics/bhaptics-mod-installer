@@ -25,11 +25,19 @@ def cache_dir() -> Path:
     return d
 
 
-def bundled_manifests_dir() -> Path:
-    """Manifests shipped inside the exe (PyInstaller) or next to the source tree."""
+def _bundled(name: str) -> Path:
+    """Folder shipped inside the exe (PyInstaller) or next to the source tree."""
     if getattr(sys, "frozen", False):
-        return Path(getattr(sys, "_MEIPASS", Path(sys.executable).parent)) / "manifests"
-    return Path(__file__).resolve().parents[2] / "manifests"
+        return Path(getattr(sys, "_MEIPASS", Path(sys.executable).parent)) / name
+    return Path(__file__).resolve().parents[2] / name
+
+
+def bundled_manifests_dir() -> Path:
+    return _bundled("manifests")
+
+
+def assets_dir() -> Path:
+    return _bundled("assets")
 
 
 # --- tiny persistent config (manually added game folders etc.) -------------
