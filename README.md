@@ -66,7 +66,7 @@ Before you click, you can check the file yourself:
 
 ## Help and feedback
 
-Questions or problems? Ping Florian on the [bHaptics Discord](https://discord.gg/ThgMunk5) or
+Questions or problems? Ping Florian on the [bHaptics Discord](https://discord.com/invite/bhaptics-724544309214445599) or
 [open an issue](https://github.com/floh-bhaptics/bhaptics-mod-installer/issues).
 
 Adding or updating mods, signing the mod list, building the installer: see
