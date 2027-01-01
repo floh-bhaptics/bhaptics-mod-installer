@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1798806908,
+  "serial": 1798831695,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -1316,6 +1316,17 @@
         "company": "I-Illusions",
         "product": "Space Pirate Trainer"
       }
+    },
+    {
+      "id": "star-wars-battlefront-2",
+      "name": "Star Wars Battlefront II",
+      "engine": "other",
+      "stores": {
+        "steam": 1237950
+      },
+      "exe_names": [
+        "starwarsbattlefrontii.exe"
+      ]
     },
     {
       "id": "subnautica",
@@ -9911,9 +9922,53 @@
           "to": "Mods"
         }
       ]
+    },
+    {
+      "id": "star-wars-battlefront-2-bhaptics",
+      "name": "bHaptics for Star Wars Battlefront II",
+      "game": "star-wars-battlefront-2",
+      "author": "floh-bhaptics",
+      "description": "Blaster recoil (stronger for heavy weapons), flamethrower, reloading; Lightsaber and melee attacks; Directional hits, melee hits, explosions by distance, low health heartbeat, death; Firing and being hit in vehicles; Abilities; Spawning",
+      "homepage": "https://github.com/floh-bhaptics/StarWarsBattlefront2_bhaptics",
+      "requires_schema": 1,
+      "play_mode": "flat+vr",
+      "source": {
+        "type": "github_release",
+        "repo": "floh-bhaptics/StarWarsBattlefront2_bhaptics",
+        "asset_pattern": "*.zip",
+        "pinned": {
+          "version": "1.0.0",
+          "tag": "v1.0.0",
+          "published": "2027-01-01T19:24:55Z",
+          "assets": {
+            "main": {
+              "name": "StarWarsBattlefront2_bhaptics.zip",
+              "url": "https://github.com/floh-bhaptics/StarWarsBattlefront2_bhaptics/releases/download/v1.0.0/StarWarsBattlefront2_bhaptics.zip",
+              "sha256": "a33b6fc4ffdcc0ec713a1519937d2eae3afd837d92e1e60132dddc90371fc8b6",
+              "size": 2086080
+            }
+          },
+          "needs_vcredist": "x64"
+        }
+      },
+      "detect": {
+        "file": "wtsapi32.dll"
+      },
+      "steps": [
+        {
+          "action": "extract",
+          "to": ".",
+          "include": [
+            "wtsapi32.dll",
+            "bhaptics_library.dll"
+          ]
+        }
+      ],
+      "warning": "Only play offline with this mod (Arcade, Instant Action, Campaign). The online modes detect mods, and your account could get banned. Uninstall the mod before you play online.",
+      "note": "Offline modes only (Arcade, Instant Action, Campaign): uninstall the mod before you play online. Also works with the VR mod by TalzorMod, which you install separately."
     }
   ],
-  "generated": "2027-01-01T12:35:08Z",
+  "generated": "2027-01-01T19:28:15Z",
   "installer": {
     "version": "1.0.5",
     "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v1.0.5/bHapticsModInstaller.exe",
