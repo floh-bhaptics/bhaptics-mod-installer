@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "serial": 1798806253,
+  "serial": 1798806908,
   "loaders": {
     "melonloader": {
       "type": "melonloader",
@@ -9913,12 +9913,12 @@
       ]
     }
   ],
-  "generated": "2027-01-01T12:24:13Z",
+  "generated": "2027-01-01T12:35:08Z",
   "installer": {
-    "version": "1.0.4",
-    "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v1.0.4/bHapticsModInstaller.exe",
-    "sha256": "8abfe0191045c525010bc08185a83a87924e0f7312c926488eb60ae2101c76da",
-    "size": 78016776,
-    "notes": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/tag/v1.0.4"
+    "version": "1.0.5",
+    "url": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/download/v1.0.5/bHapticsModInstaller.exe",
+    "sha256": "9ef973b55ca1850720d99168a68e153bee81e4fecc81363f23d55abf5bcb508f",
+    "size": 78041400,
+    "notes": "https://github.com/floh-bhaptics/bhaptics-mod-installer/releases/tag/v1.0.5"
   }
 }
